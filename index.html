@@ -393,6 +393,27 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
 .srow small{color:var(--mute);font-size:12px}
 .srow button{white-space:nowrap}
 .srow button.armed{color:var(--bad);border-color:var(--bad);font-weight:800}
+.wchip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.wchip.pin{border-color:color-mix(in srgb,var(--warn) 70%,transparent);background:rgba(255,195,92,.1);padding-right:24px}
+.wchip.pin::after{content:"★";position:absolute;top:4px;right:7px;font-size:11px;line-height:1;color:var(--warn)}
+.wchip.lp{transform:scale(.95);background:rgba(255,195,92,.18);border-color:var(--warn)}
+.pinbox{margin-bottom:12px;padding:10px}
+.pinbox .seg{margin:12px 0 8px}
+.seg.s4{grid-template-columns:repeat(4,1fr)}
+.pinlist{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.pinchip{display:inline-flex;align-items:center;gap:4px;padding:3px 4px 3px 10px;border-radius:9px;background:rgba(255,195,92,.1);border:1px solid rgba(255,195,92,.35);font-size:13px}
+.pinchip button{width:24px;height:24px;border-radius:7px;font-size:11px;font-weight:800;color:var(--mute)}
+.pinchip button:hover{background:rgba(255,255,255,.1);color:var(--text)}
+.pinbox .hint{font-size:12px;line-height:1.5}
+#eggModal{align-items:center;animation:eggfade .2s ease}
+.egg{max-width:420px;position:relative;text-align:center;padding:52px 24px 58px;overflow:hidden;cursor:pointer;animation:eggpop .35s cubic-bezier(.2,1.4,.4,1)}
+.egg::before{content:"";position:absolute;inset:0 0 auto 0;height:4px;background:linear-gradient(90deg,#b794ff,#ff7ab6)}
+.egg h2{font-family:var(--disp);font-size:clamp(28px,8vw,40px);line-height:1.2;margin:0;letter-spacing:-.01em;background:linear-gradient(135deg,var(--a1),var(--a2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.egg .by{position:absolute;left:18px;bottom:12px;font-family:'Caveat',cursive;font-weight:600;font-size:19px;color:var(--mute)}
+.egg .eggbtn{position:absolute;right:14px;bottom:10px;font-size:12px;font-weight:700;padding:6px 11px;border-radius:9px;background:rgba(255,255,255,.07);border:1px solid var(--line);color:var(--mute)}
+@keyframes eggfade{from{opacity:0}to{opacity:1}}
+@keyframes eggpop{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.egg,#eggModal{animation:none}}
 </style>
 </head>
 <body class="adj">
@@ -1057,6 +1078,7 @@ nav a.back{color:var(--ink);border-color:var(--line);background:var(--card)}
 </div>
 <div class="toast" id="toast"></div>
 <div class="pmodal" id="progModal" hidden onclick="if(event.target===this)closeProg()"><div class="psheet" id="progBody"></div></div>
+<div class="pmodal" id="eggModal" hidden onclick="closeEgg()"><div class="psheet egg" role="dialog" aria-live="polite"><h2 id="eggText"></h2><span class="by">By Mustafa Öztürk</span><button class="eggbtn" onclick="event.stopPropagation();closeEgg()">Tamam</button></div></div>
 <div class="pmodal" id="setModal" hidden onclick="if(event.target===this)closeSettings()"><div class="psheet sm" id="setBody"></div></div>
 
 <script>
@@ -1573,7 +1595,7 @@ function scope(){
   if(S.weak) its=its.filter(isWeak);
   return {gs,its};
 }
-const sigOf=()=>[...sel].sort().join(',')+'|'+S.weak;
+const sigOf=()=>[...sel].sort().join(',')+'|'+S.weak+'|'+pinVer;
 
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -1592,6 +1614,78 @@ function wpick(arr){
   }
   return lastPicked=pick(arr);
 }
+
+/* ===== Sık sorulsun: kullanıcının seçtiği zayıf kelimeler ===== */
+const itemByKey=new Map(items.map(i=>[i.key,i]));
+const wordByK=new Map();items.forEach(i=>{if(!wordByK.has(i.k))wordByK.set(i.k,i.w)});
+const PIN_LV={off:{l:'Kapalı',n:0},light:{l:'Hafif',n:15},mid:{l:'Orta',n:10},heavy:{l:'Yoğun',n:5}};
+let PINS=new Set(),PLVL='mid',pinVer=0,pinSince=0,pinOpen=false,FORCE=null;
+(function(){const d=LS.get('ka_pins',null);if(!d)return;
+  if(Array.isArray(d.keys))d.keys.forEach(v=>{const it=itemByKey.get(v),k=it?it.k:v;if(byKey.has(k))PINS.add(k)});
+  if(PIN_LV[d.lvl])PLVL=d.lvl})();
+const savePins=()=>{LS.set('ka_pins',{v:2,keys:[...PINS],lvl:PLVL});pinVer++};
+const isPin=it=>PINS.has(it.k);
+const cardPinned=c=>c.items?c.items.some(isPin):isPin(c);
+const pinPool=()=>scope().its.filter(isPin);
+const pinEvery=()=>PINS.size?PIN_LV[PLVL].n:0;
+function pinTurn(pool){const n=pinEvery();if(!n||!pool.length)return false;pinSince++;if(pinSince>=n){pinSince=0;return true}return false}
+function injectPins(list){
+  const n=pinEvery();if(!n||!list.length)return list;
+  const pi=pinPool(),pool=S.dir==='en'?pi:[...new Set(pi.map(i=>i.g))];
+  if(!pool.length)return list;
+  const out=[];let bag=[],cnt=0;
+  list.forEach(c=>{out.push(c);if(++cnt%(n-1)===0){if(!bag.length)bag=shuffle(pool.slice());out.push(bag.pop())}});
+  return out;
+}
+function refreshPinUI(key,on){
+  document.querySelectorAll('.wchip').forEach(b=>{if(b.dataset.k===key)b.classList.toggle('pin',on)});
+  drawPinBox();
+}
+function togglePin(key){
+  const w=wordByK.get(key);if(!w)return;
+  const on=!PINS.has(key);
+  on?PINS.add(key):PINS.delete(key);
+  savePins();refreshPinUI(key,on);
+  try{navigator.vibrate&&navigator.vibrate(on?20:[10,40,10])}catch(e){}
+  toast(on?`⭐ “${w}” sık sorulsun’a eklendi`:`“${w}” sık sorulsun’dan çıkarıldı`);
+}
+function unpin(key){if(!PINS.has(key))return;PINS.delete(key);savePins();refreshPinUI(key,false)}
+function setPinLvl(k){if(!PIN_LV[k])return;PLVL=k;pinSince=0;savePins();drawPinBox()}
+function clearPins(btn){
+  const label=btn.dataset.t||(btn.dataset.t=btn.textContent);
+  if(!btn.classList.contains('armed')){btn.classList.add('armed');btn.textContent='Emin misin? Tekrar tıkla';setTimeout(()=>{btn.classList.remove('armed');btn.textContent=label},3000);return}
+  PINS.clear();savePins();document.querySelectorAll('.wchip.pin').forEach(b=>b.classList.remove('pin'));drawPinBox();toast('Sık sorulsun listesi temizlendi');
+}
+function drawPinBox(){
+  const el=$('#pinbox');if(!el)return;
+  const n=PINS.size,lv=PIN_LV[PLVL],inScope=new Set(scope().its.filter(isPin).map(i=>i.k)).size;
+  const hint=!n?'Henüz kelime seçmedin. Aşağıdaki listede zayıf olduğunu düşündüğün bir kelimeye <b>basılı tut</b>; buraya eklenir.'
+    :lv.n?`Seçili testlerde, kartlarda ve grup kurmada her <b>${lv.n}</b> soruda bir seçili kelimelerinden biri araya girer (şu an kapsamda <b>${inScope}</b> seçili kelime var). Kelime hangi anlam grubunda olursa olsun geçerlidir. Çıkarmak için tekrar basılı tut.`
+    :'Seçili kelimelerin kayıtlı ama şu an araya karıştırılmıyor.';
+  el.innerHTML=`<div class="panel pinbox"><button class="scopetoggle" onclick="pinOpen=!pinOpen;drawPinBox()">
+    <span>⭐ <b>Sık sorulsun</b> · <b>${n}</b> kelime${n&&lv.n?` · <b style="color:var(--warn)">${lv.l}</b>`:''}</span><span class="chev ${pinOpen?'up':''}">▾</span></button>
+    ${pinOpen?`<div class="scopebody"><div class="seg s4">${Object.entries(PIN_LV).map(([k,v])=>
+      `<button class="${PLVL===k?'on':''}" onclick="setPinLvl('${k}')"><b>${v.l}</b><small>${v.n?v.n+' soruda 1':'araya girmez'}</small></button>`).join('')}</div>
+    <div class="hint">${hint}</div>
+    ${n?`<div class="pinlist">${[...PINS].map(k=>`<span class="pinchip"><b>${esc(wordByK.get(k)||k)}</b><button data-k="${esc(k)}" onclick="unpin(this.dataset.k)" aria-label="Çıkar">✕</button></span>`).join('')}</div>
+    <div class="prow"><button class="mini" onclick="clearPins(this)">Tümünü temizle</button></div>`:''}</div>`:''}</div>`;
+}
+(function bindPress(){
+  const v=$('#view');let t1,t2,chip=null,fired=false,x0=0,y0=0;
+  const clear=()=>{clearTimeout(t1);clearTimeout(t2);if(chip)chip.classList.remove('lp');chip=null};
+  v.addEventListener('pointerdown',e=>{
+    fired=false;
+    const c=e.target.closest&&e.target.closest('.wchip');
+    if(!c||(e.pointerType==='mouse'&&e.button!==0))return;
+    clear();chip=c;x0=e.clientX;y0=e.clientY;
+    t1=setTimeout(()=>c.classList.add('lp'),180);
+    t2=setTimeout(()=>{fired=true;c.classList.remove('lp');chip=null;togglePin(c.dataset.k)},550);
+  });
+  v.addEventListener('pointermove',e=>{if(chip&&Math.hypot(e.clientX-x0,e.clientY-y0)>10)clear()});
+  ['pointerup','pointercancel'].forEach(ev=>v.addEventListener(ev,clear));
+  v.addEventListener('click',e=>{if(fired){fired=false;e.stopPropagation();e.preventDefault()}},true);
+  v.addEventListener('contextmenu',e=>{if(e.target.closest&&e.target.closest('.wchip'))e.preventDefault()});
+})();
 function distractorGroups(base,filt){
   const {gs}=scope();
   let c=gs.filter(g=>g.test.type===base.test.type&&filt(g));
@@ -1695,9 +1789,10 @@ function viewList(){
       <button class="tg ${S.hideEn?'on':''}" onclick="S.hideEn=!S.hideEn;saveS();this.classList.toggle('on');drawList()">İngilizceyi gizle</button>
     </div>
   </div>
-  <div class="legend"><span><i></i>Yeni</span><span><i style="background:var(--warn)"></i>Çalışılıyor (1–7)</span><span><i style="background:var(--ok)"></i>Öğrenildi (8+ / 10, en az 1 test doğrusu)</span><span>Kartlar en fazla 2 puan kazandırır</span><span><b style="color:var(--warn)">*</b> Kitapta yıldızlı</span><span>🔊 Kelimeye tıkla → telaffuz</span></div>
+  <div id="pinbox"></div>
+  <div class="legend"><span><i></i>Yeni</span><span><i style="background:var(--warn)"></i>Çalışılıyor (1–7)</span><span><i style="background:var(--ok)"></i>Öğrenildi (8+ / 10, en az 1 test doğrusu)</span><span>Kartlar en fazla 2 puan kazandırır</span><span><b style="color:var(--warn)">*</b> Kitapta yıldızlı</span><span>🔊 Kelimeye tıkla → telaffuz</span><span><b style="color:var(--warn)">★</b> Kelimeye basılı tut → sık sorulsun</span></div>
   <div id="lres"></div>`;
-  drawList();
+  drawPinBox();drawList();
 }
 function drawList(){
   const {gs,its}=scope();
@@ -1714,7 +1809,7 @@ function drawList(){
 }
 function gcard(g,q){
   const ws=g.items.map(it=>{const hit=q&&(it.k.includes(q)||norm(it.m).includes(q));
-    return `<button class="wchip m${lvlIt(it)} ${hit?'hit':''}" title="Puan: ${mast(it)} / 10" data-w="${esc(it.w)}" onclick="this.querySelectorAll('.cover').forEach(e=>e.classList.remove('cover'));speak(this.dataset.w)"><span class="ww ${S.hideEn?'cover':''}">${esc(it.w)}${it.star?'<sup>*</sup>':''}</span>${it.m?`<span class="wm ${S.hideTr?'cover':''}">${esc(it.m)}</span>`:''}${othersOf(it).length?`<span class="wo ${S.hideTr?'cover':''}">↳ ${othersOf(it).map(o=>esc(o.tr)+' · '+tlab(o)).join(' / ')}</span>`:''}</button>`}).join('');
+    return `<button class="wchip m${lvlIt(it)} ${hit?'hit':''} ${isPin(it)?'pin':''}" title="Puan: ${mast(it)} / 10" data-k="${esc(it.k)}" data-w="${esc(it.w)}" onclick="this.querySelectorAll('.cover').forEach(e=>e.classList.remove('cover'));speak(this.dataset.w)"><span class="ww ${S.hideEn?'cover':''}">${esc(it.w)}${it.star?'<sup>*</sup>':''}</span>${it.m?`<span class="wm ${S.hideTr?'cover':''}">${esc(it.m)}</span>`:''}${othersOf(it).length?`<span class="wo ${S.hideTr?'cover':''}">↳ ${othersOf(it).map(o=>esc(o.tr)+' · '+tlab(o)).join(' / ')}</span>`:''}</button>`}).join('');
   const notes=g.items.filter(i=>i.note).map(i=>`<div class="note">📝 <b>${esc(i.w)}</b> — ${esc(i.note)}</div>`).join('');
   return `<article class="gcard"><header><span class="gl">${g.letter}</span><h4 class="${S.hideTr?'cover':''}" onclick="this.classList.remove('cover')">${esc(g.tr)}</h4><span class="gc">${g.items.length}</span></header><div class="wl">${ws}</div>${notes}</article>`;
 }
@@ -1723,7 +1818,9 @@ let F=null;
 function viewFlash(){if(!F||F.sig!==sigOf()+S.dir) newDeck();drawFlash()}
 function newDeck(list){
   const {gs,its}=scope();
+  const fresh=!list;
   if(!list) list=S.dir==='en'?shuffle(its.slice()):shuffle((S.weak?gs.filter(g=>its.some(i=>i.g===g)):gs).slice());
+  if(fresh) list=injectPins(list);
   F={sig:sigOf()+S.dir,deck:list,i:0,flip:false,know:0,again:0,uniq:list.length,unk:new Set(),seen:new Set()};
 }
 const fkey=c=>c.items?'grp|'+c.id:c.key;
@@ -1759,7 +1856,7 @@ function drawFlash(){
   const done=F.i, total=F.deck.length;
   let front,back;
   if(S.dir==='en'){
-    front=`<div class="ftag">${c.g.test.short} · ${c.g.letter}</div>${fcountHTML(c)}<div class="bigword">${esc(c.w)}${c.star?'<sup style="color:var(--warn);font-size:.4em">*</sup>':''}</div>
+    front=`<div class="ftag">${cardPinned(c)?'⭐ ':''}${c.g.test.short} · ${c.g.letter}</div>${fcountHTML(c)}<div class="bigword">${esc(c.w)}${c.star?'<sup style="color:var(--warn);font-size:.4em">*</sup>':''}</div>
       <button class="speak" onclick="event.stopPropagation();speak('${esc(c.w).replace(/'/g,"\\'")}')">🔊</button><div class="fhint">Çevirmek için dokun<kbd>Space</kbd></div>`;
     back=`<div class="ftag">ANLAM</div>${fcountHTML(c)}
       <div class="bword">${esc(c.w)}</div>
@@ -1768,7 +1865,7 @@ function drawFlash(){
       ${othersOf(c).length?`<div class="fpoly"><div class="ph">Bu kelimenin diğer anlamları</div>${othersOf(c).map(o=>`<div class="fo"><span class="gl sm">${o.letter}</span><b>${esc(o.tr)}</b><em>${tlab(o)}</em></div>`).join('')}</div>`:''}
       ${c.note?`<div class="note" style="margin-top:14px">📝 ${esc(c.note)}</div>`:''}`;
   }else{
-    front=`<div class="ftag">${c.test.short} · ${c.letter}</div>${fcountHTML(c)}<div class="bigtr" style="font-size:clamp(22px,4.4vw,34px)">${esc(c.tr)}</div>
+    front=`<div class="ftag">${cardPinned(c)?'⭐ ':''}${c.test.short} · ${c.letter}</div>${fcountHTML(c)}<div class="bigtr" style="font-size:clamp(22px,4.4vw,34px)">${esc(c.tr)}</div>
       <div class="qsub">Bu anlamdaki ${c.items.length} kelimeden kaçını hatırlıyorsun?</div><div class="fhint">Çevirmek için dokun<kbd>Space</kbd></div>`;
     back=`<div class="ftag">KELİMELER</div>${fcountHTML(c)}<div class="bigtr" style="font-size:16px;opacity:.8">${esc(c.tr)}</div>
       <div class="syns list">${c.items.map(x=>`<span><b>${esc(x.w)}</b>${x.m?`<i>${esc(x.m)}</i>`:''}${othersOf(x).length?`<i class="oth">↳ ${othersOf(x).map(o=>esc(o.tr)+' · '+tlab(o)).join(' / ')}</i>`:''}</span>`).join('')}</div>`;
@@ -1792,7 +1889,7 @@ function grade(ok){
   tally(ok); F.seen.add(c);
   if(ok){F.know++;F.unk.delete(c)}
   else{F.again++;F.unk.add(c);F.deck.splice(Math.min(F.deck.length,F.i+3+(Math.random()*3|0)),0,c)}
-  F.i++;F.flip=false;drawFlash();
+  F.i++;F.flip=false;drawFlash();eggTick();
 }
 function bindSwipe(){
   const el=$('#fc');if(!el)return;
@@ -1838,8 +1935,16 @@ let Q=null;const QN=15;
 const QTITLE={meaning:'Anlam Testi',syn:'Eş Anlam Testi',odd:'Farklı Olanı Bul'};
 function viewQuiz(kind){if(!Q||Q.sig!==sigOf()+kind) newQuiz(kind);drawQuiz()}
 function newQuiz(kind,pool){Q={kind,sig:sigOf()+kind,i:0,score:0,missed:[],ans:null,pool:pool||null};Q.cur=gen()}
-function gen(){for(let t=0;t<40;t++){const q=({meaning:genMeaning,syn:genSyn,odd:genOdd})[Q.kind]();if(q)return q}return null}
-function poolNow(){const {its}=scope();return (Q.pool&&Q.pool.length)?Q.pool:its}
+function gen(){
+  const f=({meaning:genMeaning,syn:genSyn,odd:genOdd})[Q.kind];
+  const pp=(Q.pool&&Q.pool.length)?[]:pinPool();
+  if(pinTurn(pp)){
+    FORCE=pp;
+    try{for(let t=0;t<20;t++){const q=f();if(q)return q}}finally{FORCE=null}
+  }
+  for(let t=0;t<40;t++){const q=f();if(q)return q}return null
+}
+function poolNow(){if(FORCE)return FORCE;const {its}=scope();return (Q.pool&&Q.pool.length)?Q.pool:its}
 const othersOf=it=>[...byKey.get(it.k)].filter(g=>g!==it.g);
 const tlab=g=>`${g.test.type==='adj'?'ADJ':'VERB'} ${g.test.n}`;
 function polyLines(words,g){
@@ -1920,7 +2025,7 @@ function drawQuiz(){
   $('#view').innerHTML=`<div class="stage">
     <div class="meta"><span>${QTITLE[k]} · Soru <b>${Q.i+1}</b> / ${QN}</span><span>Puan <b>${Q.score}</b></span></div>
     <div class="bar"><i style="width:${(Q.i+(a!=null?1:0))/QN*100}%"></i></div>
-    <div class="qcard"><div class="ftag">${q.it.g.test.short}</div>${q.prompt}<div class="qsub">${q.sub}</div></div>
+    <div class="qcard"><div class="ftag">${isPin(q.it)?'⭐ ':''}${q.it.g.test.short}</div>${q.prompt}<div class="qsub">${q.sub}</div></div>
     <div class="opts">${opts}</div>${ex}</div>`;
 }
 function answer(i){
@@ -1929,15 +2034,17 @@ function answer(i){
   q.rec(o.ok,o);tally(o.ok);drawQuiz();
   const nb=$('#nextBtn');if(nb&&isMobile())nb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function nextQ(){Q.i++;Q.ans=null;if(Q.i<QN)Q.cur=gen();drawQuiz();drawScope();toView()}
+function nextQ(){Q.i++;Q.ans=null;if(Q.i<QN)Q.cur=gen();drawQuiz();drawScope();toView();eggTick()}
 
 let B=null;const BN=10;
 function viewBuild(){if(!B||B.sig!==sigOf()) newBuild();drawBuild()}
 function newBuild(){B={sig:sigOf(),i:0,score:0};B.cur=genBuild()}
 function genBuild(){
   const {its}=scope();
+  const pp=pinPool(),pins=pinTurn(pp)?pp:null;
   for(let t=0;t<30;t++){
-    const it=wpick(its.filter(i=>dedupeK(i.g.items).length>=3)); if(!it) return null;
+    const usePin=!!pins&&t<15;
+    const it=wpick((usePin?pins:its).filter(i=>dedupeK(i.g.items).length>=3)); if(!it){if(usePin)continue;return null}
     const g=it.g; const uniq=dedupeK(g.items);
     const right=sample(uniq,Math.min(6,uniq.length));
     const cg=distractorGroups(g,x=>!related(x,g));
@@ -1973,7 +2080,7 @@ function drawBuild(){
   $('#view').innerHTML=`<div class="stage">
     <div class="meta"><span>Grup Kur · <b>${B.i+1}</b> / ${BN}</span><span>Puan <b>${B.score}</b></span></div>
     <div class="bar"><i style="width:${(B.i+(c.checked?1:0))/BN*100}%"></i></div>
-    <div class="qcard"><div class="ftag">${c.g.test.short}</div><div class="qsub" style="margin:0 0 8px">Bu anlama gelen <b style="color:var(--text)">${nRight}</b> kelimeyi seç</div>
+    <div class="qcard"><div class="ftag">${c.chips.some(x=>x.ok&&isPin(x.it))?'⭐ ':''}${c.g.test.short}</div><div class="qsub" style="margin:0 0 8px">Bu anlama gelen <b style="color:var(--text)">${nRight}</b> kelimeyi seç</div>
       <div class="bigtr" style="font-size:clamp(20px,4vw,30px)">${esc(c.g.tr)}</div></div>
     <div class="bchips">${chips}</div>${foot}</div>`;
 }
@@ -1985,7 +2092,7 @@ function checkB(){
   if(perfect)B.score++;tally(perfect);drawBuild();
   const nb=$('#nextBtn');if(nb&&isMobile())nb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
-function nextB(){B.i++;if(B.i<BN)B.cur=genBuild();drawBuild();drawScope();toView()}
+function nextB(){B.i++;if(B.i<BN)B.cur=genBuild();drawBuild();drawScope();toView();eggTick()}
 
 document.addEventListener('keydown',e=>{
   if(curRoute!=='kelime'||modalOpen())return;
@@ -2023,7 +2130,7 @@ function goTest(id){
 }
 function studyWeak(){S.type='mix';sel=new Set(tests.map(x=>x.id));S.weak=true;saveS();closeProg();render()}
 async function packProg(){
-  let bytes=new TextEncoder().encode(JSON.stringify({app:'memoria-verbi',v:3,t:Date.now(),P})),tag='MV3:';
+  let bytes=new TextEncoder().encode(JSON.stringify({app:'memoria-verbi',v:3,t:Date.now(),P,pins:{keys:[...PINS],lvl:PLVL}})),tag='MV3:';
   if(window.CompressionStream){
     try{
       const z=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
@@ -2044,7 +2151,8 @@ async function unpackProg(code){
   }
   const d=JSON.parse(new TextDecoder().decode(bytes));
   if(!d||!d.P||typeof d.P!=='object')throw new Error('bad');
-  return cleanProg(d.v===2?fromLabelKeys(d.P):d.P);
+  const pk=d.pins&&Array.isArray(d.pins.keys)?[...new Set(d.pins.keys.map(String))].filter(k=>byKey.has(k)):[];
+  return {P:cleanProg(d.v===2?fromLabelKeys(d.P):d.P),pins:pk,lvl:d.pins&&PIN_LV[d.pins.lvl]?d.pins.lvl:null};
 }
 function fillTransfer(){packProg().then(c=>{const o=$('#progOut');if(o)o.value=c}).catch(()=>{})}
 function copyProg(){
@@ -2057,7 +2165,9 @@ async function pasteProg(){
   const v=$('#progIn').value;
   if(!v.trim()){toast('Önce kodu yapıştır');return}
   try{
-    P=mergeProg(P,await unpackProg(v));dirty=true;saveProg(true);
+    const u=await unpackProg(v);
+    P=mergeProg(P,u.P);dirty=true;saveProg(true);
+    if(u.pins.length){if(!PINS.size&&u.lvl)PLVL=u.lvl;u.pins.forEach(k=>PINS.add(k));savePins()}
     render();drawProg();toast('İlerleme aktarıldı')
   }catch(e){toast('Kod okunamadı')}
 }
@@ -2094,7 +2204,7 @@ function drawProg(){
     <div class="psec"><h3>En çok zorlandığın kelimeler</h3>${weakList.length?`<ul class="pweak">${weakList.map(i=>`<li><b>${esc(i.w)}</b><span>${esc(i.g.tr)}</span></li>`).join('')}</ul><div class="prow"><button class="mini" onclick="studyWeak()">Sadece zayıfları çalış</button></div>`:'<p class="pnote">Henüz zayıf kelime yok.</p>'}</div>
     <details class="ptransfer" ontoggle="if(this.open)fillTransfer()">
       <summary>İlerlemeyi başka yere aktar</summary>
-      <p class="pnote">İlerlemeni başka bir tarayıcıya ya da uygulamaya taşımak için burada kodu kopyala, diğer yerde bu bölümü açıp kodu yapıştır. Mevcut ilerlemeyle birleşir, hiçbir şey silinmez.</p>
+      <p class="pnote">İlerlemeni ve “sık sorulsun” kelimelerini başka bir tarayıcıya ya da uygulamaya taşımak için burada kodu kopyala, diğer yerde bu bölümü açıp kodu yapıştır. Mevcut ilerlemeyle birleşir, hiçbir şey silinmez.</p>
       <textarea id="progOut" class="ptext" rows="2" readonly onclick="this.select()"></textarea>
       <div class="prow"><button class="mini" onclick="copyProg()">Kodu kopyala</button></div>
       <textarea id="progIn" class="ptext" rows="2" placeholder="Başka yerden kopyaladığın kodu buraya yapıştır" spellcheck="false"></textarea>
@@ -2103,13 +2213,38 @@ function drawProg(){
 }
 function openProg(){drawProg();$('#progModal').hidden=false;document.body.style.overflow='hidden'}
 function closeProg(){$('#progModal').hidden=true;document.body.style.overflow=''}
-const modalOpen=()=>!$('#progModal').hidden||!$('#setModal').hidden;
+const modalOpen=()=>!$('#progModal').hidden||!$('#setModal').hidden||!$('#eggModal').hidden;
+/* ===== Sürpriz pencereler (easter egg) ===== */
+const EGGS=["Kelime candır","May'ler but'a, not'lar but'a!","So that - can","Allah'ını seven çalışsın arkadaşlar"];
+const EGG_MIN=25,EGG_SPAN=35;   // iki pencere arası 25–60 adım (rastgele), ortalama ~42
+const eggNextGap=()=>EGG_MIN+Math.floor(Math.random()*(EGG_SPAN+1));
+let EGG_ON=LS.get('ka_egg',true)!==false,eggSince=0,eggGap=eggNextGap(),eggBag=[],eggLast=-1;
+function showEgg(i){
+  if(!$('#eggModal').hidden)return;
+  $('#eggText').textContent=EGGS[i];
+  $('#eggModal').hidden=false;document.body.style.overflow='hidden';
+}
+function closeEgg(){$('#eggModal').hidden=true;document.body.style.overflow=''}
+function eggTick(){
+  if(!EGG_ON||!$('#eggModal').hidden||modalOpen())return;
+  eggSince++;
+  if(eggSince<eggGap)return;
+  eggSince=0;eggGap=eggNextGap();
+  if(!eggBag.length){eggBag=shuffle(EGGS.map((_,i)=>i));if(eggBag.length>1&&eggBag[eggBag.length-1]===eggLast)eggBag.reverse()}
+  eggLast=eggBag.pop();showEgg(eggLast);
+}
+function toggleEgg(btn){EGG_ON=!EGG_ON;LS.set('ka_egg',EGG_ON);eggSince=0;eggGap=eggNextGap();btn.textContent=EGG_ON?'Açık':'Kapalı'}
+document.addEventListener('keydown',e=>{
+  if($('#eggModal').hidden)return;
+  if(e.key==='Escape'||e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();closeEgg()}
+},true);
 function drawSettings(){
   const bad=!(STORAGE_OK&&saveOK);
   $('#setBody').innerHTML=`
     <div class="phead"><h2>Ayarlar</h2><button class="pclose" onclick="closeSettings()" aria-label="Kapat">✕</button></div>
     <p class="sstate${bad?' bad':''}">${bad?'⚠️ Tarayıcı kaydı çalışmıyor; ilerleme sayfa kapanınca silinebilir.':'💾 İlerlemen bu cihazın tarayıcısında saklanıyor.'}</p>
     <div class="srow"><div><b>Uygulamayı güncelle</b><small>İnternetten son sürümü yükler.</small></div><button class="mini" onclick="checkUpdate(this)">Güncelle</button></div>
+    <div class="srow"><div><b>Sürpriz pencereler</b><small>Test çözerken ara sıra çıkan şaka pencereleri.</small></div><button class="mini" onclick="toggleEgg(this)">${EGG_ON?'Açık':'Kapalı'}</button></div>
     <div class="srow"><div><b>İlerlemeyi sıfırla</b><small>Tüm ilerleme silinir, geri alınamaz.</small></div><button class="mini" onclick="resetProg(this)">Sıfırla</button></div>`;
 }
 function openSettings(){drawSettings();$('#setModal').hidden=false;document.body.style.overflow='hidden'}
