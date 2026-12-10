@@ -1,4 +1,4 @@
-const V='mv-v18';
+const V='mv-v21';
 const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 

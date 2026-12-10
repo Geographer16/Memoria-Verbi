@@ -212,6 +212,18 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
 .verdict{font-weight:800;font-size:15px;padding:12px 14px;border-radius:12px}
 .verdict.ok{background:rgba(62,224,161,.12);color:#9ff5d2}
 .verdict.no{background:rgba(255,107,129,.12);color:#ffb3c0}
+.opts.two{grid-template-columns:1fr 1fr}
+.cjsteps{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:14px;font-size:12.5px;font-weight:800;flex-wrap:wrap}
+.cjsteps span{padding:5px 11px;border-radius:99px;background:rgba(255,255,255,.06);color:var(--mute);border:1px solid var(--line)}
+.cjsteps span.now{background:rgba(255,180,84,.16);color:#ffd9a0;border-color:rgba(255,180,84,.4)}
+.cjsteps span.ok{background:rgba(62,224,161,.12);color:#9ff5d2;border-color:transparent}
+.cjsteps span.no{background:rgba(255,107,129,.12);color:#ffb3c0;border-color:transparent}
+.cjsteps i{font-style:normal;color:var(--mute)}
+.verdict small{display:block;font-weight:600;opacity:.9;margin-top:5px;font-size:13px;line-height:1.5}
+.catlab{grid-column:1/-1;margin:14px 0 2px;padding:8px 12px;border-radius:10px;font-weight:800;font-size:13px;letter-spacing:.08em;text-transform:uppercase;background:rgba(255,255,255,.05);border-left:4px solid var(--a1)}
+.catlab:first-child{margin-top:0}
+.catlab.z{border-left-color:#ff6f91;color:#ffb3c0}
+.catlab.p{border-left-color:#3ee0a1;color:#9ff5d2}
 .mini-g{background:rgba(0,0,0,.22);border:1px solid var(--line);border-radius:14px;padding:12px;text-align:left}
 .mg-h{display:flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.03em;margin-bottom:8px}
 .mg-h em{margin-left:auto;font-style:normal;font-size:11px;color:var(--mute);font-weight:700}
@@ -313,10 +325,10 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
   body.study.showscope .scopetoggle{display:none}
   body.study.showscope .scopebody{margin-top:0}
   body.study .fbar{display:flex}
-  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:20;display:grid;grid-template-columns:repeat(6,1fr);gap:2px;
+  .tabs{position:fixed;left:0;right:0;bottom:0;margin:0;z-index:20;display:grid;grid-template-columns:repeat(7,1fr);gap:1px;
     padding:6px calc(6px + env(safe-area-inset-right)) calc(6px + env(safe-area-inset-bottom)) calc(6px + env(safe-area-inset-left));
     background:rgba(14,12,26,.94);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid var(--line);overflow:visible}
-  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 2px;font-size:10.5px;border-radius:12px;border:0}
+  .tab{display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 1px;font-size:10px;border-radius:12px;border:0}
   .tab em{margin:0;font-size:20px;line-height:1}
   .tab .f{display:none}.tab .s{display:block}
   .tab.on{box-shadow:none;background:color-mix(in srgb,var(--a1) 22%,transparent)}
@@ -400,6 +412,51 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
 .pweak li span{color:var(--mute);font-size:12px;text-align:right}
 .prow{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .pnote{font-size:12px;color:var(--mute);line-height:1.5;margin:8px 0 0}
+.pconf{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pconf li{padding:9px 12px;border-radius:11px;background:var(--panel);border:1px solid var(--line)}
+.pconf li div{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.pconf li em{font-style:normal;color:var(--warn);font-weight:800;font-size:12px}
+.pconf li span{display:block;margin-top:3px;color:var(--mute);font-size:12px;line-height:1.45}
+.pconf li u{text-decoration:none;color:var(--ok)}.pconf li s{text-decoration:none;color:var(--bad)}
+.mini.on{color:#140f24;background:var(--warn);border-color:var(--warn)}
+.mapbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.mapbar .search{flex:1 1 200px}
+.mapbar .mini{height:42px;min-width:42px;font-size:14px}
+.mapbar .mini:disabled{opacity:.35}
+.mseg{display:flex;gap:4px;margin-left:auto}
+.msug{position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:8;background:#16132a;border:1px solid var(--line);border-radius:12px;overflow:hidden;box-shadow:0 14px 30px -10px rgba(0,0,0,.6)}
+.msug[hidden]{display:none}
+.msug button{display:flex;justify-content:space-between;align-items:center;gap:10px;width:100%;padding:10px 14px;text-align:left;font-size:14px;color:var(--text);border-bottom:1px solid var(--line)}
+.msug button:last-child{border-bottom:0}
+.msug button span{color:var(--mute);font-size:12px;text-align:right}
+.mapbox{border:1px solid var(--line);border-radius:18px;background:radial-gradient(ellipse at 50% 45%,rgba(183,148,255,.10),transparent 70%),var(--panel);overflow:hidden}
+#msvg{display:block;width:100%;height:auto;touch-action:pan-y pinch-zoom;user-select:none;-webkit-user-select:none}
+.me{stroke:#fff;stroke-linecap:round}
+.me.hot{stroke:var(--a1)}
+.mn{cursor:pointer}
+.mn circle{fill:rgba(255,255,255,.3);stroke:rgba(255,255,255,.55);stroke-width:1.2}
+.mn.s1 circle{fill:var(--warn);stroke:transparent}
+.mn.s2 circle{fill:var(--ok);stroke:transparent}
+.mn.seed circle{stroke:var(--a1);stroke-width:4}
+.mn.sel circle{stroke:#fff;stroke-width:3}
+.mn text{font-size:11px;font-weight:600;fill:var(--text);paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round;pointer-events:none}
+.mlegend{display:flex;gap:14px;flex-wrap:wrap;align-items:center;font-size:11.5px;color:var(--mute);margin:10px 2px 0}
+.mlegend .d{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.mlegend .d.s0{background:rgba(255,255,255,.35)}.mlegend .d.s1{background:var(--warn)}.mlegend .d.s2{background:var(--ok)}
+.mcard{margin-top:12px;padding:14px 16px;border-radius:16px;background:var(--panel);border:1px solid var(--line)}
+.mc-h{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mc-h b{font-family:var(--disp);font-size:24px}
+.speak.sm{margin:0;width:34px;height:34px;font-size:15px}
+.mchip{margin-left:auto;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.08);color:var(--mute)}
+.mchip.s1{background:rgba(255,195,92,.16);color:var(--warn)}.mchip.s2{background:rgba(62,224,161,.16);color:var(--ok)}
+.mc-m{margin-top:6px;font-size:15px}
+.mc-r{margin-top:4px;font-size:12.5px;color:var(--mute)}
+.mc-gs{display:flex;flex-direction:column;gap:5px;margin-top:10px}
+.mc-gs span{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:7px 10px;border-radius:9px;background:rgba(0,0,0,.2)}
+.mc-gs em{font-style:normal;color:var(--mute);font-size:11px;white-space:nowrap}
+
+.stat.today{min-width:140px}
+@media(max-width:620px){.stat.today{flex:1 1 100%}}
 .ptransfer{margin-top:22px;border-top:1px solid var(--line);padding-top:14px}
 .ptransfer summary{cursor:pointer;font-size:13px;color:var(--mute);list-style:none}
 .ptransfer summary::-webkit-details-marker{display:none}
@@ -1472,70 +1529,52 @@ const RAW = `
 [8]İŞGAL ETMEK - ELE GEÇİRMEK|Invade;Occupy;Annex;Conquer;Seize;Capture;Take hold of / take control of
 [9]TAKVİYE ETMEK - GÜÇLENDİRMEK|Fortify;Strengthen;Reinforce;Toughen
 
-#conj 1 Zıtlık · Beklenmeyen Durum
-[a]-E RAĞMEN · Bağlaç + SVO|Although=-e rağmen, -diği halde{Although some individuals may experience adverse reactions to certain vitamins, the majority of people benefit significantly from adequate intake of these essential nutrients.};Though=-e rağmen{Cümle sonunda da gelebilir: Millions still live in extreme conditions due to economic inequality and lack of access to basic services, though various countries have implemented policies to combat poverty.};Even though=-e rağmen (daha vurgulu){Even though mental health awareness has increased significantly in recent years, stigma and lack of access to care still hinder many individuals from seeking help.};Much as=çok -sa da, -e rağmen{Although / though ile aynı anlam, daha resmî ve vurgulu.};While*=-e rağmen, -iken{While advancements in technology have facilitated instant communication, they have given rise to concerns over privacy and cybersecurity.};Even if=-se bile{Misinformation will likely continue to spread rapidly among users even if the government implements stricter regulations on social media.}
-[b]-E RAĞMEN · Edat + Noun / V-ing|Despite=-e rağmen{Despite the promise of a better life, many immigrants face significant challenges when they arrive in a new country.};In spite of=-e rağmen{Governments around the world struggle to implement effective environmental policies in spite of rising awareness about climate change.};Notwithstanding=-e rağmen (resmî);For all=-e rağmen, -e bakmayarak
-[c]ANCAK, YİNE DE · SVO. Bağlaç, SVO|However=ancak, ne var ki{Globalization has led to increased cultural exchange and economic integration. However, it has worsened income inequality in some regions.};Nevertheless=yine de, buna rağmen{Researchers have made significant strides in understanding the brain's Aha moments. Nevertheless, the exact neural mechanisms behind these insights are still not fully understood.};Nonetheless=yine de, buna rağmen;Even so=buna rağmen, öyle olsa bile;But=ama, fakat{Genelde virgülle bağlar: SVO, but SVO. Social media can facilitate remote learning and collaboration, but it is a source of distraction and procrastination for students.};Yet=yine de, ama{The theory of relativity has transformed our understanding of space and time. Yet its principles can be difficult to grasp without a solid foundation in physics.};Still=yine de, hâlâ{Ana cümlede zıtlık bağlacını pekiştirmek için de kullanılır: Although social media has revolutionized communication, it still poses significant challenges to privacy and personal data security.}
-#conj 2 Zıtlık · Tam Zıtlık / Karşılaştırma
-[a]OYSA, HALBUKİ · Bağlaç + SVO|Whereas=oysa, halbuki, -iken{Whereas literature and philosophy encourage deep reflection and abstract thinking, mathematics and engineering highlight logical reasoning and precise calculations.};While*=oysa, -iken{Regular exercise strengthens the heart and improves circulation while a sedentary lifestyle increases the risk of cardiovascular diseases.}
-[b]-İN AKSİNE · Edat + Noun|In contrast to=-in aksine{In contrast to traditional textbooks, video games offer interactive learning experiences. (İki şeyi karşılaştırır. Bir inanışa karşı çıkarken contrary to kullanılır.)};Unlike=-in aksine, -den farklı olarak{Unlike architecture, which emphasizes visual aesthetics, urban planning focuses on the social and economic dynamics of city development.};As opposed to=-in aksine, -in yerine{People increasingly prefer streaming services as opposed to traditional television. (= rather than)};Contrary to=-in aksine{Cultural assimilation does not necessarily lead to a decrease in ethnic tensions contrary to prevalent belief. (does not necessarily = illa ki ... olması gerekmez)}
-[c]AKSİNE, TERSİNE · SVO. Bağlaç, SVO|In contrast=buna karşılık, buna karşın{Many people have supported the proposal. In contrast, others have opposed it very strongly.};By contrast=buna karşılık, buna karşın;Conversely=tersine, öte yandan{Studies indicate that sleep deprivation negatively affects emotional regulation. Conversely, adequate sleep is associated with improved mood and psychological resilience.};On the contrary=aksine, tam tersine{İki şeyi karşılaştırmaz, önceki (genelde olumsuz) ifadeyi reddedip doğrusunu söyler. The human brain does not operate solely through conscious thought processes. On the contrary, studies demonstrate that a significant portion of cognitive function occurs unconsciously.};On the other hand=öte yandan{Africa faces challenges in healthcare infrastructure. On the other hand, Asia has made significant strides in medical technology and accessibility.}
-[d]BİLGİ DÜZELTMESİ · SVO. Bağlaç, SVO|Rather=aksine, daha doğrusu{Poverty should not be viewed as a lack of financial resources. Rather, it must be regarded as a complex web of interconnected factors. (Önceki cümlede genelde not ile yanlış bilgi verilir.)};Instead=bunun yerine, aksine{Immigration is not a threat to national identity or security. Instead, it is an opportunity to embrace diversity and foster cultural exchange.};Actually=aslında, gerçekte;As a matter of fact=aslında, gerçekte;In reality=gerçekte, aslında;In fact=aslında, gerçekte
-[e]BİLGİ DÜZELTMESİ · Edat + Noun|Rather than=-mektense, -mek yerine;Instead of=-mek yerine, -in yerine
-#conj 3 Zıtlık · Koşul Zarfları ve Benzer İfadeler
-[a]-E BAKILMAKSIZIN, OLSUN OLMASIN|Whether or not=olsun olmasın, -e bakılmaksızın{Whether or not the governments adequately address income inequality, it remains a significant social issue that hinders economic growth.};Regardless of=-e bakılmaksızın, -e aldırmadan{Regardless of advancements in technology, cyberbullying continues to be a significant social issue that affects young people.};Irrespective of=-e bakılmaksızın, -den bağımsız olarak{Implicit biases and discriminatory practices persist irrespective of how much we value diversity and inclusivity.}
-[b]NE OLURSA OLSUN · NE KADAR ... OLSA DA|No matter what=ne olursa olsun{No matter + soru kelimesi (what / when / how ...). No matter what interventions are put in place to tackle mental health issues, lack of access to care poses significant barriers to treatment.};No matter when=ne zaman olursa olsun;However (+ adj / adv)=ne kadar ... olsa da{However + sıfat / zarf + özne + fiil. However expensive the implementation of universal healthcare may be, it is a necessary investment to ensure fair access to medical services.}
-[c]-MEDİKÇE, -MEZSE · -SE BİLE|Unless=-medikçe, -mezse{Unless + olumlu fiil. Anlamı: if ... not.};Even if=-se bile, olsa bile
-[d]AKSİ HALDE, YOKSA|Or (else)=yoksa, aksi halde;Otherwise=aksi halde, yoksa
-[e]OLMASAYDI · ... -MEYDİ|But for=olmasaydı, -meseydi{But for / Without + isim, ... would (have) V3.};Without=-siz, olmadan, olmasaydı;If it weren't for=olmasaydı (şimdiki durum);If it hadn't been for=olmasaydı (geçmiş durum)
-#conj 4 Sebep · Bağlaçlar ve Edatlar
-[a]ÇÜNKÜ, -DİĞİ İÇİN · Bağlaç + SVO|Because=çünkü, -diği için{Because subway systems provide alternative transportation options and serve as evacuation routes in times of crisis, they play an important role in emergency response and disaster recovery.};Since=-diği için, çünkü{Subway systems play an important role in emergency response and disaster recovery since they provide alternative transportation options and serve as evacuation routes in times of crisis.};As*=-diği için, çünkü{As the museum was closed for renovation, the tourists visited the old bazaar instead. (Dikkat: As people age… gibi grow / become / increase ile -dikçe anlamına gelir.)};Now that=artık -diğine göre, madem ki{Now that the negative impacts of fast fashion on the environment and workers' rights have come to light, consumers must take responsibility for their purchasing decisions.};Given that=-diğine göre, göz önüne alındığında{Given that artificial intelligence has the potential to transform various industries, it could be essential to establish ethical guidelines to ensure its responsible use.};In that=-diği bakımdan, -diği için;Seeing that=-diğine göre, madem ki;Knowing that=-diğini bilerek, -diği için;Inasmuch as=-diği için (resmî), -diği ölçüde;Considering that=-diği düşünülürse, -e bakılırsa{Considering that he has no experience, he did a great job.};For=çünkü{For + SVO. Ana cümleden sonra gelir.}
-[b]-DEN DOLAYI · Edat + Noun / V-ing / Noun Clause|Because of=-den dolayı{The prevalence of mental health issues among young adults is alarming because of the increased pressure to succeed in a highly competitive academic environment.};Due to=-den dolayı{Many flights were cancelled due to the heavy snowfall.};Owing to=-den dolayı{Owing to the pervasiveness of social media which has become an integral part of daily life, individuals are increasingly exposed to a vast amount of information.};On account of=-den dolayı;In view of=göz önüne alındığında, -den dolayı;As a result of=-in sonucunda, -den dolayı;As a consequence of=-in sonucunda, -den dolayı;Given=göz önüne alındığında{Given + isim. (given that = bağlaç, given = edat)}
-[c]SAYESİNDE · Olumlu Sebep|Thanks to=sayesinde{Thanks to advancements in technology, we can now communicate with people on the other side of the world. (Genelde olumlu sebep)}
-[d]BÖYLECE · -EREK|Thereby (+ V-ing)=böylece, -erek{Thereby + V-ing. Anlamı: so.}
-[e]YOLUYLA, ARACILIĞIYLA|Via=yoluyla, aracılığıyla;With=ile, -le;Through=aracılığıyla, yoluyla;By means of=yoluyla, aracılığıyla;By virtue of=sayesinde, -in gücüyle
-#conj 5 Sonuç ve Örnekleme
-[a]BU YÜZDEN, SONUÇ OLARAK · SVO. Bağlaç, SVO|Therefore=bu yüzden, bu nedenle{Ancient Egyptians recorded their history on stones and walls. Therefore, anthropologists have been able to depict their way of life.};Hence=bu nedenle, dolayısıyla{Vaccination rates have declined in some communities. Hence, public health campaigns must focus on educating the population about vaccine safety and efficacy.};Thus=böylece, dolayısıyla{The overuse of pesticides and fertilizers in agriculture poses health risks to both consumers and farmers. Thus, promoting sustainable farming practices is crucial for ensuring food safety.};So=bu yüzden, bu nedenle{The lack of access to clean water and sanitation is widespread, so it leads to the spread of waterborne diseases.};As a result=sonuç olarak, bu yüzden;Consequently=sonuç olarak;Accordingly=buna göre, bu nedenle;As a consequence=sonuç olarak;For this reason=bu nedenle;Because of this=bu yüzden
-[b]ÖYLE ... Kİ · O KADAR ... Kİ|So ... that=o kadar ... ki{So + sıfat / zarf + that SVO. YDS is so important that if you pass it, you may earn 140k per month. Ayrıca so many / few + çoğul isim ve so much / little + sayılamayan isim ile kullanılır.};Such ... that=öyle ... ki{Such + a / an + (sıfat) + isim + that SVO. YDS is such an important exam that if you pass it, you may earn 140k per month. The Great Wall of China is such an enormous structure that it stretches over 21,000 kilometers.};To such an extent that=o dereceye kadar ki{By the 1800s, Sweden's military power had decreased to such an extent that the country had to surrender part of its territory to Russia.};To such a point that=o noktaya kadar ki
-[c]ÖRNEKLEME · SVO. Bağlaç, SVO|For instance=örneğin;For example=örneğin;To illustrate=örneklendirmek gerekirse
-[d]ÖRNEKLEME · Edat + Noun|Such as=gibi, örneğin;Like=gibi, örneğin;Take ... for example=örneğin ... alalım;Say ... for example=örneğin ... diyelim
-[e]PEKİŞTİRME|Indeed=gerçekten, nitekim;In fact=gerçekte, aslında{Ana cümlede zıtlık bağlaçlarını pekiştirir: Despite the increasing awareness of the dangers of tobacco use, smoking, in fact, remains one of the leading causes of preventable death worldwide.};Actually=aslında, gerçekte
-#conj 6 Amaç · Artış-Azalış · Hariç Tutma
-[a]-MEK İÇİN · Amaç + V0|In order to=-mek için{In order to design a sustainable transportation system, officials must consider factors such as population density, land use, and environmental impact.};So as to=-mek için{Officials should consider factors such as population density, land use, and environmental impact so as to design a sustainable transportation system.};To (+ V0)=-mek için
-[b]-SİN DİYE · Amaç + SVO|So that=-sin diye, -mek için{Professional e-sports players train for hours every day so that they can compete at the highest level. (Sonrasında genelde can / could gelir)};In order that=-sin diye, -mek için{The historians conducted an exhaustive review of the archival materials in order that they could reconstruct a more accurate story of the historical event.};Lest=-mesin diye{Olumsuz amaç. Lest + özne + (should) + V0.}
-[c]-DIKÇA · ARTIŞ - AZALIŞ|As=-dikçe{As + SVO, SVO. As the inflation rate increases, the purchasing power of money declines. (increase / rise / grow / develop / continue / become ile kullanılır)};The more ... the more=ne kadar ... o kadar{The more + SVO, the more + SVO.}
-[d]-DEN BAŞKA · HARİÇ TUTMA|Except for=-in dışında, hariç;Apart from=-in dışında, -den başka;With the exception of=-in istisnası ile, hariç;But (+ noun)=-den başka, hariç;Aside from=-in dışında, -den başka
-#conj 7 Ek Bilgi · Paralellik · Benzerlik
-[a]DAHASI, AYRICA · SVO. Bağlaç, SVO|Furthermore=dahası, ayrıca;Moreover=üstelik, dahası;Besides=ayrıca, üstelik;In addition=ek olarak, ayrıca;Additionally=ek olarak, ayrıca;What is more=dahası, üstelik;Also=ayrıca, de
-[b]-E EK OLARAK · Edat + Noun|As well as=-e ek olarak, ve{As well as = and};In addition to=-e ek olarak;Besides=-in yanı sıra, -e ek olarak;Along with=ile birlikte, -in yanı sıra;Apart from=-e ek olarak, -in yanı sıra;Aside from=-e ek olarak, -in yanı sıra;Coupled with=-in yanı sıra, ile birleşince;Together with=ile birlikte;And=ve
-[c]DE, DAHİ · Also / Too|Also=de, ayrıca{also + fiil. Although the rise of social media has enabled communities to raise their voices, it has also caused the spread of misinformation.};So (+ yardımcı fiil)=de, ... da (So do I){Olumlu cümleden sonra: So + yardımcı fiil + özne.};Too=de, dahi{SVO + too (cümle sonunda).};As well=de, dahi{SVO + as well. as well = too = also}
-[d]YANİ, BAŞKA BİR DEYİŞLE|That is=yani;That is to say=yani, başka bir deyişle;Namely=yani, şöyle ki;In other words=başka bir deyişle
-[e]HEM ... HEM DE|Both ... and=hem ... hem de
-[f]SADECE ... DEĞİL, AYRICA ... DA|Not only ... but also=sadece ... değil, ... da
-[g]YA ... YA DA|Either ... or=ya ... ya da
-[h]NE ... NE DE|Neither ... nor=ne ... ne de
-[i]TIPKI ... GİBİ · Bağlaç + Cümle|Just as=tıpkı ... gibi
-[j]BENZER ŞEKİLDE · SVO. Bağlaç, SVO|Similarly=benzer şekilde;Likewise=aynı şekilde, benzer şekilde
-#conj 8 Koşul ve Benzetme
-[a]EĞER · ŞARTIYLA|If=eğer, -se;Only if=sadece ... ise, ancak ... ise;Providing (that)=-mek şartıyla;Provided (that)=-mek şartıyla;As long as=-diği sürece, yeter ki;So long as=-diği sürece, yeter ki;On condition that=şartıyla;Assuming that=varsayarsak, -diğini varsayarsak;Imagine that=varsayalım ki
-[b]SANKİ · -MIŞ GİBİ|As if=sanki, -miş gibi{seem / look / sound / feel gibi fiillerle çok kullanılır.};As though=sanki, -miş gibi
-#conj 9 Zaman Bağlaçları
-[a]-DİKTEN SONRA|After=-dikten sonra;Once=-ince, -dikten sonra
-[b]-İR -MEZ · HEMEN|As soon as=-ir -mez, hemen;The moment=-ir -mez, hemen;The minute=-ir -mez, hemen;No sooner ... than=-ir -mez{No sooner + had + özne + V3 + than ... (devrik yapı)}
-[c]-DİĞİNDE · -İNCE|When=-diğinde, -ince
-[d]-DEN ÖNCE|Before=-den önce, -meden önce
-[e]-E KADAR|Until=-e kadar;Till=-e kadar;By the time=-diği zamana kadar
-[f]-KEN · Bağlaç|While=-iken, -ken;As=-iken, -dikçe
-[g]SIRASINDA · Edat + Noun|During=-sırasında;Throughout=boyunca, süresince;In the course of=-sırasında, -süresince
-[h]-DEN BERİ · -DEN İTİBAREN|Since=-den beri{I haven't seen him since we graduated from university. (have V3 + since + V2)};As of=-den itibaren, itibarıyla{As of today / as of next month. Bir tarih noktasını verir: o tarihten itibaren ya da o tarih itibarıyla. since gibi geçmişten bugüne uzanan süreyi anlatmaz.}
-#conj 10 As · Kullanım Alanları
-[a]-DIKÇA · Paralel Artış / Azalış|As=-dikçe{As the inflation rate increases, the purchasing power of money declines. (increase / rise / grow / develop / continue / become ile)}
-[b]ÇÜNKÜ · Sebep|As=çünkü, -diği için{As = because. As + SVO.}
-[c]GİBİ · As + S + V / V + S|As=gibi, -diği gibi{She sings beautifully, as her mother did. = ... as did her mother (annesinin yaptığı gibi).}
-[d]OLARAK · Rol|As=olarak{As a teacher = öğretmen olarak.}
-[e]-E GELİNCE · Söz Konusu Olduğunda|As for=-e gelince, söz konusu olduğunda{As for = when it comes to.}
-[f]HAKKINDA|As to=hakkında, -e dair{As to = about. as to why / who / what.}
-[g]-DE OLDUĞU GİBİ · Örnek|As in=-de olduğu gibi, örneğin{As in Trabzon = Trabzon'da olduğu gibi.}
+#conj 1 Zıtlık ve Paralellik
+@Zıtlık|Beklenmeyen Durum (-e rağmen)
+[z1a]Bağlaç + SVO|Although=-dığı halde, -e rağmen{Although some individuals may experience adverse reactions to certain vitamins, the majority of people benefit significantly from adequate intake of these essential nutrients.};Though=-dığı halde, -e rağmen{Cümle sonunda da gelebilir: Millions still live in extreme conditions due to economic inequality and lack of access to basic services, though various countries have implemented policies to combat poverty.};Even though=-dığı halde, -e rağmen{Even though mental health awareness has increased significantly in recent years, stigma and lack of access to care still hinder many individuals from seeking help.};Much as=her ne kadar … -se de{Although / though ile aynı anlam, daha resmî ve vurgulu.};While=-e rağmen, -dığı halde{While advancements in technology have facilitated instant communication, they have given rise to concerns over privacy and cybersecurity.}
+[z1b]Edat + Noun|Despite=-e rağmen{Despite the promise of a better life, many immigrants face significant challenges when they arrive in a new country.};In spite of=-e rağmen{Governments around the world struggle to implement effective environmental policies in spite of rising awareness about climate change.};Notwithstanding=-e rağmen;For all=tüm … -e rağmen
+[z1c]SVO. Bağlaç, SVO|However=ancak, fakat{Globalization has led to increased cultural exchange and economic integration. However, it has worsened income inequality in some regions.};Nevertheless=yine de, buna rağmen{Researchers have made significant strides in understanding the brain's Aha moments. Nevertheless, the exact neural mechanisms behind these insights are still not fully understood.};Nonetheless=yine de, buna rağmen;Even so=öyle olsa bile;But=ama{Genelde virgülle bağlar: SVO, but SVO. Social media can facilitate remote learning and collaboration, but it is a source of distraction and procrastination for students.};Yet=yine de{The theory of relativity has transformed our understanding of space and time. Yet its principles can be difficult to grasp without a solid foundation in physics.};Still=yine de{Ana cümlede zıtlık bağlacını pekiştirmek için de kullanılır: Although social media has revolutionized communication, it still poses significant challenges to privacy and personal data security.}
+@Zıtlık|Tam Zıtlık – Karşılaştırma
+[z2a]Bağlaç + SVO|Whereas=oysa, -iken{Whereas literature and philosophy encourage deep reflection and abstract thinking, mathematics and engineering highlight logical reasoning and precise calculations.};While=oysa, -iken{Regular exercise strengthens the heart and improves circulation while a sedentary lifestyle increases the risk of cardiovascular diseases.}
+[z2b]Edat + Noun|In contrast to=-in aksine{In contrast to traditional textbooks, video games offer interactive learning experiences. (İki şeyi karşılaştırır. Bir inanışa karşı çıkarken contrary to kullanılır.)};As opposed to=-in aksine{People increasingly prefer streaming services as opposed to traditional television. (= rather than)};Unlike=-den farklı olarak{Unlike architecture, which emphasizes visual aesthetics, urban planning focuses on the social and economic dynamics of city development.};Contrary to=-in tersine{Cultural assimilation does not necessarily lead to a decrease in ethnic tensions contrary to prevalent belief. (does not necessarily = illa ki ... olması gerekmez)}
+[z2c]SVO. Bağlaç, SVO|In contrast=buna karşın{Many people have supported the proposal. In contrast, others have opposed it very strongly.};By contrast=buna karşın;Conversely=tersine{Studies indicate that sleep deprivation negatively affects emotional regulation. Conversely, adequate sleep is associated with improved mood and psychological resilience.};On the contrary=aksine (önceki fikri reddeder){İki şeyi karşılaştırmaz, önceki (genelde olumsuz) ifadeyi reddedip doğrusunu söyler. The human brain does not operate solely through conscious thought processes. On the contrary, studies demonstrate that a significant portion of cognitive function occurs unconsciously.};On the other hand=öte yandan{Africa faces challenges in healthcare infrastructure. On the other hand, Asia has made significant strides in medical technology and accessibility.}
+@Zıtlık|Bilgi Düzeltmesi
+[z3a]SVO. Bağlaç, SVO|Rather=daha doğrusu{Poverty should not be viewed as a lack of financial resources. Rather, it must be regarded as a complex web of interconnected factors. (Önceki cümlede genelde not ile yanlış bilgi verilir.)};Instead=bunun yerine{Immigration is not a threat to national identity or security. Instead, it is an opportunity to embrace diversity and foster cultural exchange.};Actually=aslında, gerçekte;In fact=aslında, gerçekte;In reality=aslında, gerçekte;As a matter of fact=aslında, gerçekte
+[z3b]Edat + Noun|Rather than=-mek yerine;Instead of=-mek yerine
+@Zıtlık|Koşul Zarfları ve Benzer İfadelerle Zıtlık
+[z4a]|Unless=-medikçe, -mezse{Unless + olumlu fiil. Anlamı: if ... not.};Even if=-se bile{Misinformation will likely continue to spread rapidly among users even if the government implements stricter regulations on social media.};Whether or not=-se de -mese de{Whether or not the governments adequately address income inequality, it remains a significant social issue that hinders economic growth.};Regardless of=-e bakmaksızın{Regardless of advancements in technology, cyberbullying continues to be a significant social issue that affects young people.};Irrespective of=-e bakmaksızın{Implicit biases and discriminatory practices persist irrespective of how much we value diversity and inclusivity.};However (+ sıfat / zarf)=ne kadar … olursa olsun{However + sıfat / zarf + özne + fiil. However expensive the implementation of universal healthcare may be, it is a necessary investment to ensure fair access to medical services.};No matter what=ne olursa olsun{No matter + soru kelimesi (what / when / how ...). No matter what interventions are put in place to tackle mental health issues, lack of access to care poses significant barriers to treatment.};No matter when=ne zaman olursa olsun;Or (else)=aksi takdirde;Otherwise=aksi takdirde;But for=… olmasaydı{But for / Without + isim, ... would (have) V3.};Without=… olmasaydı;If it weren't for=… olmasaydı (şimdiki zaman);If it hadn't been for=… olmasaydı (geçmiş zaman)
+@Paralellik|Sebep
+[p1a]Bağlaç + SVO|Because=çünkü, -dığı için{Because subway systems provide alternative transportation options and serve as evacuation routes in times of crisis, they play an important role in emergency response and disaster recovery.};Since=çünkü, -dığı için{Subway systems play an important role in emergency response and disaster recovery since they provide alternative transportation options and serve as evacuation routes in times of crisis.};As=çünkü, -dığı için{As the museum was closed for renovation, the tourists visited the old bazaar instead. (Dikkat: As people age… gibi grow / become / increase ile -dikçe anlamına gelir.)};For=çünkü, -dığı için{For + SVO. Ana cümleden sonra gelir.};Now that=madem, -dığına göre artık{Now that the negative impacts of fast fashion on the environment and workers' rights have come to light, consumers must take responsibility for their purchasing decisions.};Given that=-dığı göz önüne alınırsa{Given that artificial intelligence has the potential to transform various industries, it could be essential to establish ethical guidelines to ensure its responsible use.};In that=şu bakımdan ki, -dığı için;Inasmuch as=-dığı için, -dığı ölçüde;Seeing that=-dığına göre, -dığını bildiğine göre;Knowing that=-dığına göre, -dığını bildiğine göre
+[p1b]Edat + Noun|Because of=yüzünden, nedeniyle{The prevalence of mental health issues among young adults is alarming because of the increased pressure to succeed in a highly competitive academic environment.};Due to=yüzünden, nedeniyle{Many flights were cancelled due to the heavy snowfall.};Owing to=yüzünden, nedeniyle{Owing to the pervasiveness of social media which has become an integral part of daily life, individuals are increasingly exposed to a vast amount of information.};On account of=yüzünden, nedeniyle;In view of=göz önünde bulundurulunca;As a result of=sonucunda
+@Paralellik|Sonuç
+[p2a]SVO. Bağlaç, SVO|Therefore=bu yüzden{Ancient Egyptians recorded their history on stones and walls. Therefore, anthropologists have been able to depict their way of life.};Hence=bu yüzden{Vaccination rates have declined in some communities. Hence, public health campaigns must focus on educating the population about vaccine safety and efficacy.};Thus=bu yüzden{The overuse of pesticides and fertilizers in agriculture poses health risks to both consumers and farmers. Thus, promoting sustainable farming practices is crucial for ensuring food safety.};So=bu yüzden{The lack of access to clean water and sanitation is widespread, so it leads to the spread of waterborne diseases.};As a result=sonuç olarak;Consequently=sonuç olarak;As a consequence=sonuç olarak;Accordingly=buna göre, bu nedenle;For this reason=bu sebeple;Because of this=bu sebeple
+[p2b]Öyle … ki|So … that=o kadar … ki (So + sıfat / zarf + that){So + sıfat / zarf + that SVO. YDS is so important that if you pass it, you may earn 140k per month. Ayrıca so many / few + çoğul isim ve so much / little + sayılamayan isim ile kullanılır.};Such … that=öyle … bir … ki (Such a/an + sıfat + isim + that){Such + a / an + (sıfat) + isim + that SVO. YDS is such an important exam that if you pass it, you may earn 140k per month. The Great Wall of China is such an enormous structure that it stretches over 21,000 kilometers.}
+@Paralellik|Amaç
+[p3a]|In order to=-mek için{In order to design a sustainable transportation system, officials must consider factors such as population density, land use, and environmental impact.};So as to=-mek için{Officials should consider factors such as population density, land use, and environmental impact so as to design a sustainable transportation system.};To (+ V0)=-mek için;So that=-sin diye{Professional e-sports players train for hours every day so that they can compete at the highest level. (Sonrasında genelde can / could gelir)};In order that=-sin diye{The historians conducted an exhaustive review of the archival materials in order that they could reconstruct a more accurate story of the historical event.};Lest=-mesin diye{Olumsuz amaç. Lest + özne + (should) + V0.}
+@Paralellik|Ek Bilgi
+[p4a]SVO. Bağlaç, SVO|Furthermore=üstelik, dahası;Moreover=üstelik, dahası;Besides=üstelik, dahası;What is more=üstelik, dahası;In addition=ek olarak, ayrıca;Additionally=ek olarak, ayrıca;Also=ek olarak, ayrıca{also + fiil. Although the rise of social media has enabled communities to raise their voices, it has also caused the spread of misinformation.}
+[p4b]Edat + Noun|As well as=-in yanı sıra, -e ek olarak{As well as = and};In addition to=-in yanı sıra, -e ek olarak;Besides (+ noun)=-in yanı sıra, -e ek olarak;Along with=ile birlikte;Together with=ile birlikte;Coupled with=ile birlikte;Apart from (+ noun)=-in yanında, dışında;Aside from (+ noun)=-in yanında, dışında
+[p4c]Diğer|And=ve;Also (+ fiil)=de, da{also + fiil. Although the rise of social media has enabled communities to raise their voices, it has also caused the spread of misinformation.};Too=de, da{SVO + too (cümle sonunda).};As well=de, da{SVO + as well. as well = too = also};So (+ yardımcı fiil)=ben de{Olumlu cümleden sonra: So + yardımcı fiil + özne.}
+@Paralellik|Yani Anlamı Verenler
+[p5a]|That is=yani, başka bir deyişle;That is to say=yani, başka bir deyişle;Namely=yani, başka bir deyişle;In other words=yani, başka bir deyişle
+@Paralellik|Örnekleme
+[p6a]|For instance=örneğin;For example=örneğin;To illustrate=örneklemek gerekirse;Such as=gibi;Like=gibi;Take … for example=… örneğini ele alalım;Say …=diyelim ki
+@Paralellik|Vasıtasıyla
+[p7a]|Via=aracılığıyla, sayesinde;With=aracılığıyla, sayesinde;Through=aracılığıyla, sayesinde;By means of=aracılığıyla, sayesinde;By virtue of=aracılığıyla, sayesinde
+@Paralellik|Pekiştirme
+[p8a]|Indeed=gerçekten de, hatta;In fact=gerçekten de, hatta{Ana cümlede zıtlık bağlaçlarını pekiştirir: Despite the increasing awareness of the dangers of tobacco use, smoking, in fact, remains one of the leading causes of preventable death worldwide.};Actually=gerçekten de, hatta
+@Paralellik|İkili Bağlaçlar
+[p9a]|Both … and=hem … hem;Not only … but also=sadece … değil, aynı zamanda;Either … or=ya … ya;Neither … nor=ne … ne
+@Paralellik|Artış – Azalış
+[p10a]|As (+ SVO)=-dıkça{As + SVO, SVO. As the inflation rate increases, the purchasing power of money declines. (increase / rise / grow / develop / continue / become ile kullanılır)};The more … the more=ne kadar … o kadar{The more + SVO, the more + SVO.}
+@Paralellik|Hariç Tutma
+[p11a]|Except for=hariç, dışında;Apart from=hariç, dışında;Aside from=hariç, dışında;With the exception of=hariç, dışında;But (+ noun)=hariç, dışında
+@Paralellik|Zaman
+[p12a]|After=-den sonra;Before=-den önce;Until=-e kadar;Till=-e kadar;As soon as=-ir -mez;The moment=-ir -mez;The minute=-ir -mez;Once=-ir -mez;No sooner … than=-ir -mez{No sooner + had + özne + V3 + than ... (devrik yapı)};By the time=-diğinde (o zamana kadar);While=-iken;As=-iken;When=-diğinde;During=sırasında;In the course of=sırasında;Throughout=boyunca
+@Paralellik|Benzerlik
+[p13a]|Just as (+ cümle)=tıpkı … gibi;Similarly=benzer şekilde;Likewise=benzer şekilde
+@Paralellik|Koşul
+[p14a]|If=eğer;Only if=sadece … -se;Provided (that)=-mesi şartıyla, -dığı sürece;Providing (that)=-mesi şartıyla, -dığı sürece;As long as=-mesi şartıyla, -dığı sürece;So long as=-mesi şartıyla, -dığı sürece;On condition that=-mesi şartıyla, -dığı sürece;Considering that=göz önüne alınırsa{Considering that he has no experience, he did a great job.};Assuming that=varsayarsak;Imagine that=düşün ki;As if=sanki{seem / look / sound / feel gibi fiillerle çok kullanılır.};As though=sanki
 #ch 1 Research & Investigation
 [t1a]ARAŞTIRMA - İNCELEME|Research;Study;Probe;Investigation;Inspection;Expedition=sefer;Scrutiny;Exploration
 [t1b]KEŞFETMEK - AÇIĞA ÇIKARMAK|Discover;Unearth;Uncover;Unveil;Reveal;Unravel;Disclose
@@ -1676,21 +1715,27 @@ const TRK={"adj1-0|Significant": "Önemli, kayda değer", "adj1-0|Principal": "A
 const TAB={adj:'ADJ',verb:'VERB',conj:'BAĞ',ch:'CH'};
 const tests=[],groups=[],items=[],usedIds=new Set();
 (function parse(){
-  let cur=null;
+  let cur=null,ctx=null;
   RAW.split('\n').forEach(line=>{
     line=line.trim(); if(!line) return;
+    if(line[0]==='@'){const [c,sb]=line.slice(1).split('|');ctx={cat:c.trim(),sub:sb.trim()};return}
     if(line[0]==='#'){
+      ctx=null;
       const [t,n,...rest]=line.slice(1).split(' ');
       cur={id:t+n,type:t,n:+n,groups:[],
-        name:t==='adj'?`Adjective Test ${n}`:t==='verb'?`Verb Test ${String(n).padStart(2,'0')}`:t==='ch'?`Chapter ${n} · ${rest.join(' ')}`:`Bağlaç ${n} · ${rest.join(' ')}`,
+        name:t==='adj'?`Adjective Test ${n}`:t==='verb'?`Verb Test ${String(n).padStart(2,'0')}`:t==='ch'?`Chapter ${n} · ${rest.join(' ')}`:`Bağlaçlar · ${rest.join(' ')}`,
         short:(TAB[t]||t.toUpperCase())+' '+n};
       tests.push(cur); return;
     }
     const im=line.match(/^\[([\w-]+)\]/);
-    const [tr,ws]=(im?line.slice(im[0].length):line).split('|');
+    const [tr0,ws]=(im?line.slice(im[0].length):line).split('|');
+    let tr=tr0,meta={};
+    // Bağlaç grupları: @Kategori|Alt başlık satırı + yapı etiketi → "ZITLIK · Alt başlık · Yapı"
+    if(ctx){const st=tr0.trim();tr=[ctx.cat.toLocaleUpperCase('tr'),ctx.sub,st].filter(Boolean).join(' · ');meta={cat:ctx.cat,sub:ctx.sub,struct:st,fam:ctx.cat+'|'+ctx.sub}}
     const gid=cur.id+'-'+(im?im[1]:'~'+tr);
     usedIds.add(gid);
-    const g={id:gid,test:cur,tr,letter:cur.groups.length<26?String.fromCharCode(65+cur.groups.length):String(cur.groups.length+1),items:[]};
+    const g=Object.assign({id:gid,test:cur,tr,letter:cur.groups.length<26?String.fromCharCode(65+cur.groups.length):String(cur.groups.length+1),items:[]},meta);
+    if(ctx)g.letter=String(cur.groups.filter(x=>x.cat===ctx.cat).length+1);
     ws.split(';').forEach(raw=>{
       const m=raw.match(/^([^{]*)(?:\{(.*)\})?$/);
       let w=m[1].trim(); const note=m[2]||''; let mm='';const eq=w.indexOf('=');if(eq>-1){mm=w.slice(eq+1).trim();w=w.slice(0,eq)}
@@ -1704,8 +1749,7 @@ const tests=[],groups=[],items=[],usedIds=new Set();
 const norm=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/\*/g,'').replace(/\(.*?\)/g,'').replace(/\s+/g,' ').trim();
 const byKey=new Map();
 items.forEach(it=>{it.k=norm(it.w);if(!byKey.has(it.k))byKey.set(it.k,new Set());byKey.get(it.k).add(it.g)});
-const CONJ_FAM={'conj1-a':'zit','conj1-b':'zit','conj1-c':'zit','conj2-a':'kars','conj2-b':'kars','conj2-c':'kars','conj2-d':'duz','conj2-e':'duz','conj3-a':'bakil','conj3-b':'bakil','conj4-a':'sebep','conj4-b':'sebep','conj4-c':'sayesinde','conj4-e':'sayesinde','conj4-d':'sonuc','conj5-a':'sonuc','conj5-b':'sonuc','conj5-c':'ornek','conj5-d':'ornek','conj6-a':'amac','conj6-b':'amac','conj7-a':'ek','conj7-b':'ek','conj7-c':'ek','conj7-e':'ek','conj7-f':'ek','conj7-i':'benz','conj7-j':'benz','conj9-a':'hemen','conj9-b':'hemen','conj9-c':'hemen','conj9-f':'sira','conj9-g':'sira'};
-groups.forEach(g=>{g.tok=g.test.type==='conj'?new Set(CONJ_FAM[g.id]?['~'+CONJ_FAM[g.id]]:[]):new Set(g.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşüâî]+/).filter(x=>x.length>3))});
+groups.forEach(g=>{g.tok=g.test.type==='conj'?new Set(g.fam?['~'+g.fam]:[]):new Set(g.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşüâî]+/).filter(x=>x.length>3))});
 const relCache=new Map();
 function related(a,b){
   if(a===b) return true;
@@ -1820,7 +1864,29 @@ function rec(it,ok,soft,card){
   else{p.w++;p.r=Math.min(10,r+1);p.s=Math.max(0,p.s-(soft?1:2))}
   autoPin(it,ok);
 }
-function tally(ok){if(ok){streak++;best=Math.max(best,streak)}else streak=0;dirty=true;saveProg();askPersist();drawStats()}
+// ---- Günlük hedef: bugün cevaplanan soru sayısı ----
+const dayKey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const GOALS=[10,20,30,50];
+let DY=(()=>{const d=LS.get('ka_daily',null);return {goal:d&&GOALS.includes(d.goal)?d.goal:20,days:d&&d.days&&typeof d.days==='object'?d.days:{}}})();
+function saveDY(){const ks=Object.keys(DY.days).sort();while(ks.length>120)delete DY.days[ks.shift()];LS.set('ka_daily',DY)}
+const todayN=()=>DY.days[dayKey()]||0;
+function dayStreak(){let n=0;const d=new Date();if((DY.days[dayKey(d)]||0)<DY.goal)d.setDate(d.getDate()-1);while((DY.days[dayKey(d)]||0)>=DY.goal){n++;d.setDate(d.getDate()-1)}return n}
+function setGoal(g){if(!GOALS.includes(g))return;DY.goal=g;saveDY();drawStats();if(!$('#progModal').hidden)drawProg()}
+function dailyTick(){const k=dayKey(),b=DY.days[k]||0;DY.days[k]=b+1;saveDY();if(b<DY.goal&&b+1>=DY.goal)toast('Günlük hedef tamam 🎉')}
+// ---- Karıştırılanlar: hangi kelimede hangi yanlışı seçtin ----
+let CF=(()=>{const d=LS.get('ka_conf',null);return d&&typeof d==='object'&&!Array.isArray(d)?d:{}})();
+function saveCF(){const ks=Object.keys(CF);if(ks.length>300)ks.sort((a,b)=>(CF[a].n-CF[b].n)||(CF[a].t-CF[b].t)).slice(0,ks.length-300).forEach(k=>delete CF[k]);LS.set('ka_conf',CF)}
+function confTrack(kind,q,o){
+  if(!q.conf)return;
+  const k=kind+'|'+q.it.w;
+  if(o.ok){const e=CF[k];if(e){if(--e.n<=0)delete CF[k];saveCF()}return}
+  const c=q.conf(o);if(!c)return;
+  const e=CF[k]||(CF[k]={kd:kind,a:c.a,c:c.c,w:{},n:0,t:0});
+  e.n++;e.t=Date.now();e.c=c.c;e.w[c.b]=(e.w[c.b]||0)+1;
+  const ws=Object.keys(e.w);if(ws.length>4)ws.sort((x,y)=>e.w[x]-e.w[y]).slice(0,ws.length-4).forEach(x=>delete e.w[x]);
+  saveCF();
+}
+function tally(ok){if(ok){streak++;best=Math.max(best,streak)}else streak=0;dirty=true;saveProg();askPersist();dailyTick();drawStats()}
 function scope(){
   const gs=groups.filter(g=>sel.has(g.test.id));
   let its=items.filter(i=>sel.has(i.g.test.id));
@@ -1837,8 +1903,16 @@ const sample=(a,n)=>shuffle(a.slice()).slice(0,n);
 const dedupeK=a=>{const s=new Set();return a.filter(x=>s.has(x.k)?false:(s.add(x.k),true))};
 let lastPicked=null;
 const HIST=[];
-function wpick(arr){
+const attOf=i=>{const p=P[i.key];return p?(p.c||0)+(p.w||0):0};
+// Ağırlık: az sorulan çok öncelikli (1/(1+n)²), sonra düşük puan ve yanlış yapılanlar
+const wOf=(i,pin)=>{const p=P[i.key],sc=p?p.s:0,a=attOf(i);return (MAXS+1-sc)+(unres(p)>0?3:0)+(pin?0:120/((1+a)*(1+a)))};
+function wpick(arr,pinMode){
   if(!arr.length) return null;
+  pinMode=pinMode||!!FORCE;
+  // 10/10 olan kelime tekrar sorulmaz (hepsi 10/10 ise kapsam boş kalmasın diye hepsi kalır)
+  if(!pinMode){const live=arr.filter(i=>mast(i)<MAXS);if(live.length)arr=live}
+  // Hiç sorulmamış kelime varsa önce onlar: her kelime en az 1 kez gösterilsin
+  if(!pinMode){const unseen=arr.filter(i=>attOf(i)===0);if(unseen.length)arr=unseen}
   // Son sorulan kelimeler ve gruplar tekrar gelmesin; seçilen kapsam küçükse kural kendiliğinden gevşer
   const dk=new Set(arr.map(i=>i.k)).size,dg=new Set(arr.map(i=>i.g)).size;
   const nK=Math.min(12,Math.floor(dk/3)),nG=Math.min(3,Math.floor(dg/4));
@@ -1846,7 +1920,8 @@ function wpick(arr){
   let cand=nK||nG?arr.filter(i=>!rk.has(i.k)&&!rg.has(i.g)):arr;
   if(!cand.length) cand=arr.filter(i=>!rk.has(i.k));
   if(!cand.length) cand=arr;
-  let tot=0;const ws=cand.map(i=>{const p=P[i.key];const sc=p?p.s:0;const w=(MAXS+1-sc)+(unres(p)>0?3:0);tot+=w;return w});
+  // Sonra: en az sorulan + puanı düşük + yanlış yapılan öncelikli
+  let tot=0;const ws=cand.map(i=>{const w=wOf(i,pinMode);tot+=w;return w});
   let r=Math.random()*tot,res=cand[cand.length-1];
   for(let j=0;j<cand.length;j++){r-=ws[j];if(r<=0){res=cand[j];break}}
   HIST.push({k:res.k,g:res.g});if(HIST.length>30)HIST.shift();
@@ -1963,18 +2038,55 @@ function distractorGroups(base,filt){
   if(c.length<8) c=groups.filter(g=>g.test.type===base.test.type&&filt(g));
   return c;
 }
-function speak(t){
-  try{const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)|\bsth\b|\bsb\b|V1|\//g,' '));u.lang='en-US';u.rate=.92;speechSynthesis.cancel();speechSynthesis.speak(u)}catch(e){}
+const VS=Object.assign({accent:'us',rate:.92,name:''},LS.get('ka_voice',{}));
+const saveVS=()=>LS.set('ka_voice',VS);
+let VOICES=[];
+const BADV=/albert|bad news|bahh|bells|boing|bubbles|cellos|deranged|good news|hysterical|junior|kathy|organ|princess|ralph|trinoids|whisper|zarvox|fred|jester|superstar|wobble|espeak/i;
+function loadVoices(){
+  try{VOICES=(speechSynthesis.getVoices()||[]).filter(v=>/^en([-_]|$)/i.test(v.lang)&&!BADV.test(v.name))}catch(e){VOICES=[]}
+  if(typeof $==='function'&&$('#setModal')&&!$('#setModal').hidden)drawSettings();
 }
+try{loadVoices();speechSynthesis.addEventListener('voiceschanged',loadVoices)}catch(e){}
+function vScore(v){
+  const n=v.name,l=v.lang.replace('_','-').toLowerCase();
+  let sc=0;
+  if(/natural|neural|premium|enhanced|siri/i.test(n))sc+=60;
+  if(/google/i.test(n))sc+=35;
+  if(/samantha|daniel|serena|karen|moira|aaron|nicky|zira|aria|jenny|guy|libby|sonia|ryan|susan|alex/i.test(n))sc+=25;
+  if(/compact/i.test(n))sc-=25;
+  const want=VS.accent==='uk'?'en-gb':'en-us';
+  if(l===want)sc+=100;else if(l.startsWith('en-'+(VS.accent==='uk'?'gb':'us')))sc+=100;
+  else if(l==='en-au'||l==='en-ie'||l==='en-ca'||l==='en-za'||l==='en-in')sc-=20;
+  if(v.localService)sc+=3;
+  return sc;
+}
+const rankedVoices=()=>VOICES.slice().sort((a,b)=>vScore(b)-vScore(a)||a.name.localeCompare(b.name));
+function bestVoice(){
+  if(VS.name){const v=VOICES.find(x=>x.name===VS.name);if(v)return v}
+  return rankedVoices()[0]||null;
+}
+function speak(t){
+  try{
+    const u=new SpeechSynthesisUtterance(t.replace(/\(.*?\)|\bsth\b|\bsb\b|V1|\//g,' '));
+    const v=bestVoice();
+    if(v){u.voice=v;u.lang=v.lang}else u.lang=VS.accent==='uk'?'en-GB':'en-US';
+    u.rate=VS.rate;speechSynthesis.cancel();speechSynthesis.speak(u)
+  }catch(e){}
+}
+function setAccent(a){VS.accent=a;VS.name='';saveVS();drawSettings();testVoice()}
+function setRate(r){VS.rate=r;saveVS();drawSettings();testVoice()}
+function setVoiceName(n){VS.name=n;saveVS();drawSettings();testVoice()}
+function testVoice(){speak('Comprehensive research requires a thorough approach.')}
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1600)}
 
 function drawStats(){
   if($('#fbar'))drawFbar();
   const learned=items.filter(i=>learnedIt(i)).length;
+  const tn=todayN(),dn=tn>=DY.goal;
   $('#stats').innerHTML=`
-    <div class="stat"><b>${learned}<small style="font-size:12px;color:var(--mute)"> / ${items.length}</small></b><span>Öğrenilen</span></div>
+    <div class="stat today"><b>${dn?'✓ ':''}${tn}<small style="font-size:12px;color:var(--mute)"> / ${DY.goal}</small></b><span>Bugün</span><div class="pbar" style="margin-top:6px"><i style="width:${Math.min(100,tn/DY.goal*100)}%"></i></div></div>
     <div class="stat"><b>🔥 ${streak}</b><span>Seri · en iyi ${best}</span></div>
-    <button class="stat progbtn" onclick="openProg()"><b>📊</b><span>İlerleme</span></button>`;
+    <button class="stat progbtn" onclick="openProg()" aria-label="İlerleme"><b>${learned}<small style="font-size:12px;color:var(--mute)"> / ${items.length}</small></b><span>Öğrenilen ›</span></button>`;
 }
 function testProg(t){const its=t.groups.flatMap(g=>g.items);return its.filter(i=>learnedIt(i)).length/its.length}
 function drawScope(){
@@ -2020,14 +2132,313 @@ function toView(){
   const v=$('#view');const r=v.getBoundingClientRect();
   if(r.top<0||r.top>window.innerHeight*.6) window.scrollTo({top:window.scrollY+r.top-(isMobile()?8:12),behavior:'smooth'});
 }
-const MODES=[['list','📚','Liste','Liste'],['flash','🃏','Kartlar','Kartlar'],['meaning','🎯','Anlam Testi','Anlam'],['syn','🔁','Eş Anlam','Eş Anlam'],['odd','🧩','Farklı Olan','Farklı'],['build','🧱','Grup Kur','Grup Kur']];
+const MODES=[['list','📚','Liste','Liste'],['flash','🃏','Kartlar','Kartlar'],['meaning','🎯','Anlam Testi','Anlam'],['syn','🔁','Eş Anlam','Eş Anlam'],['odd','🧩','Farklı Olan','Farklı'],['build','🧱','Grup Kur','Grup Kur'],['map','🕸️','Harita','Harita']];
 function drawTabs(){
   $('#tabs').innerHTML=MODES.map(([m,i,l,sh])=>`<button class="tab ${S.mode===m?'on':''}" onclick="setMode('${m}')"><em>${i}</em><span class="f">${l}</span><span class="s">${sh}</span></button>`).join('');
 }
+
+// ================= HARİTA: kelimeler arası anlamsal bağ =================
+const MAP={ready:false,seed:null,sel:null,hist:[],n:+LS.get('ka_mapn',0)||0,lp:null,nodes:[],edges:[],W:0,H:0};
+const MAP_NS=[15,25,40];
+const MAP_WHY={grup:'Aynı anlam grubunda',ortak:'Ortak bir kelimeyle bağlı (çok anlamlı)',etiket:'Anlam etiketleri benzer',kok:'Aynı kökten ya da zıt anlamlı olabilir',anlam:'Türkçe karşılıkları yakın',merkez:'Merkez kelime'};
+const EN_STOP=new Set(['about','their','there','which','bring','being','taken','these','those','while']);
+const TR_STOP=new Set(['olan','etmek','olmak','yapmak','için','gibi','daha','çok','olarak','bağlaç','kelime','ile','veya','edat','noun','svo','olumlu','amaç']);
+// Elle denetlenmiş: kök benzerliği tesadüf ya da yanıltıcı olan kelimeler (ör. close/disclose, cover/discover)
+const NOSTEM=new Set('adverse adversary close disclose competent competitor complex complete compliment comprehensive conceive conceal considerable controlling conventional corporal incorporate counterpart counterfeit cover dependable dependent determined determine earthly unearth grave gravity helpful helpless identical identify leading likely unlike magnificent magnify momentary momentum picturesque picture plant implanted popular populate dispose impose present impress probe property prospective improve regulation respectively nonsense instead striking strike subject insurgent surge tense intensity thoughtless though through throughout signify fitting commit committed'.split(' '));
+// Elle denetlenmiş: aynı kelimenin ilgisiz anlamları (hard/hard, like/like, maintain, force...) yüzünden oluşan yanlış bağlar
+const BAD_LINKS=new Set(`
+adj1-3|verb8-8
+adj1-7|adj15-0
+adj10-1|adj9-5
+adj11-0|adj5-7
+adj11-7|ch1-t2f
+adj12-5|verb1-8
+adj12-8|adj16-2
+adj13-3|adj2-8
+adj14-0|adj9-2
+adj14-6|adj16-4
+adj14-7|adj6-0
+adj15-4|adj9-2
+adj15-7|ch1-t1a
+adj15-7|verb13-4
+adj17-1|ch1-t2d
+adj17-4|adj17-8
+adj17-5|adj7-0
+adj17-5|ch2-t3r
+adj19-2|verb13-4
+adj19-5|ch1-t3m
+adj2-1|ch1-t3a
+adj2-5|verb5-2
+adj3-1|verb2-7
+adj4-4|verb5-5
+adj4-5|adj6-9
+adj5-1|adj7-0
+adj5-1|ch2-t3r
+adj5-7|ch1-t2c
+adj7-2|ch2-t1k
+adj7-6|adj9-5
+adj8-3|ch1-t2c
+adj8-5|ch1-t2h
+ch1-t1a|ch2-t4r
+ch1-t1c|ch1-t2f
+ch1-t1f|verb6-7
+ch1-t1h|ch1-t1j
+ch1-t1h|ch2-t1m
+ch1-t1i|verb9-7
+ch1-t1j|verb2-3
+ch1-t1k|verb5-3
+ch1-t1l|verb1-8
+ch1-t1l|verb10-5
+ch1-t1l|verb14-1
+ch1-t1l|verb14-6
+ch1-t2f|verb2-1
+ch1-t2i|verb1-8
+ch1-t2n|ch2-t1a
+ch1-t3d|verb14-0
+ch2-t1m|verb8-5
+ch2-t1n|verb1-1
+ch2-t2g|ch2-t4x
+ch2-t2i|verb11-2
+ch2-t2q|ch2-t3l
+ch2-t4m|verb4-7
+ch2-t4u|verb12-7
+verb1-0|verb13-2
+verb1-0|verb2-6
+verb1-0|verb3-3
+verb1-7|verb13-2
+verb10-5|verb9-0
+verb10-5|verb9-2
+verb13-10|verb3-8
+verb13-5|verb8-6
+verb14-5|verb6-3
+verb14-6|verb9-2
+verb2-1|verb3-8
+verb2-1|verb8-1
+verb2-3|verb4-1
+verb2-7|verb8-4
+verb3-0|verb4-5
+verb3-1|verb8-9
+verb3-4|verb9-7
+verb3-8|verb8-2
+verb4-7|verb6-2
+verb6-2|verb7-2
+`.trim().split(/\s+/));
+const STEM_OVR={successive:'succee*',successor:'succee*'};
+const enStem=k=>{
+  if(STEM_OVR[k])return STEM_OVR[k];
+  if(NOSTEM.has(k))return null;
+  if(!/^[a-z]{5,}$/.test(k)||EN_STOP.has(k))return null;
+  let r=k.replace(/^(in|im|il|ir|un|dis|non|mis)(?=[a-z]{4,})/,'');
+  const t=r.replace(/(ness|ment|tion|sion|ity|ous|ive|ful|less|able|ible|ing|ed|ly|al|ic|ant|ent|y|e|s)$/,'');
+  if(t.length>=4)r=t;
+  return r.slice(0,6);
+};
+const trStem=s=>String(s||'').toLocaleLowerCase('tr').split(/[^a-zçğıöşüâî]+/).filter(x=>x.length>=4&&!TR_STOP.has(x)).map(x=>x.length>=5?x.slice(0,4):x);
+const wstat=k=>{const a=itemsByK.get(k)||[];return a.some(learnedIt)?2:a.some(i=>mast(i)>=1)?1:0};
+function buildMap(){
+  if(MAP.ready)return;MAP.ready=true;
+  const gi=new Map(groups.map((g,i)=>[g,i]));
+  const adj=groups.map(()=>new Map());
+  const sz=groups.map(g=>new Set(g.items.map(x=>x.k)).size);
+  const add=(a,b,s,why)=>{if(a===b)return;for(const [x,y] of [[a,b],[b,a]]){let e=adj[x].get(y);if(!e){e={s:0,m:0,why};adj[x].set(y,e)}e.s=1-(1-e.s)*(1-s);if(s>e.m){e.m=s;e.why=why}}};
+  const shared=idx=>{const c=new Map();idx.forEach(list=>{const u=[...new Set(list)];if(u.length<2||u.length>30)return;for(let i=0;i<u.length;i++)for(let j=i+1;j<u.length;j++){const a=Math.min(u[i],u[j]),b=Math.max(u[i],u[j]),k=a*1000+b;c.set(k,(c.get(k)||0)+1)}});return c};
+  const inv=fn=>{const idx=new Map(),size=[];groups.forEach((g,i)=>{const st=new Set(fn(g));size[i]=st.size;st.forEach(t=>{if(!idx.has(t))idx.set(t,[]);idx.get(t).push(i)})});return {idx,size}};
+  // sinyalleri önce say; ortak-kelime bağı başka kanıtla desteklenmiyorsa zayıf sayılır (aynı kelime, ilgisiz anlam)
+  const w2=new Map();byKey.forEach((set,k)=>{if(set.size>1)w2.set(k,[...set].map(g=>gi.get(g)))});
+  const T=inv(g=>trStem(g.tr)),E=inv(g=>g.items.map(i=>enStem(i.k)).filter(Boolean)),M=inv(g=>g.items.flatMap(i=>trStem(i.m)));
+  const cW=shared(w2),cT=shared(T.idx),cE=shared(E.idx),cM=shared(M.idx);
+  const fam=new Map();groups.forEach((g,i)=>{const f=g.fam;if(f){if(!fam.has(f))fam.set(f,[]);fam.get(f).push(i)}});
+  const cF=shared(fam);
+  const kk=key=>[Math.floor(key/1000),key%1000];
+  // 1) iki grupta birden geçen kelime (çok anlamlılık)
+  cW.forEach((n,key)=>{const [a,b]=kk(key),support=cT.has(key)||cE.has(key)||cM.has(key)||cF.has(key),cap=support?.8:.45,minSz=Math.min(sz[a],sz[b]);
+    add(a,b,Math.min(cap,.3+.9*n/minSz,minSz<2?.5:1),'ortak')});
+  // 2) Türkçe anlam etiketi benzerliği
+  cT.forEach((n,key)=>{const [a,b]=kk(key),J=n/(T.size[a]+T.size[b]-n);add(a,b,(n>=2||J>=.4)?Math.min(.65,.25+.5*J):.2,'etiket')});   // tek kök + düşük oran = tesadüf (haya-t/haya-li): eşik altı
+  cF.forEach((n,key)=>{const [a,b]=kk(key);add(a,b,.5,'etiket')});
+  // 3) ortak İngilizce kök (legal / illegal, valid / invalid ...)
+  cE.forEach((n,key)=>{const [a,b]=kk(key);add(a,b,Math.min(.55,.15+.6*n/Math.min(sz[a],sz[b])),'kok')});
+  // 4) üyelerin Türkçe karşılıkları: tek başına bağ kurmaz (eşik .3), yalnızca diğer sinyalleri destekler
+  cM.forEach((n,key)=>{if(n>=3){const [a,b]=kk(key);add(a,b,Math.min(.29,.2+.03*n),'anlam')}});
+  adj.forEach(m=>m.forEach(e=>{e.s=Math.min(.85,e.s)}));
+  const byId=new Map(groups.map(g=>[g.id,gi.get(g)]));
+  BAD_LINKS.forEach(p=>{const [x,y]=p.split('|'),a=byId.get(x),b=byId.get(y);if(a!=null&&b!=null){adj[a].delete(b);adj[b].delete(a)}});
+  MAP.adj=adj;MAP.gi=gi;
+  MAP.words=[...itemsByK.keys()];MAP.wi=new Map(MAP.words.map((k,i)=>[k,i]));
+  MAP.ens=new Map();MAP.words.forEach(k=>{const s=enStem(k);if(s)MAP.ens.set(k,s)});
+  MAP.idx=MAP.words.map(k=>({k,w:wordByK.get(k)||k,t:norm(itemsByK.get(k).map(i=>(i.m||'')+' '+i.g.tr).join(' '))}));
+}
+function wsim(a,b){
+  const ga=byKey.get(a),gb=byKey.get(b);
+  for(const x of ga)if(gb.has(x))return {s:1,why:'grup'};
+  let best=0,why='';
+  for(const x of ga)for(const y of gb){const e=MAP.adj[MAP.gi.get(x)].get(MAP.gi.get(y));if(e&&e.s>best){best=e.s;why=e.why}}
+  const sa=MAP.ens.get(a);if(sa&&sa===MAP.ens.get(b)&&.6>best){best=.6;why='kok'}
+  return {s:best,why};
+}
+function mapNeighbors(seed,n){
+  const out=[];
+  for(const k of MAP.words){if(k===seed)continue;const r=wsim(seed,k);if(r.s>=.3)out.push({k,s:r.s,why:r.why})}
+  out.sort((a,b)=>b.s-a.s);return out.slice(0,n);
+}
+function mapLayout(nodes,springs,W,H){
+  const cx=W/2,cy=H/2,N=nodes.length,pad=22,ax=W*.43,ay=H*.40;
+  const smin=Math.min(...nodes.slice(1).map(n=>n.s),1);
+  nodes.forEach((n,i)=>{n.rt=i?.2+.72*(.55*(1-n.s)/(1-smin+.02)+.45*(i-1)/Math.max(1,N-2)):0});   // benzerlik + sıra: yakın = merkeze yakın
+  const Rt=n=>n.rt;
+  nodes.forEach((n,i)=>{
+    if(i===0){n.x=cx;n.y=cy}else{const a=i*2.39996,r=Rt(n);n.x=cx+Math.cos(a)*r*ax;n.y=cy+Math.sin(a)*r*ay}
+    n.vx=n.vy=0;n.lw=Math.max(n.w.length*6.2+6,n.r*2);
+  });
+  const clamp=n=>{const hw=n.lw/2;n.x=Math.max(pad+hw*.6,Math.min(W-pad-hw*.6,n.x));n.y=Math.max(pad+n.r,Math.min(H-pad-14,n.y))};
+  const IT=320;
+  for(let it=0;it<IT;it++){
+    const cool=1-it/IT;nodes.forEach(n=>{n.fx=0;n.fy=0});
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+      const A=nodes[i],B=nodes[j],dx=A.x-B.x,dy=A.y-B.y,dd=Math.hypot(dx,dy)||.1,d2=dx*dx/6+dy*dy*1.4+60,f=3400/d2,fx=f*dx/dd,fy=f*dy/dd;
+      A.fx+=fx;A.fy+=fy;B.fx-=fx;B.fy-=fy;
+    }
+    springs.forEach(e=>{   // ilişkili kelimeler birbirine hafifçe yaklaşır
+      const A=nodes[e.a],B=nodes[e.b],dx=B.x-A.x,dy=B.y-A.y,dd=Math.hypot(dx,dy)||.1,L=46+(1-e.s)*110,f=.012*(dd-L)*e.s,fx=f*dx/dd,fy=f*dy/dd;
+      A.fx+=fx;A.fy+=fy;B.fx-=fx;B.fy-=fy;
+    });
+    let mx=0,my=0;for(let i=1;i<N;i++){mx+=nodes[i].x;my+=nodes[i].y}mx=mx/Math.max(1,N-1)-cx;my=my/Math.max(1,N-1)-cy;
+    for(let i=1;i<N;i++){
+      const n=nodes[i];n.fx-=.35*mx;n.fy-=.35*my;
+      const u=(n.x-cx)/ax,v=(n.y-cy)/ay,r=Math.hypot(u,v)||.01,k=.11*(r-Rt(n));
+      n.fx-=k*u/r*ax;n.fy-=k*v/r*ay;
+      n.vx=(n.vx+n.fx)*.55;n.vy=(n.vy+n.fy)*.55;
+      n.x+=n.vx*(.15+.85*cool);n.y+=n.vy*(.15+.85*cool);clamp(n);
+    }
+  }
+  // etiket çakışmalarını gider
+  const box=n=>({x1:n.x-n.lw/2,x2:n.x+n.lw/2,y1:n.y-n.r,y2:n.y+n.r+14});
+  for(let round=0;round<90;round++){
+    let moved=false;
+    for(let i=0;i<N;i++)for(let j=i+1;j<N;j++){
+      const A=nodes[i],B=nodes[j],a=box(A),b=box(B),ox=Math.min(a.x2,b.x2)-Math.max(a.x1,b.x1),oy=Math.min(a.y2,b.y2)-Math.max(a.y1,b.y1);
+      if(ox<=0||oy<=0)continue;moved=true;
+      const vert=oy<ox*.8,d=(vert?oy:ox)/2+1,sgn=(vert?(A.y<=B.y):(A.x<=B.x))?-1:1;
+      const fa=i===0?0:(j===0?2:1),fb=j===0?0:(i===0?2:1);
+      if(vert){A.y+=sgn*d*fa;B.y-=sgn*d*fb}else{A.x+=sgn*d*fa;B.x-=sgn*d*fb}
+      clamp(A);clamp(B);
+    }
+    if(!moved)break;
+  }
+}
+function mapSize(){
+  const box=$('#mapbox');
+  const W=Math.max(300,Math.round(box?box.clientWidth:0)||(isMobile()?360:800));
+  const H=isMobile()?Math.round(Math.min(600,Math.max(400,window.innerHeight*.6))):560;
+  return {W,H};
+}
+function drawMap(){
+  const box=$('#mapbox');if(!box)return;
+  const {W,H}=mapSize();MAP.W=W;MAP.H=H;
+  const seed=MAP.seed,nb=mapNeighbors(seed,MAP.n);
+  const nodes=[{k:seed,w:wordByK.get(seed)||seed,s:1,why:'merkez',r:15,st:wstat(seed)}];
+  nb.forEach(x=>nodes.push({k:x.k,w:wordByK.get(x.k)||x.k,s:x.s,why:x.why,r:+(5+8*x.s).toFixed(1),st:wstat(x.k)}));
+  const edges=[];
+  for(let i=1;i<nodes.length;i++)edges.push({a:0,b:i,s:nodes[i].s});
+  // komşular arası bağlar: yerleşim için hepsi, çizim için her düğümün en güçlü 2 bağı
+  const pr=[];
+  for(let i=1;i<nodes.length;i++)for(let j=i+1;j<nodes.length;j++){const r=wsim(nodes[i].k,nodes[j].k);if(r.s>=.45)pr.push({a:i,b:j,s:r.s})}
+  const keep=new Set();
+  for(let i=1;i<nodes.length;i++){
+    pr.filter(e=>e.a===i||e.b===i).sort((x,y)=>(y.s-x.s)||(((x.a*31+x.b*17)%7)-((y.a*31+y.b*17)%7))).slice(0,2).forEach(e=>keep.add(e));
+  }
+  keep.forEach(e=>edges.push(e));
+  mapLayout(nodes,pr,W,H);
+  MAP.nodes=nodes;MAP.edges=edges;
+  const f=v=>v.toFixed(1);
+  box.innerHTML=`<svg id="msvg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Kelime bağlantı haritası">
+    <g>${edges.map((e,i)=>{const A=nodes[e.a],B=nodes[e.b],hub=e.a===0;return `<line class="me" data-i="${i}" x1="${f(A.x)}" y1="${f(A.y)}" x2="${f(B.x)}" y2="${f(B.y)}" stroke-width="${hub?f(.8+2*e.s):'1.2'}" stroke-opacity="${hub?f(.1+.3*e.s):f(.2+.3*e.s)}"/>`}).join('')}</g>
+    <g>${nodes.map((n,i)=>`<g class="mn s${n.st}${i===0?' seed':''}" data-i="${i}" transform="translate(${f(n.x)},${f(n.y)})"><circle r="${n.r}"/><text y="${n.r+12}" text-anchor="middle">${esc(n.w)}</text></g>`).join('')}</g></svg>`;
+  mapBind();mapSelect(MAP.sel&&nodes.some(n=>n.k===MAP.sel)?MAP.sel:seed);
+}
+function mapPlace(i){
+  const n=MAP.nodes[i];
+  $(`#msvg .mn[data-i="${i}"]`).setAttribute('transform',`translate(${n.x.toFixed(1)},${n.y.toFixed(1)})`);
+  MAP.edges.forEach((e,j)=>{if(e.a===i||e.b===i){const l=$(`#msvg .me[data-i="${j}"]`),A=MAP.nodes[e.a],B=MAP.nodes[e.b];l.setAttribute('x1',A.x.toFixed(1));l.setAttribute('y1',A.y.toFixed(1));l.setAttribute('x2',B.x.toFixed(1));l.setAttribute('y2',B.y.toFixed(1))}});
+}
+function mapBind(){
+  const svg=$('#msvg');let drag=null;
+  const pt=e=>{const r=svg.getBoundingClientRect();return {x:(e.clientX-r.left)*(MAP.W/(r.width||MAP.W)),y:(e.clientY-r.top)*(MAP.H/(r.height||MAP.H))}};
+  svg.addEventListener('pointerdown',e=>{const g=e.target.closest('.mn');if(!g)return;const i=+g.dataset.i,p=pt(e);drag={i,sx:e.clientX,sy:e.clientY,moved:false,ox:MAP.nodes[i].x-p.x,oy:MAP.nodes[i].y-p.y};try{svg.setPointerCapture(e.pointerId)}catch(_){}});
+  svg.addEventListener('pointermove',e=>{
+    if(!drag)return;
+    if(Math.abs(e.clientX-drag.sx)+Math.abs(e.clientY-drag.sy)>6)drag.moved=true;
+    if(!drag.moved)return;
+    const n=MAP.nodes[drag.i],p=pt(e);
+    n.x=Math.max(20,Math.min(MAP.W-20,p.x+drag.ox));n.y=Math.max(20,Math.min(MAP.H-20,p.y+drag.oy));mapPlace(drag.i);
+  });
+  svg.addEventListener('pointerup',()=>{if(!drag)return;const d=drag;drag=null;if(!d.moved)mapSelect(MAP.nodes[d.i].k)});
+  svg.addEventListener('pointercancel',()=>{drag=null});
+}
+function mapSelect(k){
+  MAP.sel=k;
+  const idx=MAP.nodes.findIndex(n=>n.k===k);
+  document.querySelectorAll('#msvg .mn').forEach(g=>g.classList.toggle('sel',+g.dataset.i===idx));
+  document.querySelectorAll('#msvg .me').forEach(l=>{const e=MAP.edges[+l.dataset.i];l.classList.toggle('hot',e.a===idx||e.b===idx)});
+  const nd=MAP.nodes[idx],i=MAP.wi.get(k),its=itemsByK.get(k)||[];
+  const ms=[...new Set(its.map(x=>x.m).filter(Boolean))].join(' · ');
+  const gs=[...byKey.get(k)],isSeed=k===MAP.seed;
+  const rel=isSeed?(MAP.nodes.length>1?`Merkez kelime · ${MAP.nodes.length-1} bağlantı gösteriliyor`:'Bu kelimenin bağlı olduğu başka kelime bulunamadı'):`${MAP_WHY[nd.why]||''} · yakınlık %${Math.round(nd.s*100)}`;
+  $('#mapcard').innerHTML=`<div class="mcard">
+    <div class="mc-h"><b>${esc(nd.w)}</b><button class="speak sm" onclick="speak(wordByK.get(MAP.words[${i}]))" aria-label="Dinle">🔊</button><span class="mchip s${nd.st}">${['yeni','çalışılıyor','öğrenildi'][nd.st]}</span></div>
+    ${ms?`<div class="mc-m">${esc(ms)}</div>`:''}
+    <div class="mc-r">${esc(rel)}</div>
+    <div class="mc-gs">${gs.map(g=>`<span><b>${esc(g.tr)}</b><em>${g.test.short}</em></span>`).join('')}</div>
+    ${isSeed?'':`<div class="prow"><button class="mini on" onclick="mapGoI(${i})">Merkez yap</button></div>`}
+  </div>`;
+}
+function mapGoI(i){mapGo(MAP.words[i])}
+function mapGo(k){
+  if(!k||k===MAP.seed)return;
+  if(MAP.seed)MAP.hist.push(MAP.seed);if(MAP.hist.length>40)MAP.hist.shift();
+  MAP.seed=k;MAP.sel=k;mapRefresh();
+}
+function mapBack(){if(!MAP.hist.length)return;MAP.seed=MAP.hist.pop();MAP.sel=MAP.seed;mapRefresh()}
+function mapRandom(){const c=MAP.words.filter(k=>byKey.get(k).size&&[...byKey.get(k)][0].items.length>=3);mapGo(pick(c))}
+function mapN(n){MAP.n=n;LS.set('ka_mapn',n);document.querySelectorAll('.mseg .mini').forEach(b=>b.classList.toggle('on',+b.dataset.n===n));drawMap()}
+function mapRefresh(){
+  const q=$('#mq');if(q)q.value='';const sg=$('#msug');if(sg)sg.hidden=true;
+  const b=$('#mback');if(b)b.disabled=!MAP.hist.length;
+  drawMap();
+}
+function mapSuggest(v){
+  const sg=$('#msug'),q=norm(v||'');
+  if(!q){sg.hidden=true;return}
+  const a=[],b=[];
+  for(const x of MAP.idx){if(x.k.startsWith(q))a.push(x);else if(x.k.includes(q)||x.t.includes(q))b.push(x);if(a.length>=6)break}
+  const l=a.concat(b).slice(0,6);MAP.sug=l;
+  sg.innerHTML=l.length?l.map(x=>`<button onmousedown="mapGoI(${MAP.wi.get(x.k)})" ontouchstart="mapGoI(${MAP.wi.get(x.k)})">${esc(x.w)}<span>${esc((itemsByK.get(x.k)[0].m||'').slice(0,28))}</span></button>`).join(''):'<button disabled>Sonuç yok</button>';
+  sg.hidden=false;
+}
+function mapEnter(){const l=MAP.sug;if(l&&l.length&&!$('#msug').hidden)mapGo(l[0].k)}
+function viewMap(){
+  buildMap();
+  if(!MAP.n)MAP.n=isMobile()?15:25;
+  if(lastPicked&&MAP.lp!==lastPicked){MAP.lp=lastPicked;MAP.seed=lastPicked.k;MAP.hist=[];MAP.sel=null}
+  if(!MAP.seed||!byKey.has(MAP.seed))MAP.seed=pick(MAP.words);
+  $('#view').innerHTML=`
+  <div class="mapbar">
+    <button class="mini" id="mback" onclick="mapBack()" aria-label="Geri" ${MAP.hist.length?'':'disabled'}>←</button>
+    <div class="search"><input id="mq" placeholder="Kelime veya Türkçe anlam ara…" autocomplete="off" oninput="mapSuggest(this.value)" onkeydown="if(event.key==='Enter')mapEnter()" onblur="setTimeout(()=>{const s=$('#msug');if(s)s.hidden=true},200)"><div class="msug" id="msug" hidden></div></div>
+    <button class="mini" onclick="mapRandom()" aria-label="Rastgele kelime" title="Rastgele kelime">🎲</button>
+    <div class="mseg">${MAP_NS.map(n=>`<button class="mini ${MAP.n===n?'on':''}" data-n="${n}" onclick="mapN(${n})">${n}</button>`).join('')}</div>
+  </div>
+  <div class="mapbox" id="mapbox"></div>
+  <div class="mlegend"><span><i class="d s2"></i>öğrenildi</span><span><i class="d s1"></i>çalışılıyor</span><span><i class="d s0"></i>yeni</span><span>Büyük ve yakın = anlamca yakın</span></div>
+  <div id="mapcard"></div>`;
+  drawMap();
+}
+let _mapT=null;
+window.addEventListener('resize',()=>{clearTimeout(_mapT);_mapT=setTimeout(()=>{if(S.mode==='map'&&curRoute==='kelime'&&$('#mapbox')&&mapSize().W!==MAP.W)drawMap()},200)});
 function render(){
   document.body.className=S.type+(S.mode!=='list'?' study':'')+(scopeSheet?' showscope':'');
   drawStats();drawScope();drawTabs();markStorage();
-  ({list:viewList,flash:viewFlash,meaning:()=>viewQuiz('meaning'),syn:()=>viewQuiz('syn'),odd:()=>viewQuiz('odd'),build:viewBuild})[S.mode]();
+  ({list:viewList,flash:viewFlash,meaning:()=>viewQuiz('meaning'),syn:()=>viewQuiz('syn'),odd:()=>viewQuiz('odd'),build:viewBuild,map:viewMap})[S.mode]();
 }
 function setType(t){S.type=t;sel=new Set(tests.filter(x=>t==='mix'||x.type===t).map(x=>x.id));saveS();render()}
 function toggleT(id){sel.has(id)?sel.delete(id):sel.add(id);saveS();render()}
@@ -2072,9 +2483,10 @@ function drawList(){
   let show=S.weak?gs.filter(g=>its.some(i=>i.g===g)):gs;
   if(q) show=show.filter(g=>norm(g.tr).includes(q)||g.items.some(i=>i.k.includes(q)||norm(i.m).includes(q)));
   if(!show.length){$('#lres').innerHTML=q?`<div class="empty"><b>Sonuç yok</b>"${esc(S.search)}" için eşleşme bulunamadı.</div>`:emptyState();return}
-  let out='',cur=null;
+  let out='',cur=null,lc=null;
   for(const g of show){
-    if(g.test!==cur){if(cur)out+='</div>';cur=g.test;out+=`<h3 class="th"><span class="tbadge ${cur.type}">${TAB[cur.type]}</span>${cur.name}</h3><div class="ggrid">`}
+    if(g.test!==cur){if(cur)out+='</div>';cur=g.test;lc=null;out+=`<h3 class="th"><span class="tbadge ${cur.type}">${TAB[cur.type]}</span>${cur.name}</h3><div class="ggrid">`}
+    if(g.cat&&g.cat!==lc){lc=g.cat;out+=`<div class="catlab ${g.cat==='Zıtlık'?'z':'p'}">${esc(g.cat)} bağlaçları</div>`}
     out+=gcard(g,q);
   }
   $('#lres').innerHTML=out+'</div>';
@@ -2101,10 +2513,21 @@ function spreadDeck(list){
   }
   return out;
 }
+// Kart destesi: 10/10 olanlar çıkar, hiç sorulmamışlar önce, kalanlar az sorulana göre ağırlıklı karışık
+function orderDeck(list){
+  const its=c=>c.items?c.items:[c];
+  const live=list.filter(c=>its(c).some(i=>mast(i)<MAXS));
+  if(live.length) list=live;
+  const att=c=>Math.min(...its(c).map(attOf));
+  const w=c=>its(c).reduce((a,i)=>a+wOf(i,false),0)/its(c).length;
+  const unseen=shuffle(list.filter(c=>att(c)===0));
+  const rest=list.filter(c=>att(c)>0).map(c=>({c,k:-Math.log(Math.random()||1e-9)/w(c)})).sort((a,b)=>a.k-b.k).map(x=>x.c);
+  return unseen.concat(rest);
+}
 function newDeck(list){
   const {gs,its}=scope();
   const fresh=!list;
-  if(!list) list=S.dir==='en'?shuffle(its.slice()):shuffle((S.weak?gs.filter(g=>its.some(i=>i.g===g)):gs).slice());
+  if(!list) list=orderDeck(S.dir==='en'?its.slice():(S.weak?gs.filter(g=>its.some(i=>i.g===g)):gs).slice());
   if(fresh&&sel.size>1&&list.length>8) list=spreadDeck(list);
   if(fresh) list=injectPins(list);
   F={sig:sigOf()+S.dir,deck:list,i:0,flip:false,know:0,again:0,uniq:list.length,unk:new Set(),seen:new Set()};
@@ -2152,7 +2575,7 @@ function drawFlash(){
       ${c.note?`<div class="note" style="margin-top:14px">📝 ${esc(c.note)}</div>`:''}`;
   }else{
     front=`<div class="ftag">${cardPinned(c)?'⭐ ':''}${c.test.short} · ${c.letter}</div>${fcountHTML(c)}<div class="bigtr" style="font-size:clamp(22px,4.4vw,34px)">${esc(c.tr)}</div>
-      <div class="qsub">Bu anlamdaki ${c.items.length} kelimeden kaçını hatırlıyorsun?</div><div class="fhint">Çevirmek için dokun<kbd>Space</kbd></div>`;
+      <div class="qsub">${c.cat?`Bu gruptaki ${c.items.length} bağlacı hatırlıyor musun?`:`Bu anlamdaki ${c.items.length} kelimeden kaçını hatırlıyorsun?`}</div><div class="fhint">Çevirmek için dokun<kbd>Space</kbd></div>`;
     back=`<div class="ftag">KELİMELER</div>${fcountHTML(c)}<div class="bigtr" style="font-size:16px;opacity:.8">${esc(c.tr)}</div>
       <div class="syns list">${c.items.map(x=>`<span><b>${esc(x.w)}</b>${x.m?`<i>${esc(x.m)}</i>`:''}${othersOf(x).length?`<i class="oth">↳ ${othersOf(x).map(o=>esc(o.tr)+' · '+tlab(o)).join(' / ')}</i>`:''}</span>`).join('')}</div>`;
   }
@@ -2233,7 +2656,11 @@ function retryMissed(){
   newQuiz(Q.kind,base.slice(),true);drawQuiz();
 }
 function gen(){
-  const f=({meaning:genMeaning,syn:genSyn,odd:genOdd})[Q.kind];
+  const base=({meaning:genMeaning,syn:genSyn,odd:genOdd})[Q.kind];
+  // Bağlaç kelimeleri hangi test türünde olursa olsun aynı iki adımlı soruyla sorulur
+  const f=()=>{const pool=poolNow(),cp=pool.filter(isConj);
+    if(cp.length&&(cp.length===pool.length||Math.random()<cp.length/pool.length))return genConj(wpick(cp));
+    return base()};
   const pp=(Q.pool&&Q.pool.length)?[]:pinPool();
   if(pinTurn(pp)){
     FORCE=pp;
@@ -2249,7 +2676,7 @@ function gen(){
 }
 function poolNow(){if(FORCE)return FORCE;const {its}=scope();if(Q.pool&&Q.pool.length){if(Q.retry){const n=Q.pool.filter(i=>Q.need.has(i.key));if(n.length)return n}return Q.pool}return its}
 const othersOf=it=>[...byKey.get(it.k)].filter(g=>g!==it.g);
-const tlab=g=>`${TAB[g.test.type]} ${g.test.n}`;
+const tlab=g=>g.cat?'':`${TAB[g.test.type]} ${g.test.n}`;
 function polyLines(words,g){
   const rows=words.map(w=>g.items.find(x=>x.w===w)).filter(Boolean).filter(x=>othersOf(x).length).map(x=>
     `<div class="pl"><b>${esc(x.w)}</b><span>${othersOf(x).map(o=>`${esc(o.tr)} <em>${tlab(o)}</em>`).join('<br>')}</span></div>`);
@@ -2259,8 +2686,74 @@ function groupMini(g,hl,noPoly){
   return `<div class="mini-g"><div class="mg-h"><span class="gl sm">${g.letter}</span>${esc(g.tr)}<em>${g.test.short}</em></div>
   <div class="mg-w">${g.items.map(x=>{const on=hl&&hl.includes(x.w);return `<span class="${on?'hl':''}">${esc(x.w)}${othersOf(x).length?'<sup class="pm2">+'+othersOf(x).length+'</sup>':''}${on&&x.m?`<i>${esc(x.m)}</i>`:''}</span>`}).join('')}</div>${!noPoly&&hl?polyLines(hl,g):''}</div>`;
 }
+// ---- Bağlaç soruları: iki adım (1: Zıtlık mı Paralellik mi? 2: Türkçe anlamı) ----
+const isConj=i=>i.g.test.type==='conj';
+const nc=i=>!isConj(i);
+const CJ_CATS=['Zıtlık','Paralellik'];
+const CJ_STOP=new Set(['dığı','dığına','dığını','olursa','olsun','için','gibi','kadar','olarak','olan','daha']);
+const cjTok=s=>new Set(String(s||'').replace(/\(.*?\)/g,'').toLocaleLowerCase('tr').split(/[^a-zçğıöşüâî]+/).filter(x=>x.length>=3&&!CJ_STOP.has(x)).map(x=>x.slice(0,4)));
+const cjClash=(a,b)=>{if(norm(a)===norm(b))return true;const A=cjTok(a),B=cjTok(b);for(const t of A)if(B.has(t))return true;return false};
+// Yanlış şıklar: aynı kategoriden, aynı gruptan olmayan, anlamca çakışmayan karşılıklar
+function cjDistractors(tgt,sameW){
+  const bad=[tgt.m,...sameW.map(x=>x.m)].filter(Boolean);
+  const seen=new Set(),uniq=[];
+  shuffle(items.filter(x=>isConj(x)&&x.m&&x.g.cat===tgt.g.cat&&!sameW.some(s=>s.g===x.g))).forEach(x=>{const n=norm(x.m);if(seen.has(n))return;seen.add(n);uniq.push(x)});
+  for(const strict of [true,false]){
+    const out=[];
+    for(const x of uniq){
+      if(bad.some(b=>strict?cjClash(b,x.m):norm(b)===norm(x.m)))continue;
+      if(strict&&out.some(o=>cjClash(o.m,x.m)))continue;
+      out.push(x);if(out.length===3)break;
+    }
+    if(out.length===3)return out;
+  }
+  return null;
+}
+const cjMini=(g,hl)=>`<div class="mini-g"><div class="mg-h"><span class="gl sm">${g.letter}</span>${esc(g.tr)}</div><div class="mg-w">${g.items.map(x=>`<span class="${hl.includes(x)?'hl':''}">${esc(x.w)}${x.m?`<i>${esc(x.m)}</i>`:''}</span>`).join('')}</div>${hl.filter(x=>x.note).map(x=>`<div class="note" style="margin-top:8px">📝 <b>${esc(x.w)}</b>: ${esc(x.note)}</div>`).join('')}</div>`;
+function cjSteps(q,a){
+  const s1=q.s1;
+  const p1=s1?`<span class="${s1.ok?'ok':'no'}">① ${esc(s1.label)} ${s1.ok?'✓':'✗'}</span>`:`<span class="now">① Grup</span>`;
+  const p2=a!=null?`<span class="${q.opts[a].ok?'ok':'no'}">② Anlam ${q.opts[a].ok?'✓':'✗'}</span>`:`<span class="${q.step===2?'now':''}">② Anlam</span>`;
+  return `<div class="cjsteps">${p1}<i>›</i>${p2}</div>`;
+}
+function cjVerdict(q,a){
+  const l=[];
+  if(!q.s1.ok)l.push(`1. adım · doğru grup: <b>${esc(q.cat)}</b>`);
+  if(!q.opts[a].ok)l.push(`2. adım · doğru anlam: <b>${esc(q.opts.find(o=>o.ok).label)}</b>`);
+  return `✗ Yanlış<small>${l.join('<br>')}</small>`;
+}
+function genConj(it){
+  if(!it)return null;
+  const sameW=(itemsByK.get(it.k)||[it]).filter(isConj);
+  const cats=new Set(sameW.map(x=>x.g.cat));
+  const pre={};
+  // Aynı kelime iki kategoride de geçiyorsa (While, But, In fact, Actually) iki seçenek de 1. adımda doğru sayılır
+  for(const c of cats){
+    const mine=sameW.filter(x=>x.g.cat===c),tgt=mine.includes(it)?it:pick(mine),ds=cjDistractors(tgt,sameW);
+    if(!ds)return null;
+    pre[c]={tgt,opts:shuffle([{label:tgt.m,ok:true,it:tgt},...ds.map(d=>({label:d.m,ok:false,it:d}))])};
+  }
+  const sp=it.w.replace(/\(.*?\)/g,'').trim();
+  const q={it,two:true,step:1,s1:null,cat:null,tgt:it,
+    prompt:`<div class="bigword">${esc(it.w)}</div><button class="speak" onclick="speak(this.dataset.w)" data-w="${esc(sp)}">🔊</button>`,
+    sub:'1. adım · Bu bağlaç hangi gruba giriyor?',
+    opts:CJ_CATS.map(c=>({label:c,ok:cats.has(c)})),
+    step1(i){
+      const o=this.opts[i];this.s1={i,ok:o.ok,label:o.label};
+      this.cat=o.ok?o.label:it.g.cat;
+      const r=pre[this.cat];this.tgt=r.tgt;this.it=r.tgt;this.opts=r.opts;this.step=2;
+      this.sub='2. adım · Türkçe anlamı nedir?';
+    },
+    explain(){
+      const t=this.tgt,others=sameW.filter(x=>x.g!==t.g);
+      return cjMini(t.g,[t])+(others.length?`<div class="qsub" style="text-align:left">Bu bağlaç başka gruplarda da geçiyor:</div>`+[...new Set(others.map(x=>x.g))].map(g=>cjMini(g,others.filter(x=>x.g===g))).join(''):'');
+    },
+    conf(o){return this.s1.ok?{a:it.w,b:o.label,c:this.tgt.m}:{a:it.w,b:this.s1.label,c:this.cat}},
+    rec(ok){rec(this.it,ok)}};
+  return q;
+}
 function genMeaning(){
-  const it=wpick(poolNow()); if(!it) return null;
+  const it=wpick(poolNow().filter(nc)); if(!it) return null;
   const own=byKey.get(it.k);
   const c=distractorGroups(it.g,g=>!own.has(g)&&![...own].some(o=>related(o,g)));
   const trs=new Set([it.g.tr]); const ds=[];
@@ -2271,10 +2764,11 @@ function genMeaning(){
     sub:'Bu kelime hangi anlam grubunda yer alıyor?',
     opts:shuffle([{label:it.g.tr,ok:true},...ds.map(g=>({label:g.tr,ok:false,g}))]),
     explain:()=>groupMini(it.g,[it.w],true)+(own.size>1?`<div class="qsub" style="text-align:left">Bu kelime başka gruplarda da geçiyor:</div>`+[...own].filter(g=>g!==it.g).map(g=>groupMini(g,[it.w],true)).join(''):''),
+    conf:o=>({a:it.w,b:o.label,c:it.g.tr}),
     rec:(ok,o)=>{rec(it,ok)}};
 }
 function genSyn(){
-  const it=wpick(poolNow().filter(i=>i.g.items.length>=2)); if(!it) return null;
+  const it=wpick(poolNow().filter(i=>nc(i)&&i.g.items.length>=2)); if(!it) return null;
   const own=byKey.get(it.k);
   const ans=pick(it.g.items.filter(x=>x.k!==it.k)); if(!ans) return null;
   const cg=distractorGroups(it.g,g=>!own.has(g)&&![...own].some(o=>related(o,g)));
@@ -2285,10 +2779,11 @@ function genSyn(){
     sub:'Anlamca en yakın kelimeyi seç',
     opts:shuffle([{label:ans.w,ok:true,it:ans},...ws.map(w=>({label:w.w,ok:false,it:w}))]),
     explain:(o)=>groupMini(it.g,[it.w,ans.w])+(o&&!o.ok?groupMini(o.it.g,[o.it.w]):''),
+    conf:o=>({a:it.w,b:o.label,c:it.g.tr}),
     rec:(ok)=>{rec(it,ok);rec(ans,ok,true)}};
 }
 function genOdd(){
-  const it=wpick(poolNow().filter(i=>dedupeK(i.g.items).length>=3)); if(!it) return null;
+  const it=wpick(poolNow().filter(i=>nc(i)&&dedupeK(i.g.items).length>=3)); if(!it) return null;
   const g=it.g;
   const three=[it,...sample(dedupeK(g.items).filter(x=>x.k!==it.k),2)];
   const cg=distractorGroups(g,x=>!related(x,g)); if(!cg.length) return null;
@@ -2322,21 +2817,26 @@ function drawQuiz(){
     let cls='';if(a!=null){if(o.ok)cls='good';else if(i===a)cls='badc';else cls='dim'}
     return `<button class="opt ${cls}" ${a!=null?'disabled':''} onclick="answer(${i})"><span class="k">${'ABCDE'[i]}</span>${esc(o.label)}</button>`}).join('');
   let ex='';
-  if(a!=null){const ok=q.opts[a].ok;
-    ex=`<div class="explain"><div class="verdict ${ok?'ok':'no'}">${ok?'✓ Doğru!':'✗ Doğru cevap: '+esc(q.opts.find(o=>o.ok).label)}</div>
+  if(a!=null){const ok=q.two?(q.s1.ok&&q.opts[a].ok):q.opts[a].ok;
+    ex=`<div class="explain"><div class="verdict ${ok?'ok':'no'}">${ok?'✓ Doğru!':q.two?cjVerdict(q,a):'✗ Doğru cevap: '+esc(q.opts.find(o=>o.ok).label)}</div>
       <button class="big primary" id="nextBtn" onclick="nextQ()">${lastQ()?'Sonuçları gör':'Sonraki soru'} →<kbd>Enter</kbd></button>${q.explain(q.opts[a])}</div>`}
   $('#view').innerHTML=`<div class="stage">
     <div class="meta"><span>${Q.retry?`Tekrar · Soru <b>${Q.i+1}</b> · kalan <b>${Q.need.size}</b> kelime`:`${QTITLE[k]} · Soru <b>${Q.i+1}</b> / ${Q.N}`}</span><span>Puan <b>${Q.score}</b></span></div>
     <div class="bar"><i style="width:${Q.retry?(Q.need0-Q.need.size)/Q.need0*100:(Q.i+(a!=null?1:0))/Q.N*100}%"></i></div>
-    <div class="qcard"><div class="ftag">${isPin(q.it)?'⭐ ':''}${q.it.g.test.short}</div>${q.prompt}<div class="qsub">${q.sub}</div></div>
-    <div class="opts">${opts}</div>${ex}</div>`;
+    <div class="qcard"><div class="ftag">${isPin(q.it)?'⭐ ':''}${q.it.g.test.short}</div>${q.prompt}<div class="qsub">${q.sub}</div>${q.two?cjSteps(q,a):''}</div>
+    <div class="opts ${q.two&&q.step===1?'two':''}">${opts}</div>${ex}</div>`;
 }
 function answer(i){
-  if(Q.ans!=null)return;Q.ans=i;const q=Q.cur,o=q.opts[i];
-  if(o.ok)Q.score++;else Q.missed.push(q.it);
-  RETRY=!!Q.retry;try{q.rec(o.ok,o)}finally{RETRY=false}
-  if(Q.retry&&o.ok)Q.need.delete(q.it.key);
-  tally(o.ok);drawQuiz();
+  if(Q.ans!=null)return;
+  const q=Q.cur;
+  if(q.two&&q.step===1){q.step1(i);drawQuiz();return}
+  Q.ans=i;const o=q.opts[i];
+  const good=q.two?(q.s1.ok&&o.ok):o.ok;
+  if(good)Q.score++;else Q.missed.push(q.it);
+  confTrack(Q.kind,q,q.two?Object.assign({},o,{ok:good}):o);
+  RETRY=!!Q.retry;try{q.rec(good,o)}finally{RETRY=false}
+  if(Q.retry&&good)Q.need.delete(q.it.key);
+  tally(good);drawQuiz();
   const nb=$('#nextBtn');if(nb&&isMobile())nb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function nextQ(){const last=Q.cur?[Q.cur.it]:[];Q.i++;Q.ans=null;if(Q.retry&&!Q.need.size)Q.N=Q.i;if(Q.i<Q.N)Q.cur=gen();drawQuiz();drawScope();toView();wordEgg(last)||eggTick()}
@@ -2349,7 +2849,7 @@ function genBuild(){
   const pp=pinPool(),pins=pinTurn(pp)?pp:null;
   for(let t=0;t<30;t++){
     const usePin=!!pins&&t<15;
-    const it=wpick((usePin?pins:its).filter(i=>dedupeK(i.g.items).length>=3)); if(!it){if(usePin)continue;return null}
+    const it=wpick((usePin?pins:its).filter(i=>dedupeK(i.g.items).length>=3),usePin); if(!it){if(usePin)continue;return null}
     const g=it.g; const uniq=dedupeK(g.items);
     const right=sample(uniq,Math.min(6,uniq.length));
     const cg=distractorGroups(g,x=>!related(x,g));
@@ -2385,7 +2885,7 @@ function drawBuild(){
   $('#view').innerHTML=`<div class="stage">
     <div class="meta"><span>Grup Kur · <b>${B.i+1}</b> / ${BN}</span><span>Puan <b>${B.score}</b></span></div>
     <div class="bar"><i style="width:${(B.i+(c.checked?1:0))/BN*100}%"></i></div>
-    <div class="qcard"><div class="ftag">${c.chips.some(x=>x.ok&&isPin(x.it))?'⭐ ':''}${c.g.test.short}</div><div class="qsub" style="margin:0 0 8px">Bu anlama gelen <b style="color:var(--text)">${nRight}</b> kelimeyi seç</div>
+    <div class="qcard"><div class="ftag">${c.chips.some(x=>x.ok&&isPin(x.it))?'⭐ ':''}${c.g.test.short}</div><div class="qsub" style="margin:0 0 8px">${c.g.cat?'Bu gruba ait':'Bu anlama gelen'} <b style="color:var(--text)">${nRight}</b> ${c.g.cat?'bağlacı':'kelimeyi'} seç</div>
       <div class="bigtr" style="font-size:clamp(20px,4vw,30px)">${esc(c.g.tr)}</div></div>
     <div class="bchips">${chips}</div>${foot}</div>`;
 }
@@ -2416,7 +2916,7 @@ document.addEventListener('keydown',e=>{
 function resetProg(btn){
   const label=btn.dataset.t||(btn.dataset.t=btn.textContent);
   if(!btn.classList.contains('armed')){btn.classList.add('armed');btn.textContent='Emin misin? Tekrar tıkla';setTimeout(()=>{btn.classList.remove('armed');btn.textContent=label},3000);return}
-  P={};dirty=true;saveProg(true);streak=best=0;btn.classList.remove('armed');btn.textContent=label;F=Q=B=null;closeSettings();render();toast('İlerleme sıfırlandı');
+  P={};CF={};saveCF();dirty=true;saveProg(true);streak=best=0;btn.classList.remove('armed');btn.textContent=label;F=Q=B=null;closeSettings();render();toast('İlerleme sıfırlandı');
 }
 
 function progStats(){
@@ -2508,6 +3008,12 @@ async function checkUpdate(btn){
     setTimeout(()=>location.reload(),300);
   }catch(e){toast('Güncellenemedi, internet bağlantını kontrol et');btn.disabled=false}
 }
+function confList(){
+  const l=Object.values(CF).filter(e=>e.n>=2).sort((x,y)=>(y.n-x.n)||(y.t-x.t)).slice(0,6);
+  if(!l.length)return '<p class="pnote">Henüz tekrar eden bir karışıklık yok.</p>';
+  return '<ul class="pconf">'+l.map(e=>{const ws=Object.keys(e.w).sort((x,y)=>e.w[y]-e.w[x]).slice(0,2);
+    return `<li><div><b>${esc(e.a)}</b><em>${e.n}× yanlış</em></div><span>Anlam grubu <u>${esc(e.c)}</u> · yanlışlıkla ${ws.map(x=>`<s>${esc(x)}</s>`).join(', ')} seçtin</span></li>`}).join('')+'</ul><p class="pnote">Doğru bildikçe listeden kendiliğinden düşer.</p>';
+}
 function drawProg(){
   const s=progStats(),N=items.length,pct=N?Math.round(s.learned/N*100):0;
   const attempts=s.c+s.w,acc=attempts?Math.round(s.c/attempts*100)+'%':'-';
@@ -2519,6 +3025,9 @@ function drawProg(){
   const weakList=items.filter(isWeak).sort((a,b)=>{const x=P[a.key],y=P[b.key];return (unres(y)-unres(x))||x.s-y.s}).slice(0,8);
   $('#progBody').innerHTML=`
     <div class="phead"><h2>📊 İlerleme</h2><button class="pclose" onclick="closeProg()" aria-label="Kapat">✕</button></div>
+    <div class="psec" style="margin-top:6px"><h3>Günlük hedef</h3>
+      <div class="prow" style="margin-top:0;align-items:center">${GOALS.map(g=>`<button class="mini ${DY.goal===g?'on':''}" onclick="setGoal(${g})">${g}</button>`).join('')}
+        <span class="pnote" style="margin:0 0 0 4px">Bugün <b>${todayN()}</b> / ${DY.goal}${dayStreak()?` · 🗓 ${dayStreak()} gün üst üste`:''}</span></div></div>
     <div class="pbig">
       <div class="pring" style="background:conic-gradient(var(--ok) ${pct*3.6}deg,rgba(255,255,255,.08) 0)"><div>%${pct}</div></div>
       <div class="pnums"><b>${s.learned.toLocaleString('tr-TR')}</b> <span style="color:var(--mute)">/ ${N.toLocaleString('tr-TR')} kelime öğrenildi</span>
@@ -2529,6 +3038,7 @@ function drawProg(){
     <div class="plegend"><span>Toplam deneme <b>${attempts.toLocaleString('tr-TR')}</b></span><span>Genel doğruluk <b>${acc}</b></span><span>Zayıf kelime <b>${s.weak}</b></span></div>
     ${[['adj','Adjective testleri'],['verb','Verb testleri'],['conj','Bağlaç testleri'],['ch','Chapter testleri']].map(([ty,lb])=>`<div class="psec"><h3>${lb}</h3><div class="pgrid">${tests.filter(x=>x.type===ty).map(tile).join('')}</div></div>`).join('')}
     <div class="psec"><h3>En çok zorlandığın kelimeler</h3>${weakList.length?`<ul class="pweak">${weakList.map(i=>`<li><b>${esc(i.w)}</b><span>${esc(i.g.tr)}</span></li>`).join('')}</ul><div class="prow"><button class="mini" onclick="studyWeak()">Sadece zayıfları çalış</button></div>`:'<p class="pnote">Henüz zayıf kelime yok.</p>'}</div>
+    <div class="psec"><h3>En çok karıştırdıkların</h3>${confList()}</div>
     <details class="ptransfer" ontoggle="if(this.open)fillTransfer()">
       <summary>İlerlemeyi başka yere aktar</summary>
       <p class="pnote">İlerlemeni ve "sık sorulsun" kelimelerini başka bir tarayıcıya ya da uygulamaya taşımak için burada kodu kopyala, diğer yerde bu bölümü açıp kodu yapıştır. Mevcut ilerlemeyle birleşir, hiçbir şey silinmez.</p>
@@ -2587,6 +3097,13 @@ function drawSettings(){
     <div class="phead"><h2>Ayarlar</h2><button class="pclose" onclick="closeSettings()" aria-label="Kapat">✕</button></div>
     <p class="sstate${bad?' bad':''}">${bad?'⚠️ Tarayıcı kaydı çalışmıyor; ilerleme sayfa kapanınca silinebilir.':'💾 İlerlemen bu cihazın tarayıcısında saklanıyor.'}</p>
     <div class="srow"><div><b>Uygulamayı güncelle</b><small>İnternetten son sürümü yükler.</small></div><button class="mini" onclick="checkUpdate(this)">Güncelle</button></div>
+    ${(()=>{
+      const on=(c)=>c?' style="background:color-mix(in srgb,var(--a1) 30%,transparent);border-color:var(--a1)"':'';
+      const rv=rankedVoices(),cur=bestVoice();
+      return `<div class="srow"><div><b>Telaffuz sesi</b><small>${cur?'Şu an: '+esc(cur.name)+' ('+esc(cur.lang)+')':'Bu cihazda İngilizce ses bulunamadı; cihazın ses ayarlarından İngilizce ses indirebilirsin.'}</small></div><button class="mini" onclick="testVoice()">Dene 🔊</button></div>
+      <div class="srow"><div><b>Aksan</b><small>Otomatik seçim bu aksana göre yapılır.</small></div><span style="display:flex;gap:6px"><button class="mini"${on(VS.accent==='us')} onclick="setAccent('us')">ABD</button><button class="mini"${on(VS.accent==='uk')} onclick="setAccent('uk')">İngiliz</button></span></div>
+      <div class="srow"><div><b>Hız</b></div><span style="display:flex;gap:6px"><button class="mini"${on(VS.rate===.75)} onclick="setRate(.75)">Yavaş</button><button class="mini"${on(VS.rate===.92)} onclick="setRate(.92)">Normal</button><button class="mini"${on(VS.rate===1.1)} onclick="setRate(1.1)">Hızlı</button></span></div>
+      ${rv.length?`<div class="srow"><div><b>Ses seç</b><small>Otomatik: en doğal ses seçilir. Beğenmezsen buradan değiştir.</small></div><select class="mini" style="max-width:190px;color:var(--text);background:rgba(255,255,255,.06)" onchange="setVoiceName(this.value)"><option value="">Otomatik</option>${rv.map(v=>`<option value="${esc(v.name)}"${VS.name===v.name?' selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></div>`:''}`})()}
     <div class="srow"><div><b>Sürpriz pencereler</b><small>Test çözerken ara sıra çıkan şaka pencereleri.</small></div><button class="mini" onclick="toggleEgg(this)">${EGG_ON?'Açık':'Kapalı'}</button></div>
     <div class="srow"><div><b>İlerlemeyi sıfırla</b><small>Tüm ilerleme silinir, geri alınamaz.</small></div><button class="mini" onclick="resetProg(this)">Sıfırla</button></div>`;
 }
