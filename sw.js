@@ -1,5 +1,5 @@
-const V='mv-v21';
-const CORE=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
+const V='mv-v37';
+const CORE=['./','index.html','cumle.js','manifest.json','icon-192.png','icon-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 
 self.addEventListener('install',e=>{
