@@ -126,6 +126,9 @@ css.textContent=`#pg-cumle{position:fixed;inset:0;z-index:1000;overflow:auto;bac
 .cq .top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:6px}
 .cq button.say{padding:8px 13px;font-size:16px}
 .cq button.fl.on{border-color:var(--a1);color:#d5c2ff}
+.cq .w.wk{border-bottom:2px solid var(--warn);color:#ffdba0}
+.cq .w.wk.on{border-bottom-color:#ff7ab6;color:#ffb3d1}
+.cq .badge.weak{color:var(--warn);border-color:var(--warn);margin-left:6px}
 .cq .nav3{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center}`;
 document.head.append(css);
 
@@ -158,21 +161,22 @@ function badge(i){
   return r.b>=LEARNED?`<span class="badge done">✓ Öğrenildi · tekrar: ${rel(r)}</span>`:`<span class="badge">Öğreniliyor · ${rel(r)}</span>`;
 }
 function stats(){
-  let n=0,d=0,k=0;
-  S.forEach((_,i)=>{if(!rec(i))n++;else if(isDue(i))d++;if(isKnown(i))k++});
-  return {n,d,k};
+  let n=0,d=0,k=0,z=0;
+  S.forEach((_,i)=>{if(!rec(i))n++;else if(isDue(i))d++;if(isKnown(i))k++;if(weakOf(i).length)z++});
+  return {n,d,k,z};
 }
+function weakBadge(){const n=weakOf(cur).length;return n?`<span class="badge weak">⚠ ${n} zayıf kelime</span>`:''}
 function draw(){
-  const [en,tr]=S[cur],{n,d,k}=stats();
+  const [en,tr]=S[cur],{n,d,k,z}=stats();
   const html=en.replace(/(\d[\d,]*(?:th)?|[A-Za-z]+(?:['-][A-Za-z]+)*)([.,"]*)/g,(m,w,p,pos)=>{
     const key=w.toLowerCase(),g=OV[ID[cur]]?.[key]||D[key];if(!g)return m;
-    const on=open.has(pos);
-    return `<span class="w${on?' on':''}" data-p="${pos}" role="button" tabindex="0">${w}${p}${on?`<small>${g}</small>`:''}</span>`;
+    const on=open.has(pos),wk=APP()&&isWk(appKey(w));
+    return `<span class="w${wk?' wk':''}${on?' on':''}" data-p="${pos}" role="button" tabindex="0">${w}${p}${on?`<small>${g}</small>`:''}</span>`;
   });
   page.innerHTML=`<div class="cqr"><button data-a="home">← Geri</button><button data-a="smart">🎯 Akıllı seç</button></div>
-  <h1>Cümle Çevirisi</h1><p class="sub">A-${cur+1} / A-${S.length} · Tekrar: <b>${d}</b> · Yeni: <b>${n}</b> · Öğrenilen: <b>${k}</b>. Anlamını görmek için kelimeye dokun.</p>
+  <h1>Cümle Çevirisi</h1><p class="sub">A-${cur+1} / A-${S.length} · Tekrar: <b>${d}</b> · Yeni: <b>${n}</b> · Öğrenilen: <b>${k}</b>${z?` · Zayıf kelimeli: <b>${z}</b>`:''}. Anlamını görmek için kelimeye dokun.</p>
   <div class="bar"><i style="width:${k/S.length*100}%"></i></div>
-  <div class="top">${badge(cur)}<button class="say" data-a="say" aria-label="Cümleyi sesli oku">🔊</button></div>
+  <div class="top"><span>${badge(cur)}${weakBadge()}</span><button class="say" data-a="say" aria-label="Cümleyi sesli oku">🔊</button></div>
   <div class="en" lang="en">${html}</div>
   <p class="tr" aria-live="polite">${show?tr:'<span style="color:var(--mute)">Önce kendin çevirmeyi dene.</span>'}</p>
   ${show
@@ -186,15 +190,63 @@ function step(dir){
   for(let t=1;t<=S.length;t++){const i=(cur+dir*t+S.length*t)%S.length;if(st.f!=='todo'||!isKnown(i)||i===cur)return i}
   return cur;
 }
-// Akıllı seçim: zamanı gelen tekrarlar öncelikli, sonra sırayla yeni cümleler
+// ---- Zayıf kelime bağı: ana uygulamadaki kelime başarısı (P, isWeak, PINS) cümle seçimine yansır ----
+const APP=()=>typeof itemsByK!=='undefined'&&typeof P!=='undefined'&&typeof isWeak==='function';
+const SKIP=new Set('a an the and or but of to in on at by for with from as is are was were be been it its that this these those not no'.split(' '));
+const derive=t=>{
+  const c=[t],add=(x,n)=>{if(x.length>=n)c.push(x)};
+  if(t.endsWith('ies')||t.endsWith('ied'))add(t.slice(0,-3)+'y',4);
+  if(t.endsWith('es'))add(t.slice(0,-2),4);
+  if(t.endsWith('s'))add(t.slice(0,-1),4);
+  if(t.endsWith('ed')){add(t.slice(0,-2),4);add(t.slice(0,-1),4);if(/(.)\1ed$/.test(t))add(t.slice(0,-3),4)}
+  if(t.endsWith('ing')){add(t.slice(0,-3),5);add(t.slice(0,-3)+'e',5);if(/(.)\1ing$/.test(t))add(t.slice(0,-4),5)}
+  return c;
+};
+const LK=new Map();   // cümledeki kelime → uygulamadaki kelime anahtarı (k) ya da null
+function appKey(w){
+  const t=w.toLowerCase();
+  if(LK.has(t))return LK.get(t);
+  let k=null;
+  if(APP()&&!SKIP.has(t)&&/^[a-z]+(?:-[a-z]+)*$/.test(t))k=derive(t).find(x=>itemsByK.has(x))||null;
+  LK.set(t,k);return k;
+}
+// Bir kelimenin zayıflık ağırlığı: hata yapılmış > sık sorulsun listesi > çalışılıyor > hiç görülmemiş
+function wordWeight(k){
+  let best=0;
+  for(const it of itemsByK.get(k)||[]){
+    const p=P[it.key];let x=0;
+    if(isWeak(it))x=1.5+.4*Math.min(unres(p),5);
+    else if(PINS.has(it.k))x=1.5;
+    else if(!p)x=.1;
+    else if(!learnedIt(it))x=.3;
+    if(x>best)best=x;
+  }
+  return best;
+}
+const isWk=k=>{if(!k)return false;for(const it of itemsByK.get(k)||[])if(isWeak(it)||PINS.has(it.k))return true;return false};
+const TOK=/(\d[\d,]*(?:th)?|[A-Za-z]+(?:['-][A-Za-z]+)*)/g;
+const toks=S.map(([en])=>[...new Set((en.match(TOK)||[]).map(appKey).filter(Boolean))]);
+const weakOf=i=>APP()?toks[i].filter(isWk):[];
+const weakScore=i=>APP()?toks[i].reduce((a,k)=>a+wordWeight(k),0):0;
+// Akıllı seçim: zayıf kelimesi çok olan cümleler öne çıkar; sonra zamanı gelen tekrarlar, sonra yeniler
+let recent=[];   // son gösterilenler tekrar etmesin
+function base(i){
+  const r=rec(i);
+  if(!r)return 1;
+  if(isDue(i))return 2+Math.min(3,(Date.now()-r.d)/DAY*.3);
+  return r.b>=LEARNED?.15:.5;
+}
 function pick(){
-  const pool=S.map((_,i)=>i).filter(i=>i!==cur&&(st.f!=='todo'||!isKnown(i)));
+  let pool=S.map((_,i)=>i).filter(i=>i!==cur&&(st.f!=='todo'||!isKnown(i)));
   if(!pool.length)return cur;
-  const due=pool.filter(isDue).sort((a,b)=>rec(a).d-rec(b).d);
-  const fresh=pool.filter(i=>!rec(i)).sort((a,b)=>((a-cur+S.length)%S.length)-((b-cur+S.length)%S.length));
-  if(due.length&&(!fresh.length||Math.random()<.7))return due[0];
-  if(fresh.length)return fresh[0];
-  return pool.sort((a,b)=>rec(a).d-rec(b).d)[0];
+  const fresh=pool.filter(i=>!recent.includes(i));
+  if(fresh.length)pool=fresh;
+  const w=pool.map(i=>Math.pow(base(i)+weakScore(i),2));
+  let x=Math.random()*w.reduce((a,b)=>a+b,0),i=0;
+  for(;i<pool.length-1;i++){x-=w[i];if(x<=0)break}
+  const c=pool[i];
+  recent.push(c);if(recent.length>Math.min(10,Math.floor(S.length/3)))recent.shift();
+  return c;
 }
 function grade(ok){
   const id=ID[cur],r=st.r[id]||{b:0,d:0};

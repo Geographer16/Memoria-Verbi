@@ -104,6 +104,11 @@ button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .sw input:checked+span{background:var(--warn)}
 .sw input:checked+span::after{left:17px}
 .hint{font-size:11px;color:var(--mute);margin-top:4px}
+.seg.s3{grid-template-columns:repeat(3,1fr)}
+.hlist{display:flex;flex-direction:column;gap:8px}
+.hrow{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 14px;border-radius:14px;background:var(--panel);border:1px solid var(--line)}
+.hw{display:flex;flex-direction:column;gap:2px;min-width:0}.hw b{font-size:16px}.hw span{font-size:13px;color:var(--mute);overflow:hidden;text-overflow:ellipsis}
+.hm{display:flex;flex-direction:column;align-items:flex-end;flex:0 0 auto}.hm em{font-style:normal;font-weight:700;font-size:13px;color:var(--warn)}.hm small{font-size:11px;color:var(--mute)}
 .tabs{display:flex;gap:6px;margin:18px 0;overflow-x:auto;padding-bottom:4px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tab{flex:0 0 auto;padding:10px 16px;border-radius:12px;font-weight:700;font-size:14px;color:var(--mute);border:1px solid transparent;transition:.15s;white-space:nowrap}
@@ -498,6 +503,7 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
 @keyframes eggfade{from{opacity:0}to{opacity:1}}
 @keyframes eggpop{from{opacity:0;transform:scale(.85) translateY(10px)}to{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.egg,#eggModal{animation:none}}
+.loopnote{background:rgba(255,195,92,.1);border:1px solid var(--warn);border-radius:12px;padding:10px 12px;margin:8px 0;font-size:13px;color:#ffdba0;text-align:left;line-height:1.5}.loopnote small{opacity:.85}.loopnote button{margin-top:6px;padding:7px 12px;border-radius:10px;border:1px solid var(--warn);background:transparent;color:#ffdba0;font:inherit;font-weight:700}
 .racebtn{display:block;margin:0 0 10px auto;font:700 13px var(--ui);color:var(--text);background:var(--panel2);border:1px solid var(--a1);border-radius:99px;padding:9px 15px;cursor:pointer}
 </style>
 </head>
@@ -1536,7 +1542,7 @@ const RAW = `
 [8]İŞGAL ETMEK - ELE GEÇİRMEK|Invade;Occupy;Annex;Conquer;Seize;Capture;Take hold of / take control of
 [9]TAKVİYE ETMEK - GÜÇLENDİRMEK|Fortify;Strengthen;Reinforce;Toughen
 
-#conj 1 Zıtlık ve Paralellik
+#conj 1 Zıtlık
 @Zıtlık|Beklenmeyen Durum
 [z1a]Bağlaç + SVO|Although=-dığı halde, -e rağmen{Although some individuals may experience adverse reactions to certain vitamins, the majority of people benefit significantly from adequate intake of these essential nutrients.};Though=-dığı halde, -e rağmen{Cümle sonunda da gelebilir: Millions still live in extreme conditions due to economic inequality and lack of access to basic services, though various countries have implemented policies to combat poverty.};Even though=-dığı halde, -e rağmen{Even though mental health awareness has increased significantly in recent years, stigma and lack of access to care still hinder many individuals from seeking help.};Much as=her ne kadar … -se de{Although / though ile aynı anlam, daha resmî ve vurgulu.};While=-e rağmen, -dığı halde{While advancements in technology have facilitated instant communication, they have given rise to concerns over privacy and cybersecurity.}
 [z1b]Edat + Noun|Despite=-e rağmen{Despite the promise of a better life, many immigrants face significant challenges when they arrive in a new country.};In spite of=-e rağmen{Governments around the world struggle to implement effective environmental policies in spite of rising awareness about climate change.};Notwithstanding=-e rağmen;For all=tüm … -e rağmen
@@ -1550,144 +1556,194 @@ const RAW = `
 [z3b]Edat + Noun|Rather than=-mek yerine;Instead of=-mek yerine
 @Zıtlık|Koşul Zarfları ve Benzer İfadelerle Zıtlık
 [z4a]|Unless=-medikçe, -mezse{Unless + olumlu fiil. Anlamı: if ... not.};Even if=-se bile{Misinformation will likely continue to spread rapidly among users even if the government implements stricter regulations on social media.};Whether or not=-se de -mese de{Whether or not the governments adequately address income inequality, it remains a significant social issue that hinders economic growth.};Regardless of=-e bakmaksızın{Regardless of advancements in technology, cyberbullying continues to be a significant social issue that affects young people.};Irrespective of=-e bakmaksızın{Implicit biases and discriminatory practices persist irrespective of how much we value diversity and inclusivity.};However (+ sıfat / zarf)=ne kadar … olursa olsun{However + sıfat / zarf + özne + fiil. However expensive the implementation of universal healthcare may be, it is a necessary investment to ensure fair access to medical services.};No matter what=ne olursa olsun{No matter + soru kelimesi (what / when / how ...). No matter what interventions are put in place to tackle mental health issues, lack of access to care poses significant barriers to treatment.};No matter when=ne zaman olursa olsun;Or (else)=aksi takdirde;Otherwise=aksi takdirde;But for=… olmasaydı{But for / Without + isim, ... would (have) V3.};Without=… olmasaydı;If it weren't for=… olmasaydı (şimdiki zaman);If it hadn't been for=… olmasaydı (geçmiş zaman)
+#conj 2 Paralellik
 @Paralellik|Sebep Bağlaçları
-[p1a]Bağlaç + SVO|Because=çünkü, -dığı için{Because subway systems provide alternative transportation options and serve as evacuation routes in times of crisis, they play an important role in emergency response and disaster recovery.};Since=çünkü, -dığı için{Subway systems play an important role in emergency response and disaster recovery since they provide alternative transportation options and serve as evacuation routes in times of crisis.};As=çünkü, -dığı için{As the museum was closed for renovation, the tourists visited the old bazaar instead. (Dikkat: As people age… gibi grow / become / increase ile -dikçe anlamına gelir.)};For=çünkü, -dığı için{For + SVO. Ana cümleden sonra gelir.};Now that=madem, -dığına göre artık{Now that the negative impacts of fast fashion on the environment and workers' rights have come to light, consumers must take responsibility for their purchasing decisions.};Given that=-dığı göz önüne alınırsa{Given that artificial intelligence has the potential to transform various industries, it could be essential to establish ethical guidelines to ensure its responsible use.};In that=şu bakımdan ki, -dığı için;Inasmuch as=-dığı için, -dığı ölçüde;Seeing that=-dığına göre, -dığını bildiğine göre;Knowing that=-dığına göre, -dığını bildiğine göre
-[p1b]Edat + Noun|Because of=yüzünden, nedeniyle{The prevalence of mental health issues among young adults is alarming because of the increased pressure to succeed in a highly competitive academic environment.};Due to=yüzünden, nedeniyle{Many flights were cancelled due to the heavy snowfall.};Owing to=yüzünden, nedeniyle{Owing to the pervasiveness of social media which has become an integral part of daily life, individuals are increasingly exposed to a vast amount of information.};On account of=yüzünden, nedeniyle;In view of=göz önünde bulundurulunca;As a result of=sonucunda
+[conj1-p1a]Bağlaç + SVO|Because=çünkü, -dığı için{Because subway systems provide alternative transportation options and serve as evacuation routes in times of crisis, they play an important role in emergency response and disaster recovery.};Since=çünkü, -dığı için{Subway systems play an important role in emergency response and disaster recovery since they provide alternative transportation options and serve as evacuation routes in times of crisis.};As=çünkü, -dığı için{As the museum was closed for renovation, the tourists visited the old bazaar instead. (Dikkat: As people age… gibi grow / become / increase ile -dikçe anlamına gelir.)};For=çünkü, -dığı için{For + SVO. Ana cümleden sonra gelir.};Now that=madem, -dığına göre artık{Now that the negative impacts of fast fashion on the environment and workers' rights have come to light, consumers must take responsibility for their purchasing decisions.};Given that=-dığı göz önüne alınırsa{Given that artificial intelligence has the potential to transform various industries, it could be essential to establish ethical guidelines to ensure its responsible use.};In that=şu bakımdan ki, -dığı için;Inasmuch as=-dığı için, -dığı ölçüde;Seeing that=-dığına göre, -dığını bildiğine göre;Knowing that=-dığına göre, -dığını bildiğine göre
+[conj1-p1b]Edat + Noun|Because of=yüzünden, nedeniyle{The prevalence of mental health issues among young adults is alarming because of the increased pressure to succeed in a highly competitive academic environment.};Due to=yüzünden, nedeniyle{Many flights were cancelled due to the heavy snowfall.};Owing to=yüzünden, nedeniyle{Owing to the pervasiveness of social media which has become an integral part of daily life, individuals are increasingly exposed to a vast amount of information.};On account of=yüzünden, nedeniyle;In view of=göz önünde bulundurulunca;As a result of=sonucunda
 @Paralellik|Sonuç Bağlaçları
-[p2a]SVO. Bağlaç, SVO|Therefore=bu yüzden{Ancient Egyptians recorded their history on stones and walls. Therefore, anthropologists have been able to depict their way of life.};Hence=bu yüzden{Vaccination rates have declined in some communities. Hence, public health campaigns must focus on educating the population about vaccine safety and efficacy.};Thus=bu yüzden{The overuse of pesticides and fertilizers in agriculture poses health risks to both consumers and farmers. Thus, promoting sustainable farming practices is crucial for ensuring food safety.};So=bu yüzden{The lack of access to clean water and sanitation is widespread, so it leads to the spread of waterborne diseases.};As a result=sonuç olarak;Consequently=sonuç olarak;As a consequence=sonuç olarak;Accordingly=buna göre, bu nedenle;For this reason=bu sebeple;Because of this=bu sebeple
-[p2b]Öyle … ki|So … that=o kadar … ki (So + sıfat / zarf + that){So + sıfat / zarf + that SVO. YDS is so important that if you pass it, you may earn 140k per month. Ayrıca so many / few + çoğul isim ve so much / little + sayılamayan isim ile kullanılır.};Such … that=öyle … bir … ki (Such a/an + sıfat + isim + that){Such + a / an + (sıfat) + isim + that SVO. YDS is such an important exam that if you pass it, you may earn 140k per month. The Great Wall of China is such an enormous structure that it stretches over 21,000 kilometers.}
+[conj1-p2a]SVO. Bağlaç, SVO|Therefore=bu yüzden{Ancient Egyptians recorded their history on stones and walls. Therefore, anthropologists have been able to depict their way of life.};Hence=bu yüzden{Vaccination rates have declined in some communities. Hence, public health campaigns must focus on educating the population about vaccine safety and efficacy.};Thus=bu yüzden{The overuse of pesticides and fertilizers in agriculture poses health risks to both consumers and farmers. Thus, promoting sustainable farming practices is crucial for ensuring food safety.};So=bu yüzden{The lack of access to clean water and sanitation is widespread, so it leads to the spread of waterborne diseases.};As a result=sonuç olarak;Consequently=sonuç olarak;As a consequence=sonuç olarak;Accordingly=buna göre, bu nedenle;For this reason=bu sebeple;Because of this=bu sebeple
+[conj1-p2b]Öyle … ki|So … that=o kadar … ki (So + sıfat / zarf + that){So + sıfat / zarf + that SVO. YDS is so important that if you pass it, you may earn 140k per month. Ayrıca so many / few + çoğul isim ve so much / little + sayılamayan isim ile kullanılır.};Such … that=öyle … bir … ki (Such a/an + sıfat + isim + that){Such + a / an + (sıfat) + isim + that SVO. YDS is such an important exam that if you pass it, you may earn 140k per month. The Great Wall of China is such an enormous structure that it stretches over 21,000 kilometers.}
 @Paralellik|Amaç Bağlaçları
-[p3a]|In order to=-mek için{In order to design a sustainable transportation system, officials must consider factors such as population density, land use, and environmental impact.};So as to=-mek için{Officials should consider factors such as population density, land use, and environmental impact so as to design a sustainable transportation system.};To (+ V0)=-mek için;So that=-sin diye{Professional e-sports players train for hours every day so that they can compete at the highest level. (Sonrasında genelde can / could gelir)};In order that=-sin diye{The historians conducted an exhaustive review of the archival materials in order that they could reconstruct a more accurate story of the historical event.};Lest=-mesin diye{Olumsuz amaç. Lest + özne + (should) + V0.}
+[conj1-p3a]|In order to=-mek için{In order to design a sustainable transportation system, officials must consider factors such as population density, land use, and environmental impact.};So as to=-mek için{Officials should consider factors such as population density, land use, and environmental impact so as to design a sustainable transportation system.};To (+ V0)=-mek için;So that=-sin diye{Professional e-sports players train for hours every day so that they can compete at the highest level. (Sonrasında genelde can / could gelir)};In order that=-sin diye{The historians conducted an exhaustive review of the archival materials in order that they could reconstruct a more accurate story of the historical event.};Lest=-mesin diye{Olumsuz amaç. Lest + özne + (should) + V0.}
 @Paralellik|Ek Bilgi Veren Bağlaçlar
-[p4a]SVO. Bağlaç, SVO|Furthermore=üstelik, dahası;Moreover=üstelik, dahası;Besides=üstelik, dahası;What is more=üstelik, dahası;In addition=ek olarak, ayrıca;Additionally=ek olarak, ayrıca;Also=ek olarak, ayrıca
-[p4b]Edat + Noun|As well as=-in yanı sıra, -e ek olarak{As well as = and};In addition to=-in yanı sıra, -e ek olarak;Besides (+ noun)=-in yanı sıra, -e ek olarak;Along with=ile birlikte;Together with=ile birlikte;Coupled with=ile birlikte;Apart from (+ noun)=-in yanında, dışında;Aside from (+ noun)=-in yanında, dışında
-[p4c]Diğer|And=ve;Also (+ fiil)=de, da{also + fiil. Although the rise of social media has enabled communities to raise their voices, it has also caused the spread of misinformation.};Too=de, da{SVO + too (cümle sonunda).};As well=de, da{SVO + as well. as well = too = also};So (+ yardımcı fiil)=ben de{Olumlu cümleden sonra: So + yardımcı fiil + özne.}
+[conj1-p4a]SVO. Bağlaç, SVO|Furthermore=üstelik, dahası;Moreover=üstelik, dahası;Besides=üstelik, dahası;What is more=üstelik, dahası;In addition=ek olarak, ayrıca;Additionally=ek olarak, ayrıca;Also=ek olarak, ayrıca
+[conj1-p4b]Edat + Noun|As well as=-in yanı sıra, -e ek olarak{As well as = and};In addition to=-in yanı sıra, -e ek olarak;Besides (+ noun)=-in yanı sıra, -e ek olarak;Along with=ile birlikte;Together with=ile birlikte;Coupled with=ile birlikte;Apart from (+ noun)=-in yanında, dışında;Aside from (+ noun)=-in yanında, dışında
+[conj1-p4c]Diğer|And=ve;Also (+ fiil)=de, da{also + fiil. Although the rise of social media has enabled communities to raise their voices, it has also caused the spread of misinformation.};Too=de, da{SVO + too (cümle sonunda).};As well=de, da{SVO + as well. as well = too = also};So (+ yardımcı fiil)=ben de{Olumlu cümleden sonra: So + yardımcı fiil + özne.}
 @Paralellik|Yani Anlamı Verenler
-[p5a]|That is=yani, başka bir deyişle;That is to say=yani, başka bir deyişle;Namely=yani, başka bir deyişle;In other words=yani, başka bir deyişle
+[conj1-p5a]|That is=yani, başka bir deyişle;That is to say=yani, başka bir deyişle;Namely=yani, başka bir deyişle;In other words=yani, başka bir deyişle
 @Paralellik|Örnekleme
-[p6a]|For instance=örneğin;For example=örneğin;To illustrate=örneklemek gerekirse;Such as=gibi;Like=gibi;Take … for example=… örneğini ele alalım;Say …=diyelim ki
+[conj1-p6a]|For instance=örneğin;For example=örneğin;To illustrate=örneklemek gerekirse;Such as=gibi;Like=gibi;Take … for example=… örneğini ele alalım;Say …=diyelim ki
 @Paralellik|Vasıtasıyla
-[p7a]|Via=aracılığıyla, sayesinde;With=aracılığıyla, sayesinde;Through=aracılığıyla, sayesinde;By means of=aracılığıyla, sayesinde;By virtue of=aracılığıyla, sayesinde
+[conj1-p7a]|Via=aracılığıyla, sayesinde;With=aracılığıyla, sayesinde;Through=aracılığıyla, sayesinde;By means of=aracılığıyla, sayesinde;By virtue of=aracılığıyla, sayesinde
 @Paralellik|Pekiştirme
-[p8a]|Indeed=gerçekten de, hatta;In fact=gerçekten de, hatta{Ana cümlede zıtlık bağlaçlarını pekiştirir: Despite the increasing awareness of the dangers of tobacco use, smoking, in fact, remains one of the leading causes of preventable death worldwide.};Actually=gerçekten de, hatta
+[conj1-p8a]|Indeed=gerçekten de, hatta;In fact=gerçekten de, hatta{Ana cümlede zıtlık bağlaçlarını pekiştirir: Despite the increasing awareness of the dangers of tobacco use, smoking, in fact, remains one of the leading causes of preventable death worldwide.};Actually=gerçekten de, hatta
 @Paralellik|İkili Bağlaçlar
-[p9a]|Both … and=hem … hem;Not only … but also=sadece … değil, aynı zamanda;Either … or=ya … ya;Neither … nor=ne … ne
+[conj1-p9a]|Both … and=hem … hem;Not only … but also=sadece … değil, aynı zamanda;Either … or=ya … ya;Neither … nor=ne … ne
 @Paralellik|Artış – Azalış
-[p10a]|As (+ SVO)=-dıkça{As + SVO, SVO. As the inflation rate increases, the purchasing power of money declines. (increase / rise / grow / develop / continue / become ile kullanılır)};The more … the more=ne kadar … o kadar{The more + SVO, the more + SVO.}
+[conj1-p10a]|As (+ SVO)=-dıkça{As + SVO, SVO. As the inflation rate increases, the purchasing power of money declines. (increase / rise / grow / develop / continue / become ile kullanılır)};The more … the more=ne kadar … o kadar{The more + SVO, the more + SVO.}
 @Paralellik|Hariç Tutma
-[p11a]|Except for=hariç, dışında;Apart from=hariç, dışında;Aside from=hariç, dışında;With the exception of=hariç, dışında;But (+ noun)=hariç, dışında
+[conj1-p11a]|Except for=hariç, dışında;Apart from=hariç, dışında;Aside from=hariç, dışında;With the exception of=hariç, dışında;But (+ noun)=hariç, dışında
 @Paralellik|Zaman Bağlaçları
-[p12a]|After=-den sonra;Before=-den önce;Until=-e kadar;Till=-e kadar;As soon as=-ir -mez;The moment=-ir -mez;The minute=-ir -mez;Once=-ir -mez;No sooner … than=-ir -mez{No sooner + had + özne + V3 + than ... (devrik yapı)};By the time=-diğinde (o zamana kadar);While=-iken;As=-iken;When=-diğinde;During=sırasında;In the course of=sırasında;Throughout=boyunca
+[conj1-p12a]|After=-den sonra;Before=-den önce;Until=-e kadar;Till=-e kadar;As soon as=-ir -mez;The moment=-ir -mez;The minute=-ir -mez;Once=-ir -mez;No sooner … than=-ir -mez{No sooner + had + özne + V3 + than ... (devrik yapı)};By the time=-diğinde (o zamana kadar);While=-iken;As=-iken;When=-diğinde;During=sırasında;In the course of=sırasında;Throughout=boyunca
 @Paralellik|Benzerlik
-[p13a]|Just as (+ cümle)=tıpkı … gibi;Similarly=benzer şekilde;Likewise=benzer şekilde
+[conj1-p13a]|Just as (+ cümle)=tıpkı … gibi;Similarly=benzer şekilde;Likewise=benzer şekilde
 @Paralellik|Koşul Bağlaçları
-[p14a]|If=eğer;Only if=sadece … -se;Provided (that)=-mesi şartıyla, -dığı sürece;Providing (that)=-mesi şartıyla, -dığı sürece;As long as=-mesi şartıyla, -dığı sürece;So long as=-mesi şartıyla, -dığı sürece;On condition that=-mesi şartıyla, -dığı sürece;Considering that=göz önüne alınırsa{Considering that he has no experience, he did a great job.};Assuming that=varsayarsak;Imagine that=düşün ki;As if=sanki{seem / look / sound / feel gibi fiillerle çok kullanılır.};As though=sanki
+[conj1-p14a]|If=eğer;Only if=sadece … -se;Provided (that)=-mesi şartıyla, -dığı sürece;Providing (that)=-mesi şartıyla, -dığı sürece;As long as=-mesi şartıyla, -dığı sürece;So long as=-mesi şartıyla, -dığı sürece;On condition that=-mesi şartıyla, -dığı sürece;Considering that=göz önüne alınırsa{Considering that he has no experience, he did a great job.};Assuming that=varsayarsak;Imagine that=düşün ki;As if=sanki{seem / look / sound / feel gibi fiillerle çok kullanılır.};As though=sanki
 #ch 1 Research & Investigation
-[t1a]ARAŞTIRMA - İNCELEME|Research;Study;Probe;Investigation;Inspection;Expedition=sefer;Scrutiny;Exploration
+[t1a]ARAŞTIRMA - İNCELEME|Research;Study;Probe;Investigation;Inspection;Scrutiny
+[t1ab]KEŞİF - SEFER|Expedition=sefer;Exploration
 [t1b]KEŞFETMEK - AÇIĞA ÇIKARMAK|Discover;Unearth;Uncover;Unveil;Reveal;Unravel;Disclose
-[t1c]ANLAMAK - ÇÖZMEK|Find out;Figure out;Work out;Sort out;Make out;Reason;Decipher;Decode;Solve;Resolve
+[t1c]ANLAMAK|Find out;Figure out;Work out;Make out;Reason
+[t1cb]ŞİFRE ÇÖZMEK|Decipher;Decode
+[t1cc]SORUN ÇÖZMEK|Solve;Resolve;Sort out
 [t1d]SONUÇ ÇIKARMAK|Conclude from;Deduce from;Infer from;Come to a conclusion;Draw a conclusion;Reach a conclusion
 [t1e]TANIMLAMAK - BELİRLEMEK|Define;Determine;Describe;Identify;Specify
 [t1f]KAZI YAPMAK|Excavate;Dig out;Dig up;Unearth
-[t1g]YÜRÜTMEK - YAPMAK|Conduct;Carry out;Perform;Fulfil;Execute;Commit*
-[t1h]KABUL ETMEK - UZLAŞMAK|Accept;Acknowledge;Agree;Consent;Come to terms;Reach a consensus;Approve;Confirm;Endorse*=support, onaylamak
-[t1i]REDDETMEK|Refuse;Reject;Decline;Turn down;Discard;Deny=inkâr etmek;Defy
+[t1g]YÜRÜTMEK - YAPMAK|Conduct;Carry out;Perform;Fulfil;Execute
+[t1gb]SUÇ İŞLEMEK - TAAHHÜT ETMEK|Commit*
+[t1h]KABUL ETMEK|Accept;Acknowledge;Agree;Consent;Approve
+[t1hb]UZLAŞMAK|Come to terms;Reach a consensus
+[t1hc]ONAYLAMAK|Confirm;Endorse*=support, onaylamak
+[t1i]REDDETMEK|Refuse;Reject;Decline;Turn down;Discard
+[t1ib]İNKÂR ETMEK - KARŞI GELMEK|Deny=inkâr etmek;Defy
 [t1j]İSPATLAMAK|Prove;Verify;Certify;Validate;Confirm;Substantiate;Establish
 [t1k]CÜRÜTMEK|Disprove;Refute;Debunk;Invalidate;Nullify
-[t1l]İDDİA ETMEK - İLERİ SÜRMEK|Maintain;Suggest;Argue;Assert;Claim;Put forward;Allege
+[t1l]İDDİA ETMEK - İLERİ SÜRMEK|Maintain;Argue;Assert;Claim;Allege
+[t1lb]ÖNERMEK|Suggest;Put forward
 [t1m]BAŞARI|Success;Triumph=zafer;Victory;Achievement;Accomplishment
 [t1n]GELİŞME|Breakthrough;Advance;Development;Progress
 [t1o]BAŞARISIZLIK|Failure;Disappointment;Frustration
 [t2a]KAPSAMLI|Extensive;Comprehensive;Inclusive;Exhaustive;Large-scale;Far-reaching;Thorough
 [t2b]DETAYLI - KARMAŞIK|Intricate;Complex*;Complicated*;Sophisticated*;Elaborate
-[t2c]YAYGIN|Widespread;Universal;Common;Worldwide;Prevalent;Expansive;Popular;Mainstream;Endemic*
-[t2d]KALITIMSAL|Genetic;Inherited;Inherent;Innate{Innate ≠ inmate (mahkûm)};Inborn;Hereditary
-[t2e]ANLAŞMA - UZLAŞMA|Consensus;Agreement;Compromise;Accord;Harmony;Deal
-[t2f]ANLAŞMAZLIK|Controversy;Contradiction;Opposition;Disagreement;Conflict;Dispute
+[t2c]YAYGIN|Widespread;Universal;Common;Worldwide;Prevalent;Expansive
+[t2cb]POPÜLER - ANA AKIM|Popular;Mainstream
+[t2cc]BÖLGEYE ÖZGÜ - SALGIN|Endemic*
+[t2d]KALITIMSAL|Genetic;Inherited;Hereditary
+[t2db]DOĞUŞTAN - DOĞASINDA OLAN|Inherent;Innate{Innate ≠ inmate (mahkûm)};Inborn
+[t2e]ANLAŞMA - UZLAŞMA|Consensus;Agreement;Accord;Deal
+[t2eb]ÖDÜN - ORTA YOL|Compromise
+[t2ec]UYUM|Harmony
+[t2f]ANLAŞMAZLIK|Disagreement;Conflict;Dispute;Controversy
+[t2fb]ÇELİŞKİ|Contradiction
+[t2fc]MUHALEFET - KARŞITLIK|Opposition
 [t2g]ÇIKMAZ - AÇMAZ - İKİLEM|Paradox;Dilemma
-[t2h]YENİ - YENİLİK|Innovation;Novelty;Novel;New
+[t2h]YENİLİK|Innovation;Novelty
+[t2hb]YENİ|Novel;New
 [t2i]ÇAĞDAŞ - GÜNCEL|Contemporary;Up to date;Current;Present;Modern
 [t2j]YOKSUN / EKSİK|Devoid of;Deprived of;Absence of;Lack of
 [t2k]EKSİKLİK|Deficiency;Shortage;Scarcity
-[t2l]AŞAMA|Phase;Step;Progress;Level;Stage
+[t2l]AŞAMA|Phase;Step;Stage
+[t2lb]İLERLEME|Progress
+[t2lc]SEVİYE|Level
 [t2m]ADIM - ATILIM|Leap=sıçrama;Stride
-[t2n]KONU - MESELE|Matter;Issue;Subject;Topic;Concern
+[t2n]KONU - MESELE|Matter;Issue;Subject;Topic
+[t2nb]ENDİŞE - İLGİ ALANI|Concern
 [t2o]ALAN - BRANŞ|Field;Realm;Branch
-[t2p]DÜZENLEME - SİSTEM|Framework;Regulation
-[t2q]SONUÇ - BULGU|Consequence;Discovery;Finding;Outcome;Output;Result;Effect*
+[t2p]ÇERÇEVE - SİSTEM|Framework
+[t2pb]DÜZENLEME - YÖNETMELİK|Regulation
+[t2q]SONUÇ|Consequence;Outcome;Result;Output;Effect*
+[t2qb]BULGU|Discovery;Finding
 [t2r]YANILGI|Misunderstanding;Misinterpretation;Misconception;Delusion;Illusion;Fallacy
-[t3a]TÜR - ÇEŞİT|Species;Class;Variety;Group;Sort;Type;Kind
-[t3b]ÇABA - TEŞEBBÜS|Attempt;Effort;Endeavor;Trial
+[t3a]TÜR (BİYOLOJİK)|Species
+[t3ab]SINIF - GRUP|Class;Group
+[t3ac]ÇEŞİT - TÜR|Variety;Sort;Type;Kind
+[t3b]ÇABA|Effort;Endeavor
+[t3bb]GİRİŞİM - DENEME|Attempt;Trial
 [t3c]AD - ETİKET|Name;Label;Tag
-[t3d]ÖZELLİK|Feature;Characteristic;Quality;Property;Attribute;Trait;Specification;Aspect
+[t3d]ÖZELLİK|Feature;Characteristic;Quality;Property;Attribute;Trait
+[t3db]YÖN - ŞARTNAME|Aspect;Specification
 [t3e]VAR OLMA - MEVCUDİYET|Existence;Presence;Availability
-[t3f]YOL - YÖNTEM|Process;Procedure;Way;Method;Technique;Means=araç;System
+[t3f]YÖNTEM|Method;Technique;Way;Procedure;System
+[t3fb]SÜREÇ|Process
+[t3fc]VASITA - YOL|Means=araç
 [t3g]BİLİM İNSANI|Scientist;Scholar
 [t3h]UZMAN|Expert;Specialist;Professional;Proficient
-[t3i]ELEŞTİREN - ŞÜPHECİ|Critic;Skeptic;Doubtful;Hesitating
+[t3i]ELEŞTİREN|Critic
+[t3ib]ŞÜPHECİ|Skeptic;Doubtful;Hesitating
 [t3j]RAKİP|Opponent;Rival;Adversary;Competitor
 [t3k]ARAŞTIRMACI|Conductor;Performer;Researcher
-[t3l]TAKİPÇİ - HALEF - VARİS|Follower;Successor=halef, varis;Heir=varis
+[t3l]TAKİPÇİ|Follower
+[t3lb]HALEF - VARİS|Successor=halef, varis;Heir=varis
 [t3m]DESTEKÇİ|Supporter;Adherent=mürit, taraftar;Proponent;Advocate
-[t3n]ALDATMACA - SAHTECİLİK|Deception;Hoax;Fraud;Forgery
+[t3n]ALDATMACA|Deception;Hoax
+[t3nb]SAHTECİLİK|Fraud;Forgery
 [t3o]ARACILIĞI İLE - SAYESİNDE|Via;By + Ving;By means of;By way of;Through;Whereby
 #ch 2 Science & Technology
-[t1a]MADDE|Matter;Substance;Compound=bileşen;Stuff;Particle=parçacık
+[t1a]MADDE|Matter;Substance;Stuff
+[t1ab]BİLEŞİK|Compound=bileşen
+[t1ac]PARÇACIK|Particle=parçacık
 [t1b]HAM MADDE|Raw Material;Raw stuff
 [t1c]HAM PETROL|Crude oil
 [t1d]SIKLIK|Frequency;Regularity;Occurrence;Incidence;Prevalence
-[t1e]SINIFLANDIRMA - DÜZEN|Order;Classification;Organization;Arrangement;Categorization;Assortment
-[t1f]YOĞUNLUK|Intensity;Density;Concentration;Condensation
+[t1e]SINIFLANDIRMA|Classification;Categorization;Assortment
+[t1eb]DÜZEN|Order;Organization;Arrangement
+[t1f]YOĞUNLUK|Intensity;Density;Concentration
+[t1fb]YOĞUŞMA|Condensation
 [t1g]SIKIŞIKLIK|Congestion
-[t1h]BUHAR - BUHARLAŞMAK|Steam;Vapour;Evaporate;Evaporation;Vapourize
-[t1i]PARÇA - BİLEŞEN|Part;Piece;Segment;Component;Ingredient;Fragment;Portion
+[t1h]BUHAR|Steam;Vapour
+[t1hb]BUHARLAŞMAK|Evaporate;Evaporation;Vapourize
+[t1i]PARÇA|Part;Piece;Segment;Fragment;Portion
+[t1ib]BİLEŞEN|Component;Ingredient
 [t1j]KIRIK - ÇATLAK|Fracture;Crack;Rupture
 [t1k]MONTAJ|Assembly;Installation;Fitting
 [t1l]DEMONTE|Disassembly;Dismantled
 [t1m]KABUK|Shell;Cover;Crust;Coating
 [t1n]YÜZEY|Surface;Face;Exterior=dış yüzey
 [t1o]BOYUT - BÜYÜKLÜK|Dimension;Measurement;Size;Extent;Magnitude
-[t1p]HACİM|Volume=hacim, cilt;Mass;Size
-[t1q]MESAFE - ARALIK - BOŞLUK|Span{örn: lifespan = ömür};Gap{örn: income gap = gelir farkı};Distance;Space;Interval
-[t1r]ORAN|Rate;Ratio;Proportion;Relation
-[t2a]ALET - ARAÇ - GEREÇ|Tool;Device;Instrument;Utensil;Gadget;Gizmo;Medium
+[t1p]HACİM|Volume=hacim, cilt;Size
+[t1pb]KÜTLE|Mass
+[t1q]MESAFE|Distance;Span{örn: lifespan = ömür}
+[t1qb]BOŞLUK - ARALIK|Gap{örn: income gap = gelir farkı};Space;Interval
+[t1r]ORAN|Rate;Ratio;Proportion
+[t1rb]İLİŞKİ|Relation
+[t2a]ALET - ARAÇ - GEREÇ|Tool;Device;Instrument;Utensil;Gadget;Gizmo
+[t2ab]ORTAM - ARAÇ|Medium
 [t2b]EKİPMAN|Equipment;Machinery;Kit;Gear;Apparatus
 [t2c]TESİS|Plant;Facility;Premises
 [t2d]VASITA - TAŞIT|Vehicle;Vessel
-[t2e]HIZ - İVME|Velocity;Speed;Pace;Momentum
-[t2f]YÜKSEKLİK - İRTİFA|Altitude;Height;Elevation;Escalation
-[t2g]SOLUNUM|Respire;Respiration;Inhale;Exhale;Breath (in / out)
-[t2h]YERÇEKİMİ|Gravity;Magnitude;Pulling force
+[t2e]HIZ|Velocity;Speed;Pace
+[t2eb]İVME|Momentum
+[t2f]YÜKSEKLİK - İRTİFA|Altitude;Height;Elevation
+[t2fb]TIRMANMA - ARTIŞ|Escalation
+[t2g]SOLUNUM|Respire;Respiration;Breath
+[t2gb]NEFES ALMAK|Inhale
+[t2gc]NEFES VERMEK|Exhale
+[t2h]YERÇEKİMİ|Gravity;Pulling force
 [t2i]GÜÇ - KUVVET|Force;Strength;Power;Might
 [t2j]YÖRÜNGE|Orbit;Course;Track;Path
 [t2k]ÇEMBER - DÖNGÜ|Circle;Ring;Loop
 [t2l]AKIŞ|Circulation;Flow;Run
 [t2m]NABIZ - ATIŞ|Pulse;Beat
-[t2n]İZ|Trail;Mark;Trace;Track;Footprint;Scar
+[t2n]İZ|Trail;Trace;Track;Footprint
+[t2nb]İŞARET - YARA İZİ|Mark;Scar
 [t2o]IŞIN|Beam;Ray
 [t2p]ÇAP|Diameter
 [t2q]YARIÇAP|Radius
 [t2r]ALTYAPI|Substructure;Infrastructure
 [t2s]ALT|Bottom;Base
-[t2t]İÇ - DIŞ|Interior;Internal;Exterior;External
+[t2t]İÇ|Interior;Internal
+[t2tb]DIŞ|Exterior;External
 [t3a]AŞINMA|Erosion;Wearing out
-[t3b]BAKIM|Maintenance;Overhaul;Repair
-[t3c]ÇÜRÜME - BOZULMA|Decay;Rotting;Corruption;Deterioration;Corrosion
+[t3b]BAKIM|Maintenance
+[t3bb]ONARIM|Repair;Overhaul
+[t3c]ÇÜRÜME - BOZULMA|Decay;Rotting;Corruption;Deterioration
 [t3d]PASLANMA|Rusting;Corrosion
 [t3e]ZEHİRLİ|Toxic;Poisonous;Venomous
 [t3f]GÖMÜLÜ|Embedded;Implanted;Inserted
 [t3g]DONMUŞ|Frozen;Icy;Frosted;Chilled
-[t3h]ERİMİŞ|Molten;Thawed
-[t3i]SOMUT|Concrete;Tangible;Solid
+[t3h]ERİMİŞ (METAL)|Molten
+[t3hb]ÇÖZÜLMÜŞ (BUZ)|Thawed
+[t3i]SOMUT|Concrete;Tangible
 [t3j]SOYUT|Abstract;Theoretical;Intangible
 [t3k]KÜRE|Sphere;Ball;Globe
 [t3l]YARIMKÜRE|Hemisphere
 [t3m](KİŞİYE) ÖZEL|Custom;Customized;Special;Tailor-made
 [t3n]ATIK - ÇÖP|Waste;Litter;Junk;Garbage
-[t3o]FAZLA - FAZLALIK|Surplus;Extra;Excess;Excessive;Extreme
+[t3o]FAZLA - FAZLALIK|Surplus;Extra;Excess
+[t3ob]AŞIRI|Excessive;Extreme
 [t3p]SERT|Rigid;Inflexible;Firm
 [t3q]ESNEK - İŞLENEBİLİR|Flexible;Malleable
-[t3r]KATI|Solid;Concrete;Hard;Tough
+[t3r]KATI|Solid;Hard;Tough
 [t3s]SIVI|Liquid;Fluid
 [t3t]DİRENÇLİ|Resilient;Resistant;Durable
 [t4a]UZAYLILAR - DÜNYA DIŞI CANLILAR|Aliens;Extraterrestrials
@@ -1706,7 +1762,6 @@ const RAW = `
 [t4n]GÖKTAŞI YAĞMURU|Meteor Shower
 [t4o]SAMANYOLU|Milky Way
 [t4p]GÖZLEMEVİ|Observatory
-[t4q]YÖRÜNGE|Orbit
 [t4r]SONDA - İNSANSIZ UZAY ARACI|Probe
 [t4s]GÖK CİSMİ|Quasar
 [t4t]DEVİR YAPMAK - DÖNMEK|Revolve
@@ -1714,7 +1769,172 @@ const RAW = `
 [t4v]GÜNEŞ SİSTEMİ|Solar System
 [t4w]GÜNEŞ LEKESİ|Sunspot
 [t4x]SOLUCAN DELİĞİ|Wormhole
-[t4y]ŞEY - MADDE|Stuff
+#ch 3 Nature & Environment
+[a1]HAYVANLAR|Fauna;Animals
+[a2]DOĞAL - VAHŞİ YAŞAM|Wildlife;Nature;The wild;Natural world
+[a3]BÖCEK - HAŞERE|Insect;Bug;Pest
+[a4]SÜRÜNGENLER|Reptiles
+[a5]YAŞAM ALANI - DOĞAL YAŞAM ALANI|Habitat;Ecosystem;Home
+[a6]GÖÇ ETMEK|Migrate;Immigrate;Emigrate;Move out
+[a7]DOLAŞMAK|Roam;Wander
+[a8]GÖÇ|Migration;Immigration;Emigration
+[a9]GÖÇMEN|Migrant;Immigrant;Emigrant
+[a10]ÇİFTLEŞMEK|Mate;Pair;Couple
+[a10b]ÜREMEK|Breed;Propagate;Reproduce;Proliferate;Bear
+[a11]YOK OLMAK|Vanish;Die out;Become extinct;Disappear
+[a11b]ÖLÜM - SONA ERME|Demise;Death
+[a12]YOK ETMEK|Wipe out;Annihilate;Terminate;Exterminate
+[a13]AV|Prey
+[a13b]AVCI|Predator
+[a14]SÜRÜ - GRUP|Herd;Band;Group
+[a15]OMURGALI|Vertebrates
+[a15b]OMURGASIZ|Invertebrates
+[a16]ETÇİL|Carnivorous
+[a17]OTÇUL|Herbivorous
+[a18]YAVRU|Offspring;The young;The juvenile
+[a19]KIŞ UYKUSU|Hibernation;Dormancy;Sleep
+[a20]EVRİM|Evolution;Transformation
+[a20b]MUTASYON|Mutation
+[f1]EKMEK - EKİM YAPMAK|Plant;Sow;Planting
+[f1b]YETİŞTİRMEK - İŞLEMEK|Grow;Cultivate;Cultivation
+[f2]BİÇMEK - HASAT YAPMAK|Reap;Harvest
+[f3]ÜRÜN - HASAT|Crop;Yield;Harvest
+[f3b]TAHIL|Grain
+[f4]TARLA - EKİLEBİLİR ARAZİ|Field;Cropland;Arable land;Farmland;Plantation
+[f5]SULAMA|Irrigation;Watering
+[f6]GÜBRE|Fertilizer;Manure
+[f6b]GÜBRELEME|Fertilization;Manuring
+[f7]KÖYLÜ - ÇİFTÇİ|Peasant;Villager;Countryman
+[f8]ÇİFTLİK|Farm;Ranch
+[f10]KIRSAL|Rural
+[f11]TARIMSAL|Agricultural;Agrarian
+[f12]DÖNÜM - ARAZİ|Acre
+[f13]HAYVANCILIK|Animal husbandry
+[f13b]BESİ HAYVANLARI|Livestock
+[f14]KÜMES HAYVANCILIĞI|Poultry
+[f15]SUDA YETİŞTİRME|Aquaculture
+[f16]SÜT ÜRÜNLERİ|Dairy products
+[f17]BÖCEK İLACI - HAŞERE İLACI|Pesticide;Insecticide
+[f18]YETİŞTİRMEK|Raise;Rear
+[f19]HAYVAN KESİMİ|Slaughter
+[f19b]KATLİAM|Massacre
+[f20]SIĞIR|Cattle
+[f21]OTLAMAK - OTLATMAK|Graze
+[f22]SAMAN - OT|Hay
+[f23]ÇOBAN|Shepherd
+[g1]BÖLGE|Region;Area;Zone;District;Territory;Neighbourhood
+[g1b]ARAZİ - YER ŞEKİLLERİ|Terrain;Topography
+[g2]TOPRAK|Soil;Earth;Ground;Land
+[g2b]ÇAMUR|Mud
+[g3]DEPREM|Earthquake;Quake;Tremor
+[g3b]SARSINTI - TİTREME|Trembling;Jolt;Vibration
+[g4]PATLAMA|Eruption;Explosion;Outburst
+[g5]KATMAN - TABAKA|Layer;Cover;Stratum;Strata
+[g5b]LEVHA|Plate
+[g6]ZİRVE|Peak;Summit{Toplantı anlamında da kullanılır: summit meeting = zirve toplantısı};Pinnacle;Zenith;Climax;Apex;Acme
+[g7]TOPRAK KAYMASI|Landslide
+[g8]ÇIĞ|Avalanche
+[g9]SEL|Flood;Torrent;Deluge;Tsunami
+[g10]KÜRE|Sphere;Globe
+[g11]YARIMKÜRE|Hemisphere
+[g12]MANZARA|Landscape;Scenery;View;Panorama
+[g13]YERÇEKİMİ|Gravity;Gravitation
+[g14]YERKABUĞU|Crust;Shell;Covering;Coating
+[g15]GÖĞE AİT - GÖKSEL|Celestial;Heavenly
+[g16]KARASAL|Terrestrial;Earthly;Worldly
+[g17]KUTUPLAR|Poles;The Arctic;Polar Regions
+[g18]BOYUT - EBAT|Dimension;Size;Magnitude;Scale;Gauge / Gage
+[g19]DENİZE AİT|Marine;Aquatic
+[g21]BUZUL|Glacier;Icecap
+[g21b]BUZ DAĞI|Iceberg
+[w1]GÖL - GÖLET|Lake;Pond;Pool
+[w2]AKARSU - NEHİR|River;Stream;Watercourse
+[w2b]KANAL|Canal
+[w2c]AKIM - AKINTI|Current=akım
+[w2d]AKARSU KOLU|Tributary
+[w3]YOL - PATİKA|Road;Path;Course=rota
+[w4]GELGİT|Tide;Tidal waves;Flux and reflux
+[w5]DAĞ|Mount;Mountain
+[w5b]SIRADAĞ|Mountain range
+[w6]DERİN|Deep;Bottomless
+[w7]SU KAYNAĞI|Spring
+[w7b]KAYNAK - KÖKEN|Origin;Source
+[w8]VADİ|Valley;Canyon;Dale
+[w9]BATAKLIK|Swamp;Marsh
+[w10]TEPE|Hill;Highland;Foothill
+[w10b]BAYIR - EĞİM|Slope
+[w11]SIĞ|Shallow;Low=alçak
+[w12]İNCE|Thin
+[w13]KUYU|Well;Shaft
+[w14]BARAJ|Dam
+[w14b]REZERVUAR - GÖLET|Reservoir
+[m1]FIRTINA|Storm
+[m1b]KASIRGA - TUFAN|Cyclone;Typhoon;Hurricane;Tornado
+[m2]RÜZGAR - ESİNTİ|Wind;Breeze
+[m3]NEMLİ - ISLAK|Humid;Damp;Moist;Wet
+[m4]NEM|Humidity;Dampness;Moisture;Wetness
+[m5]YAĞIŞ|Precipitation;Rainfall;Downfall
+[m7]BUHAR|Vapour
+[m7b]BUHARLAŞMAK|Vapourize;Evaporate;Evaporation
+[m8]YOĞUNLAŞMA|Condensation;Concentration
+[m8b]BİRİKME|Accumulation;Build up
+[m9]SOĞUK - DONDURUCU|Cold;Chilly;Frosty;Freezing
+[m10]KURAKLIK|Drought;Dryness;Aridity;Lack of water
+[m11]ÇÖLLEŞME|Desertification;Erosion
+[m11b]ORMANSIZLAŞMA|Deforestation;Clear-cutting
+[m12]İKLİM BÖLGELERİ|Climatic zones;Climatic regions
+[n1]KÜRESEL ISIDA ARTIŞ|Rise in global temperatures
+[n2]ISINMANIN YAN ETKİLERİ|Side effects of warming
+[n3]ISINMANIN SÖZDE ETKİLERİ|So-called effects of warming
+[n4]ATMOSFERİN HASSAS DENGESİ|Fragile balance of the atmosphere
+[n5]EKOLOJİK BOZULMA|Ecological disturbance
+[n6]TEHLİKE ALTINDAKİ CANLI ÇEŞİTLİLİĞİ|Biodiversity in jeopardy
+[n7]SÜRDÜRÜLEBİLİR ÇEVRE|Sustainable environment
+[n8]SÜRDÜRÜLEMEZ KOŞULLAR|Unsustainable conditions
+[n9]HAVA MODELİ|Weather pattern / model
+[n10]DENGELİ HAVA MODELİ|Stable weather pattern
+[n11]ANİ İKLİM DEĞİŞİKLİĞİ|Abrupt climate change
+[n12]DAYANILMAZ KOŞULLAR|Unbearable conditions
+[n13]ISIDAKİ ANİ ARTIŞ|Steep rise in temperatures
+[n14]ISIDAKİ KADEMELİ ARTIŞ|Gradual rise in temperatures
+[n15]HAVA DEĞİŞİMİNE TEPKİ|A response to changes in weather
+[n16]ISINMANIN SEBEPLERİ|Causes of warming
+[n17]ISINMANIN ETKİLERİ|Effects of warming
+[n18]FOSİL YAKITLAR|Fossil fuels
+[n19]KİRLİLİK|Contamination
+[n20]OZON TABAKASI|The ozone layer
+[n21]OZONUN YOK OLMASI|Ozone Depletion
+[n22]DOĞAL KAYNAKLAR|Natural resources
+[n23]YENİLENEBİLİR KAYNAKLAR|Renewable resources
+[n24]TEHLİKE ALTINDAKİ TÜRLER|Endangered species
+[n25]TÜRLERİN ADAPTASYONU|Adaptation of species
+[n26]SERA ETKİSİ|Greenhouse effect
+[p1]BİTKİLER|Flora;Plants;Vegetation
+[p2]OT - BİTKİ|Herb;Plant;Grass
+[p2b]YABANİ OT|Weed
+[p3]YAPRAK DÖKEN|Deciduous;Non-evergreen
+[p4]TOHUM|Seed
+[p4b]MİKROP|Germ*
+[p4c]SOY|Lineage*
+[p5]ÇİÇEK AÇMAK - YEŞERMEK|Blossom;Bloom;Flower
+[p6]ORMAN|The woods;Forest
+[p6b]TROPİK ORMAN|Jungle
+[p7]OTLAK|Grassland;Meadow;Pasture
+[p8]SÜREKLİ YEŞİL KALAN BİTKİ|Evergreen
+[p9]KÖK|Root
+[p9b]KÖKEN|Origin
+[p9c]GÖVDE|Stem
+[p10]YEREL - YERLİ|Native;Local;Indigenous;Domestic
+[p12]AĞAÇ KESME - ODUNCULUK|Logging;Lumbering;Wood Chopping
+[p13]DİKEN|Thorn
+[p14]YAPRAK|Leaf / Foliage
+[p15]MELEZ|Hybrid
+[p16]REÇİNE|Resin
+[p17]POLEN YAYMAK|Pollinate
+[p18]MISIR - DAN|Maize=dan / mısır;Corn=mısır
+[p19]PİRİNÇ|Rice
+[p20]BUĞDAY|Wheat
+[p21]ARPA|Barley
 #sp 1 Special Selections
 [s1]İSTEKSİZCE|Reluctantly;Unwillingly;Halfheartedly;Hesitantly
 [s4]AŞIRI BİR ŞEKİLDE|Extremely;Excessively;Exceedingly;Exceptionally
@@ -1757,7 +1977,7 @@ const tests=[],groups=[],items=[],usedIds=new Set();
       const [t,n,...rest]=line.slice(1).split(' ');
       cur={id:t+n,type:t,n:+n,groups:[],
         name:t==='adj'?`Adjective Test ${n}`:t==='verb'?`Verb Test ${String(n).padStart(2,'0')}`:t==='ch'?`Chapter ${n} · ${rest.join(' ')}`:t==='sp'?`Special Selections ${n}`:`Bağlaçlar · ${rest.join(' ')}`,
-        short:(TAB[t]||t.toUpperCase())+' '+n};
+        short:(TAB[t]||t.toUpperCase())+' '+n,chip:t==='conj'?(rest[0]||n)[0]:n};
       tests.push(cur); return;
     }
     const im=line.match(/^\[([\w-]+)\]/);
@@ -1765,7 +1985,7 @@ const tests=[],groups=[],items=[],usedIds=new Set();
     let tr=tr0,meta={};
     // Bağlaç grupları: @Kategori|Alt başlık satırı + yapı etiketi → "ZITLIK · Alt başlık · Yapı"
     if(ctx){const st=tr0.trim();tr=[ctx.cat.toLocaleUpperCase('tr'),ctx.sub,st].filter(Boolean).join(' · ');meta={cat:ctx.cat,sub:ctx.sub,struct:st,fam:ctx.cat+'|'+ctx.sub}}
-    const gid=cur.id+'-'+(im?im[1]:'~'+tr);
+    const gid=im&&im[1].startsWith('conj1-')?im[1]:cur.id+'-'+(im?im[1]:'~'+tr);
     usedIds.add(gid);
     const g=Object.assign({id:gid,test:cur,tr,letter:cur.groups.length<26?String.fromCharCode(65+cur.groups.length):String(cur.groups.length+1),items:[]},meta);
     if(ctx)g.letter=String(cur.groups.filter(x=>x.cat===ctx.cat).length+1);
@@ -2134,7 +2354,7 @@ function drawScope(){
   if(S.scopeOpen){
     h+=`<div class="scopebody">`+types.map(t=>`<div class="chiprow"><span class="rowlab">${TAB[t]}</span>${
       tests.filter(x=>x.type===t).map(x=>{const pr=testProg(x);
-        return `<button class="tchip ${sel.has(x.id)?'on':''}" data-id="${x.id}" title="${x.name} · %${Math.round(pr*100)} öğrenildi">${x.n}<i style="--p:${pr}"></i></button>`}).join('')
+        return `<button class="tchip ${sel.has(x.id)?'on':''}" data-id="${x.id}" title="${x.name} · %${Math.round(pr*100)} öğrenildi">${x.chip||x.n}<i style="--p:${pr}"></i></button>`}).join('')
     }</div>`).join('');
     h+=`<div class="hint">Dokunarak birden fazla testi birleştir · <b>basılı tut</b> veya çift tıkla = sadece o test</div>
     <div class="scopebar"><div class="scopeact" style="width:100%">
@@ -2165,7 +2385,7 @@ function toView(){
   const v=$('#view');const r=v.getBoundingClientRect();
   if(r.top<0||r.top>window.innerHeight*.6) window.scrollTo({top:window.scrollY+r.top-(isMobile()?8:12),behavior:'smooth'});
 }
-const MODES=[['list','📚','Liste','Liste'],['flash','🃏','Kartlar','Kartlar'],['meaning','🎯','Anlam Testi','Anlam'],['syn','🔁','Eş Anlam','Eş Anlam'],['odd','🧩','Farklı Olan','Farklı'],['build','🧱','Grup Kur','Grup Kur'],['map','🕸️','Harita','Harita']];
+const MODES=[['list','📚','Liste','Liste'],['flash','🃏','Kartlar','Kartlar'],['meaning','🎯','Anlam Testi','Anlam'],['syn','🔁','Eş Anlam','Eş Anlam'],['odd','🧩','Farklı Olan','Farklı'],['build','🧱','Grup Kur','Grup Kur'],['hist','🕒','Geçmiş','Geçmiş'],['map','🕸️','Harita','Harita']];
 const MAP_ON=false;   // kelime haritası şimdilik gizli; açmak için true yap
 function drawTabs(){
   $('#tabs').innerHTML=MODES.filter(([m])=>MAP_ON||m!=='map').map(([m,i,l,sh])=>`<button class="tab ${S.mode===m?'on':''}" onclick="setMode('${m}')"><em>${i}</em><span class="f">${l}</span><span class="s">${sh}</span></button>`).join('');
@@ -2513,7 +2733,7 @@ function render(){
   if(!MAP_ON&&S.mode==='map')S.mode='list';
   document.body.className=S.type+(S.mode!=='list'?' study':'')+(scopeSheet?' showscope':'');
   drawStats();drawScope();drawTabs();markStorage();
-  ({list:viewList,flash:viewFlash,meaning:()=>viewQuiz('meaning'),syn:()=>viewQuiz('syn'),odd:()=>viewQuiz('odd'),build:viewBuild,map:viewMap})[S.mode]();
+  ({list:viewList,flash:viewFlash,meaning:()=>viewQuiz('meaning'),syn:()=>viewQuiz('syn'),odd:()=>viewQuiz('odd'),build:viewBuild,hist:viewHist,map:viewMap})[S.mode]();
 }
 function setType(t){S.type=t;sel=new Set(tests.filter(x=>t==='mix'||x.type===t).map(x=>x.id));saveS();render()}
 function toggleT(id){sel.has(id)?sel.delete(id):sel.add(id);saveS();render()}
@@ -2715,6 +2935,78 @@ function bindSwipe(){
     window.addEventListener('mousemove',mm);window.addEventListener('mouseup',mu)});
 }
 
+
+// ================= GEÇMİŞ: tamamlanan testlerdeki yanlışlar =================
+let HL=(()=>{const d=LS.get('ka_hist',null);return Array.isArray(d)?d.filter(e=>e&&e.key&&e.t):[]})();
+const HIST_MAX=600;
+function histCommit(list){
+  if(!list||!list.length)return;
+  HL.push(...list);
+  if(HL.length>HIST_MAX)HL=HL.slice(HL.length-HIST_MAX);
+  LS.set('ka_hist',HL);
+}
+let HV={range:'24h',kind:'meaning'};
+const HRANGES=[['24h','Son 24 saat',864e5],['7d','Son 7 gün',6048e5],['all','Tümü',0]];
+function histRel(t){
+  const m=Math.max(1,Math.round((Date.now()-t)/6e4));
+  if(m<60)return m+' dk önce';
+  const h=Math.round(m/60);if(h<24)return h+' sa önce';
+  const d=Math.round(h/24);return d+' gün önce';
+}
+// seçili aralıktaki yanlışları kelime bazında topla (en yeni üstte)
+function histEntries(){
+  const lim=HRANGES.find(r=>r[0]===HV.range)[2],now=Date.now(),by=new Map();
+  HL.forEach(e=>{
+    if(lim&&now-e.t>lim)return;
+    const it=itemByKey.get(e.key);if(!it)return;
+    const o=by.get(it.k)||{it,n:0,t:0};
+    o.n++;if(e.t>o.t){o.t=e.t;o.it=it}
+    by.set(it.k,o);
+  });
+  return [...by.values()].sort((a,b)=>b.t-a.t);
+}
+function viewHist(){
+  const rows=histEntries(),total=HL.length;
+  const seg=`<div class="seg s3">${HRANGES.map(([k,l])=>{
+    const n=(()=>{const lim=HRANGES.find(r=>r[0]===k)[2],now=Date.now();return new Set(HL.filter(e=>(!lim||now-e.t<=lim)&&itemByKey.get(e.key)).map(e=>itemByKey.get(e.key).k)).size})();
+    return `<button class="${HV.range===k?'on':''}" onclick="HV.range='${k}';viewHist()"><b>${l}</b><small>${n} kelime</small></button>`}).join('')}</div>`;
+  let body;
+  if(!total){
+    body=`<div class="empty"><b>Henüz kayıtlı yanlış yok 🕒</b>Bir testi sonuna kadar bitirdiğinde yanlış yaptığın kelimeler burada birikir.</div>`;
+  }else if(!rows.length){
+    body=`<div class="empty"><b>Bu aralıkta yanlışın yok 🎉</b>Başka bir aralık seçebilirsin.</div>`;
+  }else{
+    const kinds=[['meaning','Anlam'],['syn','Eş Anlam'],['odd','Farklı Olan']];
+    body=`<div class="panel sum" style="margin-bottom:14px">
+      <h2 style="margin:0 0 4px">${rows.length} kelimeyi tekrar et</h2>
+      <p style="margin:0 0 12px">${HRANGES.find(r=>r[0]===HV.range)[1]} içinde tamamlanan testlerdeki yanlışların. Doğru bildikçe listeden düşer, hepsi bitince tur sona erer.</p>
+      <div class="seg s3" style="margin-bottom:12px">${kinds.map(([k,l])=>`<button class="${HV.kind===k?'on':''}" onclick="HV.kind='${k}';viewHist()"><b>${l}</b></button>`).join('')}</div>
+      <div class="row"><button class="big primary" onclick="histStart()">Bu yanlışları tekrar et (${rows.length})</button></div></div>
+      <div class="hlist">${rows.map(r=>`<div class="hrow"><div class="hw"><b>${esc(r.it.w)}</b><span>${esc(r.it.g.tr)}</span></div>
+        <div class="hm"><em>${r.n>1?r.n+'× yanlış':'1× yanlış'}</em><small>${histRel(r.t)}</small></div></div>`).join('')}</div>`;
+  }
+  $('#view').innerHTML=`<div class="stage">${seg}${body}${total?`<div class="prow" style="margin-top:14px"><button class="mini" onclick="histClear(this)">Geçmişi temizle</button></div>`:''}</div>`;
+}
+function histStart(){
+  const rows=histEntries();if(!rows.length)return;
+  const pool=rows.map(r=>r.it);
+  for(const kind of [HV.kind,'meaning']){
+    newQuiz(kind,pool.slice(),true);
+    if(Q.cur){
+      S.mode=kind;scopeSheet=false;if(isMobile())S.scopeOpen=false;saveS();
+      render();toView();
+      if(kind!==HV.kind)toast('Bu kelimeler seçilen soru tipine uymadı, Anlam Testi açıldı');
+      return;
+    }
+  }
+  Q=null;toast('Soru üretilemedi');
+}
+function histClear(btn){
+  const label=btn.dataset.t||(btn.dataset.t=btn.textContent);
+  if(!btn.classList.contains('armed')){btn.classList.add('armed');btn.textContent='Emin misin? Tekrar tıkla';setTimeout(()=>{btn.classList.remove('armed');btn.textContent=label},3000);return}
+  HL=[];LS.set('ka_hist',HL);viewHist();toast('Geçmiş temizlendi');
+}
+
 let Q=null;const QN=15,RACE_N=100;let RACE=null;   // RACE: Anlam Testi'ndeki 100 soruluk yarışma
 function startRace(){newQuiz('meaning',null,false,RACE_N);RACE=Q;drawQuiz();toView()}
 function stopRace(){RACE=null;newQuiz('meaning');drawQuiz();toView()}
@@ -2751,7 +3043,21 @@ function gen(){
   }
   return last;
 }
-function poolNow(){if(FORCE)return FORCE;const {its}=scope();if(Q.pool&&Q.pool.length){if(Q.retry){const n=Q.pool.filter(i=>Q.need.has(i.key));if(n.length)return n}return Q.pool}return its}
+function poolRaw(){if(FORCE)return FORCE;const {its}=scope();if(Q.pool&&Q.pool.length){if(Q.retry){const n=Q.pool.filter(i=>Q.need.has(i.key));if(n.length)return n}return Q.pool}return its}
+// Takılma koruması: son 8 soru en fazla 2 kelimeden geldiyse ve havuzda yeterince kelime varsa, o kelimeler kısa süre dışarıda bırakılır
+const loopSeen=()=>{const l=Q.last||[];return l.length>=8&&new Set(l).size<=2};
+function poolNow(){const p=poolRaw();if(FORCE||Q.retry)return p;const l=Q.last||[];if(l.length<8||new Set(p.map(i=>i.k)).size<8)return p;const c={};l.forEach(k=>c[k]=(c[k]||0)+1);const alt=p.filter(i=>(c[i.k]||0)<2);return alt.length>=3&&alt.length<p.length?alt:p}
+function loopInfo(){
+  if(loopSeen()&&!Q.loopMsg){
+    const l=Q.last,ws=[...new Set(l)];
+    const st=ws.map(k=>{const ps=(itemsByK.get(k)||[]).map(i=>P[i.key]).filter(Boolean);return (wordByK.get(k)||k)+' ('+(ps.length?Math.max(...ps.map(x=>x.s)):0)+'/10)'}).join(', ');
+    const pk=new Set(poolRaw().map(i=>i.k)).size;
+    const why=Q.retry?'mod: yanlışları tekrar':S.weak?'"Sadece zayıflar" açık':'mod: normal · sık sorulsun: '+PINS.size+' kelime ('+PIN_LV[PLVL].l+')';
+    const btn=S.weak&&!Q.retry?'<button onclick="setWeak(false)">Filtreyi kapat</button>':'<button onclick="newQuiz(Q.kind);drawQuiz()">Normal teste dön</button>';
+    Q.loopMsg='<div class="loopnote">⚠ Son '+l.length+' soru sadece şu kelimelerden geldi: <b>'+esc(st)+'</b><br><small>havuz: '+pk+' kelime · '+why+'</small> '+btn+'</div>';
+  }
+  return Q.loopMsg||'';
+}
 const othersOf=it=>[...byKey.get(it.k)].filter(g=>g!==it.g);
 const tlab=g=>g.cat?'':`${TAB[g.test.type]} ${g.test.n}`;
 function polyLines(words,g){
@@ -2802,7 +3108,10 @@ function cjVerdict(q,a){
 }
 function genConj(it){
   if(!it)return null;
-  const sameW=(itemsByK.get(it.k)||[it]).filter(isConj);
+  const selCats=new Set(tests.filter(x=>x.type==='conj'&&sel.has(x.id)).map(x=>x.groups[0]&&x.groups[0].cat));
+  // Sadece tek kategori (Zıtlık ya da Paralellik) seçiliyse 1. adım (hangi gruba giriyor?) sorulmaz
+  const single=selCats.size===1;
+  const sameW=(itemsByK.get(it.k)||[it]).filter(isConj).filter(x=>!single||selCats.has(x.g.cat));
   const cats=new Set(sameW.map(x=>x.g.cat));
   const pre={};
   // Aynı kelime iki kategoride de geçiyorsa (While, But, In fact, Actually) iki seçenek de 1. adımda doğru sayılır
@@ -2812,6 +3121,15 @@ function genConj(it){
     pre[c]={tgt,opts:shuffle([{label:tgt.m,ok:true,it:tgt},...ds.map(d=>({label:d.m,ok:false,it:d}))])};
   }
   const sp=it.w.replace(/\(.*?\)/g,'').trim();
+  if(single){
+    const r=pre[[...cats][0]];if(!r)return null;
+    return {it:r.tgt,two:false,step:1,tgt:r.tgt,
+      prompt:`<div class="bigword">${esc(it.w)}</div><button class="speak" onclick="speak(this.dataset.w)" data-w="${esc(sp)}">🔊</button>`,
+      sub:'Türkçe anlamı nedir?',opts:r.opts,
+      explain(){const t=this.tgt,others=sameW.filter(x=>x.g!==t.g);return cjMini(t.g,[t])+(others.length?`<div class="qsub" style="text-align:left">Bu bağlaç başka gruplarda da geçiyor:</div>`+[...new Set(others.map(x=>x.g))].map(g=>cjMini(g,others.filter(x=>x.g===g))).join(''):'')},
+      conf(o){return {a:it.w,b:o.label,c:this.tgt.m}},
+      rec(ok){rec(this.it,ok)}};
+  }
   const q={it,two:true,step:1,s1:null,cat:null,tgt:it,
     prompt:`<div class="bigword">${esc(it.w)}</div><button class="speak" onclick="speak(this.dataset.w)" data-w="${esc(sp)}">🔊</button>`,
     sub:'1. adım · Bu bağlaç hangi gruba giriyor?',
@@ -2879,6 +3197,7 @@ function drawQuiz(){
   const k=Q.kind;
   if(!Q.cur){$('#view').innerHTML=`<div class="stage">${emptyState()}</div>`;return}
   if(Q.i>=Q.N){
+    if(!Q._hs){Q._hs=1;histCommit(Q.hm)}
     const pct=Math.round(Q.score/Q.N*100);
     const miss=dedupeK(Q.retry?Q.missed.filter(m=>Q.need.has(m.key)):Q.missed);
     const msg=pct>=90?'Mükemmel! 🏆':pct>=70?'Çok iyi gidiyor! 💪':pct>=50?'Fena değil, devam! 👍':'Tekrar zamanı 📚';
@@ -2899,10 +3218,12 @@ function drawQuiz(){
   if(a!=null){const ok=q.two?(q.s1.ok&&q.opts[a].ok):q.opts[a].ok;
     ex=`<div class="explain"><div class="verdict ${ok?'ok':'no'}">${ok?'✓ Doğru!':q.two?cjVerdict(q,a):'✗ Doğru cevap: '+esc(q.opts.find(o=>o.ok).label)}</div>
       <button class="big primary" id="nextBtn" onclick="nextQ()">${lastQ()?'Sonuçları gör':'Sonraki soru'} →<kbd>Enter</kbd></button>${q.explain(q.opts[a])}</div>`}
+  if(!q._r){q._r=1;(Q.last=Q.last||[]).push(q.it.k);if(Q.last.length>8)Q.last.shift()}
   $('#view').innerHTML=`<div class="stage">
     ${k==='meaning'&&!Q.retry?`<button class="racebtn" onclick="${Q.race?'stopRace()':'startRace()'}">${Q.race?'Yarışmadan çık':'🏁 Yarışma · 100 soru'}</button>`:''}
     <div class="meta"><span>${Q.retry?`Tekrar · Soru <b>${Q.i+1}</b> · kalan <b>${Q.need.size}</b> kelime`:`${Q.race?'🏁 Yarışma':QTITLE[k]} · Soru <b>${Q.i+1}</b> / ${Q.N}`}</span><span>Puan <b>${Q.score}</b></span></div>
     <div class="bar"><i style="width:${Q.retry?(Q.need0-Q.need.size)/Q.need0*100:(Q.i+(a!=null?1:0))/Q.N*100}%"></i></div>
+    ${loopInfo()}
     <div class="qcard"><div class="ftag">${isPin(q.it)?'⭐ ':''}${q.it.g.test.short}</div>${q.prompt}<div class="qsub">${q.sub}</div>${q.two?cjSteps(q,a):''}</div>
     <div class="opts ${q.two&&q.step===1?'two':''}">${opts}</div>${ex}</div>`;
 }
@@ -2912,10 +3233,12 @@ function answer(i){
   if(q.two&&q.step===1){q.step1(i);drawQuiz();return}
   Q.ans=i;const o=q.opts[i];
   const good=q.two?(q.s1.ok&&o.ok):o.ok;
-  if(good)Q.score++;else Q.missed.push(q.it);
+  if(good)Q.score++;else{Q.missed.push(q.it);if(!Q.retry)(Q.hm=Q.hm||[]).push({key:q.it.key,t:Date.now(),kd:Q.kind})}
   confTrack(Q.kind,q,q.two?Object.assign({},o,{ok:good}):o);
   RETRY=!!Q.retry;try{q.rec(good,o)}finally{RETRY=false}
-  if(Q.retry&&good)Q.need.delete(q.it.key);
+  if(Q.retry&&good){Q.need.delete(q.it.key);
+    // While, But, In fact, Actually iki kategoride de geçer; kullanıcı diğer kategoriyi seçse bile kelime tamamlanmış sayılsın
+    if(isConj(q.it))(itemsByK.get(q.it.k)||[]).forEach(x=>{if(isConj(x))Q.need.delete(x.key)})}
   tally(good);drawQuiz();
   const nb=$('#nextBtn');if(nb&&isMobile())nb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
