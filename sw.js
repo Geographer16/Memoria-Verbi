@@ -1,4 +1,4 @@
-const V='mv-v43';
+const V='mv-v44';
 const CORE=['./','index.html','cumle.js','manifest.json','icon-192.png','icon-512.png'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 
