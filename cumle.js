@@ -103,6 +103,7 @@ const OV={};Object.keys(O).forEach(n=>{const id=ID[n-1];if(id)OV[id]=O[n]});
 const css=document.createElement('style');
 css.textContent=`#pg-cumle{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--bg);padding:calc(22px + env(safe-area-inset-top,0px)) max(16px,calc(50% - 360px)) 60px}
 #pg-cumle[hidden]{display:none}
+@media(max-width:620px){body.study .cqentry{display:none}}
 .cq button{font:600 14px var(--ui);color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 15px;cursor:pointer}
 .cq button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .cq .cqr{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center}
@@ -287,8 +288,8 @@ function panel(on){
   page.hidden=!on;
 }
 window.addEventListener('popstate',e=>panel(!!e.state?.cumle));
-const entry=document.createElement('div');entry.className='cq';
+const entry=document.createElement('div');entry.className='cq cqentry';
 entry.innerHTML='<button style="width:100%;margin-bottom:10px">💬 Cümle Çevirisi</button>';
-entry.firstChild.onclick=()=>{history.pushState({cumle:1},'');panel(true)};
+entry.firstChild.onclick=()=>{if(window.navOpen)navOpen('cumle',()=>panel(false));else history.pushState({cumle:1},'');panel(true)};
 document.getElementById('fbar').before(entry);
 })();

@@ -269,6 +269,16 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
 .wi{display:grid;grid-template-columns:minmax(90px,36%) 1fr;gap:10px;align-items:baseline;font-size:13.5px}
 .wi b{color:#ffb3c0}
 #nextBtn,.stickybtn{scroll-margin-bottom:calc(100px + env(safe-area-inset-bottom))}
+/* Tablet ve geniş ekranlar: sonraki/kontrol butonu ekranın altında sabit kalsın, kaydırmak gerekmesin */
+@media (min-width:621px){
+  #nextBtn,.stickybtn{position:sticky;bottom:calc(14px + env(safe-area-inset-bottom));z-index:5;box-shadow:0 10px 30px -10px #000}
+}
+/* Alçak ekranlar (yatay tablet vb.): soru kartı ve şıklar daha sıkı dizilsin */
+@media (min-width:621px) and (max-height:820px){
+  .qcard{padding:18px 20px;margin-bottom:10px}
+  .opts{gap:7px}
+  .explain{margin-top:10px}
+}
 #view{margin-top:14px}
 .wi span{font-weight:700;letter-spacing:.02em;color:var(--text)}
 .wi em{font-style:normal;font-size:10.5px;color:var(--mute);margin-left:4px}
@@ -2163,7 +2173,7 @@ function wpick(arr,pinMode){
   if(!arr.length) return null;
   pinMode=pinMode||!!FORCE;
   // 10/10 olan kelime tekrar sorulmaz (hepsi 10/10 ise kapsam boş kalmasın diye hepsi kalır)
-  if(!pinMode){const live=arr.filter(i=>mast(i)<MAXS);if(live.length)arr=live}
+  if(!pinMode){const live=arr.filter(i=>mast(i)<MAXS);if(live.length){if(new Set(live.map(i=>i.k)).size>=8||Math.random()<0.5)arr=live}}
   // Hiç sorulmamış kelime varsa önce onlar: her kelime en az 1 kez gösterilsin
   if(!pinMode){const unseen=arr.filter(i=>attOf(i)===0);if(unseen.length)arr=unseen}
   // Son sorulan kelimeler ve gruplar tekrar gelmesin; seçilen kapsam küçükse kural kendiliğinden gevşer
@@ -3130,7 +3140,7 @@ function genConj(it){
       conf(o){return {a:it.w,b:o.label,c:this.tgt.m}},
       rec(ok){rec(this.it,ok)}};
   }
-  const q={it,two:true,step:1,s1:null,cat:null,tgt:it,
+  const q={it,orig:it,two:true,step:1,s1:null,cat:null,tgt:it,
     prompt:`<div class="bigword">${esc(it.w)}</div><button class="speak" onclick="speak(this.dataset.w)" data-w="${esc(sp)}">🔊</button>`,
     sub:'1. adım · Bu bağlaç hangi gruba giriyor?',
     opts:CJ_CATS.map(c=>({label:c,ok:cats.has(c)})),
@@ -3145,7 +3155,7 @@ function genConj(it){
       return cjMini(t.g,[t])+(others.length?`<div class="qsub" style="text-align:left">Bu bağlaç başka gruplarda da geçiyor:</div>`+[...new Set(others.map(x=>x.g))].map(g=>cjMini(g,others.filter(x=>x.g===g))).join(''):'');
     },
     conf(o){return this.s1.ok?{a:it.w,b:o.label,c:this.tgt.m}:{a:it.w,b:this.s1.label,c:this.cat}},
-    rec(ok){rec(this.it,ok)}};
+    rec(ok){rec(this.it,ok);if(ok&&this.orig&&this.orig!==this.it)rec(this.orig,ok,true)}};
   return q;
 }
 function genMeaning(){
@@ -3240,7 +3250,7 @@ function answer(i){
     // While, But, In fact, Actually iki kategoride de geçer; kullanıcı diğer kategoriyi seçse bile kelime tamamlanmış sayılsın
     if(isConj(q.it))(itemsByK.get(q.it.k)||[]).forEach(x=>{if(isConj(x))Q.need.delete(x.key)})}
   tally(good);drawQuiz();
-  const nb=$('#nextBtn');if(nb&&isMobile())nb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const nb=$('#nextBtn');if(nb)nb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function nextQ(){const last=Q.cur?[Q.cur.it]:[];Q.i++;Q.ans=null;if(Q.retry&&!Q.need.size)Q.N=Q.i;if(Q.i<Q.N)Q.cur=gen();drawQuiz();drawScope();toView();wordEgg(last)||eggTick()}
 
@@ -3298,7 +3308,7 @@ function checkB(){
   let perfect=true;
   c.chips.forEach((x,i)=>{const p=c.picked.has(i);if(x.ok){rec(x.it,p,true);if(!p)perfect=false}else if(p){perfect=false}});
   if(perfect)B.score++;tally(perfect);drawBuild();
-  const nb=$('#nextBtn');if(nb&&isMobile())nb.scrollIntoView({behavior:'smooth',block:'nearest'});
+  const nb=$('#nextBtn');if(nb)nb.scrollIntoView({behavior:'smooth',block:'nearest'});
 }
 function nextB(){const last=B.cur?B.cur.chips.filter(x=>x.ok).map(x=>x.it):[];B.i++;if(B.i<BN)B.cur=genBuild();drawBuild();drawScope();toView();wordEgg(last)||eggTick()}
 
@@ -3769,6 +3779,46 @@ root.addEventListener('click',e=>{
 }
 
 route();
+</script>
+<script>
+/* Geri tuşu: açık pencere/panel/çalışma modu varsa onu kapatıp bir üst katmana (liste sayfası) döner; liste sayfasında normal çıkış olur */
+(function(){
+  const layers=[];let hd=(history.state&&history.state.d)||0,pending=false,busy=false;
+  function sync(){
+    if(pending||busy)return;
+    const D=layers.length;
+    if(hd<D){for(;hd<D;hd++)history.pushState({d:hd+1},'')}
+    else if(hd>D){pending=true;history.go(D-hd)}
+  }
+  function openLayer(n,close){if(layers.some(l=>l.n===n))return;layers.push({n,close});sync()}
+  function dropLayer(n){const i=layers.findIndex(l=>l.n===n);if(i<0)return;layers.splice(i,1);sync()}
+  window.navOpen=openLayer;window.navDrop=dropLayer;
+  window.addEventListener('popstate',e=>{
+    const d=(e.state&&e.state.d)||0;
+    if(pending){pending=false;hd=d;sync();return}
+    hd=d;busy=true;
+    try{while(layers.length>d){const l=layers.pop();try{l.close()}catch(_){}}}finally{busy=false}
+    sync();
+  });
+  // Çalışma modları (kartlar, testler, grup kur…): geri → liste
+  const closeMode=()=>{S.mode='list';scopeSheet=false;saveS();render();try{toView()}catch(_){}};
+  const closeSheet=()=>{scopeSheet=false;S.scopeOpen=false;saveS();render()};
+  const _render=render;
+  render=function(){
+    const r=_render.apply(this,arguments);
+    try{
+      if(S.mode!=='list')openLayer('mode',closeMode);else dropLayer('mode');
+      if(scopeSheet)openLayer('sheet',closeSheet);else dropLayer('sheet');
+    }catch(_){}
+    return r;
+  };
+  // Pencereler (ilerleme, ayarlar, sürpriz): geri → kapat
+  const mods=['progModal','setModal','eggModal'].map(id=>document.getElementById(id)).filter(Boolean);
+  const closeModals=()=>{mods.forEach(m=>{m.hidden=true});document.body.style.overflow=''};
+  const mo=new MutationObserver(()=>{mods.some(m=>!m.hidden)?openLayer('modal',closeModals):dropLayer('modal')});
+  mods.forEach(m=>mo.observe(m,{attributes:true,attributeFilter:['hidden']}));
+  sync();
+})();
 </script>
 <script src="cumle.js"></script>
 </body>
