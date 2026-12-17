@@ -483,6 +483,13 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
 .ptransfer summary::-webkit-details-marker{display:none}
 .ptransfer summary::before{content:"▸ "}
 .ptransfer[open] summary::before{content:"▾ "}
+.qrwrap{margin-top:12px;display:flex;flex-direction:column;align-items:center;gap:10px}
+#qrCv{background:#fff;border-radius:12px;image-rendering:pixelated;max-width:100%}
+#qrVid{width:100%;max-width:360px;aspect-ratio:4/3;object-fit:cover;border-radius:14px;background:#000}
+.qrinfo{font-size:13px;color:var(--mute)}
+.qrdots{display:flex;flex-wrap:wrap;gap:3px;justify-content:center;max-width:360px}
+.qrdots i{width:10px;height:10px;border-radius:3px;background:rgba(255,255,255,.15)}
+.qrdots i.on{background:var(--ok)}
 .ptext{width:100%;margin-top:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid var(--line);color:var(--text);font:12px/1.4 ui-monospace,monospace;resize:vertical}
 .psheet.sm{max-width:420px}
 .sstate{margin:0 0 14px;font-size:13px;color:var(--mute);line-height:1.5}
@@ -1971,6 +1978,115 @@ const RAW = `
 [s44]UYGUN ŞEKİLDE|Suitably;Appropriately;Properly
 [s46]SONRAKİ|Subsequent;Following;Later;Succeeding
 [s47]SADECE|Solely;Only;Exclusively;Merely
+[s48]PANZEHİR, ÇARE|Antidote=panzehir;Remedy=çare, derman;Cure=tedavi, çare
+[s49]KAYGI, KORKU|Apprehension=kaygı, endişe;Anxiety=kaygı;Unease=huzursuzluk
+[s50]PANİK|Panic=panik;Alarm=telaş, korku;Terror=dehşet
+[s51]ÖFKE|Anger=öfke;Rage=hiddet;Fury=gazap
+[s52]HEYECAN|Excitement=heyecan;Thrill=coşku;Enthusiasm=heves, coşku
+[s53]NEŞELİ|Joyful=neşeli;Cheerful=neşeli, güler yüzlü;Merry=şen
+[s54]TAVIR, BAKIŞ AÇISI|Attitude=tavır;Stance=duruş, tutum;Outlook=bakış açısı
+[s55]GÖRÜŞ, KANAAT|Opinion=görüş;Viewpoint=bakış açısı;Belief=inanç, kanaat
+[s56]ALGI, ÖNGÖRÜ|Perception=algı;Vision=görüş, vizyon;Insight=kavrayış
+[s57]DAVRANIŞ|Behaviour=davranış;Conduct=tutum, hareket
+[s58]BULAŞICI|Contagious=bulaşıcı (temasla);Infectious=bulaşıcı (enfeksiyon);Communicable=bulaşabilen
+[s59]TEDAVİSİ OLMAYAN|Incurable=tedavisi olmayan;Untreatable=tedavi edilemez;Terminal=ölümcül evrede
+[s60]ÖLÜMCÜL|Fatal=ölümcül;Deadly=öldürücü;Lethal=öldürücü
+[s61]İYİLEŞTİRİCİ|Therapeutic=tedavi edici;Healing=iyileştirici;Curative=şifa verici
+[s62]SAĞLIĞA YARARLI|Healthful=sağlığa yararlı;Wholesome=sağlıklı, faydalı
+[s63]HASTALIK|Disease=hastalık;Illness=rahatsızlık;Ailment=hafif hastalık
+[s64]TEDAVİ ETMEK|Treat=tedavi etmek;Heal=iyileştirmek
+[s65]REÇETE|Prescription=reçete;Formula=formül
+[s66]İLAÇ, DOZ|Drug=ilaç;Medication=ilaç tedavisi;Dose=doz;Dosage=dozaj
+[s67]AĞRI KESİCİ|Painkiller=ağrı kesici;Analgesic=analjezik
+[s68]BAĞIŞIK|Immune=bağışık;Resistant=dirençli
+[s69]GEVŞEME|Relaxation=gevşeme;Ease=rahatlık
+[s70]BASKI, BASINÇ|Pressure=baskı, basınç;Strain=gerginlik, zorlanma
+[s71]TIBBİ|Medical=tıbbi;Clinical=klinik
+[s72]TEŞVİK ETMEK|Encourage=teşvik etmek;Urge=ısrarla önermek;Motivate=motive etmek
+[s73]İKNA ETMEK|Persuade=ikna etmek;Convince=inandırmak
+[s74]TERCİH ETMEK|Prefer=tercih etmek;Favour=yeğlemek, lehte olmak
+[s75]ÇARPICI BİÇİMDE|Dramatically=çarpıcı biçimde;Drastically=köklü biçimde;Strikingly=göze çarpacak şekilde
+[s76]ZIT, KARŞIT|Opposite=zıt;Contrary=aksi;Reverse=ters
+[s77]BÜYÜK ÖLÇÜDE|Largely=büyük ölçüde;Greatly=fazlasıyla;Mostly=çoğunlukla
+[s78]GENELLİKLE|Generally=genellikle;Usually=çoğunlukla;Typically=tipik olarak
+[s79]DEĞİŞMEZ BİÇİMDE|Invariably=daima;Consistently=istikrarlı biçimde
+[s80]SÜREKLİ|Constantly=sürekli;Continually=durmadan;Perpetually=aralıksız
+[s81]MUHTEMELEN|Probably=muhtemelen;Presumably=tahminen
+[s82]ETKİLİ BİÇİMDE|Effectively=etkili biçimde;Efficiently=verimli biçimde
+[s83]GÜNLÜK|Daily=günlük;Everyday=gündelik
+[s84]FAYDA|Benefit=fayda;Advantage=avantaj;Merit=değer, üstünlük
+[s85]DEZAVANTAJ|Drawback=sakınca;Disadvantage=dezavantaj;Downside=olumsuz yan
+[s86]KAZANÇ, KAZANMAK|Gain=kazanç, kazanmak;Acquire=edinmek;Obtain=elde etmek
+[s87]DÖNÜM NOKTASI|Milestone=dönüm noktası, kilometre taşı;Turning point=dönüm noktası
+[s88]BÜYÜME|Growth=büyüme;Expansion=genişleme
+[s89]DEĞER|Value=değer;Worth=değerinde olan kıymet
+[s90]MERAK|Curiosity=merak;Inquisitiveness=sorgulayıcılık
+[s91]EMPATİ|Empathy=empati;Compassion=şefkat
+[s92]ŞÜPHECİ|Skeptical=şüpheci;Doubtful=kuşkulu;Suspicious=kuşkucu
+[s93]CAHİL, HABERSİZ|Ignorant=habersiz, cahil;Unaware=farkında olmayan;Uninformed=bilgisiz
+[s94]SUÇLU|Guilty=suçlu;Culpable=kabahatli
+[s95]BERAAT ETTİRMEK|Acquit=beraat ettirmek;Exonerate=aklamak;Absolve=temize çıkarmak
+[s96]KARAR, HÜKÜM|Verdict=hüküm;Ruling=mahkeme kararı;Judgement=yargı
+[s97]CEZA|Punishment=ceza;Penalty=yaptırım
+[s98]HAK ETMEK|Deserve=hak etmek;Merit=layık olmak
+[s99]BAHANE, MAZERET|Excuse=mazeret;Pretext=bahane;Justification=gerekçe
+[s100]MAHKEME|Court=mahkeme;Tribunal=yargı kurulu
+[s101]YASA|Law=yasa;Legislation=mevzuat;Statute=kanun
+[s102]KURTULUŞ|Liberation=kurtuluş;Emancipation=azat, özgürleşme
+[s103]KÖLELİK, SERFLİK|Serfdom=serflik;Slavery=kölelik;Bondage=esaret
+[s104]KÜÇÜMSENMİŞ|Underrated=değeri bilinmemiş;Undervalued=değeri az biçilmiş
+[s105]KASVETLİ|Dismal=kasvetli;Gloomy=iç karartıcı;Bleak=umutsuz
+[s106]ÇÖKÜŞ, YOZLAŞMA|Decadence=yozlaşma;Degeneration=soysuzlaşma;Corruption=bozulma
+[s107]AHLAKİ|Moral=ahlaki;Ethical=etik
+[s108]DUYGUSAL|Emotional=duygusal;Sentimental=içli, hassas
+[s109]YOĞUN, ŞİDDETLİ|Intense=şiddetli;Severe=ağır, sert;Fierce=sert, hararetli
+[s110]KRİZ, DURGUNLUK|Crisis=kriz;Recession=ekonomik durgunluk;Slump=ani düşüş
+[s111]ENFLASYON|Inflation=enflasyon;Deflation=deflasyon (zıttı)
+[s112]YATIRIM|Investment=yatırım;Invest=yatırım yapmak
+[s113]TİCARET|Trade=ticaret;Commerce=ticaret, alışveriş
+[s114]EKONOMİK|Economic=ekonomiyle ilgili;Financial=mali
+[s115]REKABET|Competition=rekabet;Rivalry=çekişme
+[s116]MÜŞTERİ|Customer=müşteri;Client=danışan, müvekkil
+[s117]PARA BİRİMİ|Currency=para birimi;Money=para
+[s118]ÜRETİM|Production=üretim;Manufacture=imalat;Output=çıktı
+[s119]VERİMLİLİK (TOPRAK)|Fertility=verimlilik;Productivity=üretkenlik
+[s120]HIZLANDIRMAK|Hasten=çabuklaştırmak;Accelerate=hızlandırmak;Expedite=süreci hızlandırmak
+[s121]ALIKONMA, TUTULMA|Retention=tutulma;Preservation=korunma
+[s122]DOLAŞMAK|Circulate=dolaşmak;Flow=akmak
+[s123]OLUŞMAK|Consist=oluşmak (consist of);Comprise=kapsamak;Compose=oluşturmak
+[s124]KATKIDA BULUNMAK|Contribute=katkıda bulunmak;Add=eklemek
+[s125]BENZEMEK|Resemble=benzemek;Look like=gibi görünmek
+[s126]ELEŞTİRMEK|Criticize=eleştirmek;Condemn=kınamak;Denounce=açıkça suçlamak
+[s127]KARŞI KARŞIYA GELME|Confrontation=çatışma;Clash=çarpışma;Conflict=anlaşmazlık
+[s128]BAĞLANTI|Connection=bağlantı;Link=bağ;Association=ilişki
+[s129]İCAT|Invention=icat;Innovation=yenilik;Creation=yaratım
+[s130]DEVRİM|Revolution=devrim;Transformation=dönüşüm
+[s131]KURUCU|Founder=kurucu;Pioneer=öncü
+[s132]USTA|Master=usta;Expert=uzman;Virtuoso=virtüöz
+[s133]BECERİ|Skill=beceri;Ability=yetenek;Competence=yeterlik
+[s134]AMAÇ, HEDEF|Goal=hedef;Aim=amaç;Objective=nesnel hedef
+[s135]GÖZLEM, İZLEME|Observation=gözlem;Monitoring=takip;Surveillance=gözetim
+[s136]DENEY|Experiment=deney;Trial=deneme;Test=sınama
+[s137]ANALİZ ETMEK|Analyze=çözümlemek;Examine=incelemek
+[s138]GÖNÜLLÜ|Volunteer=gönüllü;Participant=katılımcı
+[s139]RİSK|Risk=risk;Hazard=tehlike;Peril=büyük tehlike
+[s140]DÜŞMAN|Enemy=düşman;Foe=hasım;Adversary=rakip, hasım
+[s141]VATANDAŞ, SİVİL|Citizen=vatandaş;Civilian=sivil
+[s142]TOPLUM|Society=toplum;Community=topluluk
+[s143]İNSANLIK|Humanity=insanlık;Mankind=insanoğlu
+[s144]EFSANE|Legend=efsane;Myth=mit
+[s145]ÖZ, CEVHER|Quintessence=en saf öz;Essence=öz;Epitome=en iyi örnek
+[s146]AŞIRI KİLOLU|Overweight=fazla kilolu;Obese=obez
+[s147]BESLENME|Diet=beslenme düzeni;Nutrition=besin alımı
+[s148]SAĞLIK, İYİLİK HALİ|Health=sağlık;Well-being=esenlik;Welfare=refah
+[s149]GERİLİM|Suspense=merak uyandıran gerilim;Tension=gerginlik
+[s150]DEHŞET|Horror=korku, dehşet;Dread=büyük korku
+[s151]SESSİZLİK|Silence=sessizlik;Stillness=durgunluk
+[s152]FOSİL, KALINTI|Fossil=fosil;Remains=kalıntılar
+[s153]CANLI VARLIK|Organism=organizma;Creature=yaratık, canlı
+[s154]İKLİMSEL|Climatic=iklimle ilgili;Meteorological=meteorolojik
+[s155]KAHKAHA, GÜLME|Laughter=gülme, kahkaha;Giggle=kıkırdama;Chuckle=kıs kıs gülme
+[s156]CANLI, AYRINTILI (ANLATIM)|Graphic=tüm ayrıntılarıyla, çarpıcı;Vivid=canlı;Explicit=apaçık
 `;
 const TRM={"adj": {"Important": "Önemli", "Critical": "Kritik, çok önemli", "Vital": "Hayati", "Crucial": "Çok önemli, kritik", "Paramount": "En önemli, üstün", "Necessary": "Gerekli", "Essential": "Gerekli, temel, elzem", "Fundamental": "Temel, esas", "Required": "Gerekli", "Basic": "Temel", "Primary": "Birincil, temel", "Strange": "Tuhaf", "Odd": "Acayip", "Weird": "Garip", "Bizarre": "Tuhaf", "Peculiar": "Garip", "Huge": "Dev, iri, kocaman", "Vast": "Engin, muazzam", "Immense": "Devasa", "Giant": "Devasa", "Gigantic": "Çok büyük, ihtişamlı", "Mighty": "Ulu, dev", "Compulsory": "Zorunlu", "Mandatory": "Zorunlu", "Obligatory": "Zorunlu", "Enforced": "Zorunlu, zorla uygulanan", "Imperative": "Zorunlu, elzem", "Sudden": "Ani", "Abrupt": "Ani", "Immediate": "Hemen, anında; yakın", "Steady": "İstikrarlı", "Stable": "İstikrarlı", "Consistent": "Tutarlı", "Fixed": "Sabit", "Persistent": "Israrlı, kalıcı, sürekli", "Abundant": "Bol", "Numerous": "Çok sayıda", "Plenty": "Çok", "Ample": "Bol, yeterli", "Considerable": "Kayda değer", "Substantial": "Hatırı sayılır", "Brilliant": "Zeki", "Fascinating": "Büyüleyici, çok ilginç", "Impressive": "Etkileyici", "Picturesque": "Pitoresk, resim gibi güzel", "Remarkable": "Kayda değer, dikkate değer", "Striking": "Çarpıcı", "Charming": "Büyüleyici, çekici", "Alluring": "Çekici, cezbedici", "Hazardous": "Tehlikeli", "Harmful": "Zararlı", "Detrimental": "Zararlı", "Malignant": "Kötü huylu, zararlı", "Benign": "Zararsız, iyi huylu", "Gentle": "Nazik, yumuşak", "Helpful": "Yararlı", "Innocent": "Masum", "Talented": "Yetenekli", "Gifted": "Yetenekli", "Versatile": "Çok yönlü", "Competent": "Yetkin, ehil", "Famous for": "Ünlü, iyi bilinen", "Illustrious": "Şanlı, ünlü", "Eminent": "Seçkin, ünlü", "Distinct": "Belirgin, farklı, ayrı", "Lucrative": "Kârlı, kazançlı", "Profitable": "Kârlı, kazançlı", "Gainful": "Kârlı, kazançlı", "Fruitful": "Verimli, yararlı", "Thriving": "Gelişen, büyüyen, serpilen", "Flourishing": "Gelişen, büyüyen, serpilen", "Little": "Çok az", "Few": "Çok az", "Tiny": "Çok küçük", "Meagre": "Az, yetersiz, kıt", "Negligible": "İhmal edilebilir, önemsiz", "Insignificant": "Önemsiz", "Invaluable": "Paha biçilmez, çok değerli", "Precious": "Kıymetli", "Priceless": "Paha biçilemez", "Prosperous": "Zengin", "Wealthy": "Zengin", "Rich": "Zengin", "Affluent": "Zengin", "Instant": "Anlık, anında", "Quick": "Hızlı", "Rapid": "Hızlı", "Fast": "Hızlı", "Swift": "Hızlı, tez canlı", "Prompt": "Hızlı, dakik, anında", "Various": "Çeşitli", "Varied": "Çeşitli", "Diverse": "Çeşitli, farklı", "Divergent": "Farklı, ayrı", "Miscellaneous": "Çeşitli", "Separate": "Ayrı, farklı", "Different": "Farklı", "Novel": "Yeni, yenilikçi", "Innovative": "Yenilikçi", "New": "Yeni", "Fresh": "Yeni, taze", "Latest": "En son", "Adverse": "Olumsuz, ters", "Destructive": "Yıkıcı", "Profound (impact)": "Derin, çok büyük", "Neutral": "Tarafsız", "Impartial": "Tarafsız", "Indifferent to": "Kayıtsız, ilgisiz", "Careful": "Dikkatli", "Cautious": "Dikkatli, temkinli", "Meticulous": "Titiz, dikkatli", "Temporary": "Geçici", "Momentary": "Anlık, kısa süreli", "Brief": "Kısa", "Clear": "Açık", "Apparent": "Belli, bariz", "Evident": "Açık, belli", "Hostile": "Düşmanca, elverişsiz", "Aggressive": "Saldırgan, agresif", "Antagonistic": "Düşmanca, karşıt", "Belligerent": "Saldırgan, agresif", "Inhospitable": "Yaşama elverişsiz", "Random": "Rastgele", "Accidental": "Kazara, tesadüfen", "Arbitrary": "Keyfi, gelişigüzel", "Broke": "Parasız", "Humble": "Mütevazı", "Moderate": "Ilımlı, orta", "Modest": "Mütevazı", "Real": "Gerçek", "Genuine": "Gerçek", "Authentic": "Gerçek, orijinal", "Original": "Orijinal, özgün; ilk", "Dangerous": "Tehlikeli", "Reasonable": "Makul, mantıklı", "Logical": "Mantıklı", "Acceptable": "Kabul edilebilir", "Plausible": "Akla yatkın, makul", "Practical": "Pratik, uygulanabilir", "Sound": "Sağlam, mantıklı", "Vague": "Belirsiz", "Ambiguous": "Belirsiz, muğlak", "Unclear": "Açık olmayan", "Obscure": "Belirsiz, anlaşılmaz", "Implicit": "Örtük, üstü kapalı", "Fertile": "Verimli, bereketli, doğurgan", "Productive": "Verimli, üretken", "Legitimate": "Yasal, meşru", "Applicable": "Uygulanabilir, geçerli", "Solid": "Katı, sağlam; (kanıt) geçerli", "Invalid": "Geçersiz", "Fragile": "Kırılgan", "Vulnerable to": "Savunmasız, zayıf", "Prone to": "Eğilimli, yatkın", "Susceptible to": "-e açık, hassas", "Delicate": "Hassas, narin", "Keen on sth / to do sth": "İstekli, hevesli", "Open to sth": "Bir şeye açık", "Bad": "Kötü", "Bitter": "Acı, üzücü, sert", "Unfavourable": "Olumsuz, elverişsiz", "Scarce": "Kıt", "Rare": "Nadir", "Short of": "-den yoksun, eksik", "Lack of": "Eksikliği, yokluğu", "Inadequate": "Yetersiz", "Absent": "Yok, bulunmayan", "Obsolete": "Modası geçmiş, kullanılmayan", "Out-of-date": "Tarihi geçmiş", "Overdue": "Gecikmiş", "Old": "Eski", "Firm": "Sağlam, katı, kararlı", "Rigid": "Katı", "Appropriate": "Uygun", "Suitable": "Uygun", "Convenient": "Uygun, elverişli", "Proper": "Uygun", "Infertile": "Verimsiz, kısır", "Barren": "Çorak, verimsiz", "Useless": "Faydasız", "Futile": "Nafile, boşuna", "Distinctive": "Ayırt edici, kendine özgü", "Eternal": "Ebedi", "Permanent": "Kalıcı", "Premier": "Önde gelen, birinci", "Invincible": "Yenilmez", "Unbeatable": "Yenilmez", "Disappointing": "Hayal kırıklığı yaratan", "Frustrating": "Sinir bozucu, hayal kırıklığı yaratan", "Variable": "Değişken, dalgalanan", "Volatile": "Değişken, uçucu, istikrarsız", "Fluctuating": "Değişken, dalgalanan", "Unstable": "İstikrarsız", "Wicked": "Fena, kötü", "Disgusting": "İğrenç", "Evil": "Kötü, şeytani", "Intelligent": "Zeki", "Clever": "Zeki", "Smart": "Zeki, akıllı", "Ingenious": "Dâhiyane, yaratıcı", "Wise": "Bilge, akıllıca", "Appealing": "Çekici, cazip", "Promising": "Umut vaat eden", "Hopeful": "Ümit veren", "Ridiculous": "Saçma", "Absurd": "Absürt", "Straightforward": "Basit, açık, dolaysız", "Pure": "Saf", "Commercial": "Ticari", "Beneficial": "Yararlı, faydalı", "Useful": "Yararlı", "Inclined to do": "Eğilimli, yatkın", "Unavoidable": "Kaçınılmaz", "Certain": "Emin, kesin", "Decisive": "Kararlı, belirleyici", "Doubtful": "Kuşkulu, şüpheli", "Identical (to)": "Aynı, eş", "Same (as)": "Aynı", "Matching": "Uyumlu", "Uniform": "Tek tip, aynı", "Akin (to)": "Yakın, benzer", "Alike": "Benzer", "Corresponding": "Karşılık gelen, denk", "Resembling": "Benzer", "Similar (to)": "Benzer", "Probable": "Muhtemel", "Likely (to)": "Muhtemel", "Possible": "Mümkün", "Shining": "Işıltılı", "Luminous": "Işıltılı", "Lively": "Canlı, hareketli", "Vibrant": "Canlı, hareketli", "Visible": "Görünür", "Vivid": "Canlı, dikkat çeken", "Compatible with": "Uyumlu", "In line with": "Uygun, uyumlu", "In harmony with": "Uygun, uyumlu", "In alignment with": "Uygun, uyumlu", "Incompatible with": "Uyumsuz", "At odds with": "Uyumsuz", "Existing": "Mevcut", "Existent": "Mevcut", "Accessible": "Erişilebilir", "Present": "Mevcut, şu anki", "Open": "Açık, erişilebilir", "Vacant": "Boş", "Overwhelming (majority)": "Ezici, karşı konulmaz", "Durable": "Dayanıklı", "Enduring": "Kalıcı, dayanıklı", "Lasting": "Uzun süreli", "Obstructive": "Engelleyici", "Hindering": "Engelleyici", "Increasing": "Artan", "Growing": "Büyüyen, artan", "Ascending": "Artan, yükselen", "Mounting": "Artan, biriken", "Soaring": "Artan", "Decreasing": "Azalan", "Lessening": "Azalan", "Descending": "Azalan", "Unlikely to": "Olası olmayan", "Noteworthy": "Kayda değer, dikkate değer", "Angry": "Sinirli", "Even": "Eşit, denk", "Equal": "Eşit, denk", "Relevant": "Alakalı", "Related": "Bağlantılı", "Linked with": "Bağlantılı", "Associated with": "İlişkili, bağlantılı", "As to": "İlişkili, -e dair", "Pertaining to": "-e dair, ilişkili", "Irrelevant": "Alakasız", "Legal": "Yasal", "Mortal": "Ölümlü", "Immortal": "Ölümsüz", "Disappointed": "Hayal kırıklığına uğramış", "Frustrated": "Hayal kırıklığına uğramış, bıkkın", "Annoyed": "Rahatsız, kızgın", "Controversial": "Tartışmalı", "Confusing": "Kafa karıştırıcı", "Extravagant": "Savurgan", "Insane": "Çılgın, deli", "Crazy": "Çılgın, deli", "Persistent (in)": "Israrlı, kalıcı, sürekli", "Determined (to)": "Kararlı", "Alien": "Yabancı, uzaylı", "Foreign(er)": "Yabancı", "Optimistic": "İyimser", "Pessimistic": "Kötümser", "Rebellious": "İsyankar", "Disobedient": "İtaat etmeyen", "Defiant": "Meydan okuyan, asi", "Cruel": "Zalim", "Brutal": "Zalim", "Bankrupt": "İflas etmiş", "Puzzling": "Şaşırtıcı, kafa karıştırıcı", "Perplexing": "Şaşırtıcı, kafa karıştırıcı", "Misleading": "Yanıltıcı", "On the brink of": "Eşiğinde", "On the verge of": "Eşiğinde", "On the edge of": "Eşiğinde", "Be about to V1": "Olmak üzere", "Gradual": "Yavaş, kademeli", "Slow": "Yavaş", "Determined": "Kararlı", "Thoughtless": "Düşüncesiz", "Reckless": "Pervasız, umursamaz", "Fake": "Sahte", "Forged": "Sahte", "Counterfeit": "Sahte", "Malfunctioning": "Bozuk", "Broken": "Bozuk", "Embarrassing": "Utandırıcı, mahcup edici", "Shameful": "Utanç verici", "Humiliating": "Küçük düşürücü, aşağılayıcı", "Corrupt": "Yozlaşmış, rüşvetçi", "Formidable": "Korkutucu, zorlu, çetin", "Frightening": "Korkutucu", "Alarming": "Endişe verici, kaygı verici", "Blameless": "Suçsuz, masum", "Conscious": "Bilinçli, farkında", "Contradictory": "Çelişkili, çelişen", "Contrary to": "Zıt, karşıt", "Opposing": "Zıt, karşıt", "Conscious (of)": "Bilinçli, farkında", "Thrilling": "Heyecan verici", "Up-to-date": "Güncel", "Harsh": "Sert, ağır, zorlu"}, "verb": {"Reside": "İkamet etmek, yaşamak", "Undergo": "Geçirmek, maruz kalmak, katlanmak", "Experience": "Yaşamak, deneyimlemek, maruz kalmak", "Face": "Yüz yüze gelmek, karşı karşıya kalmak", "Be exposed to": "Maruz kalmak", "Put up with": "Katlanmak, tahammül etmek", "Bear": "Katlanmak, taşımak, sineye çekmek", "Endure": "Dayanmak, katlanmak; sürmek", "Survive": "Sağ kalmak, hayatta kalmak", "Start (off)": "Başlamak, koyulmak, yola çıkmak", "Begin": "Başlamak, başlatmak", "Initiate": "Başlatmak", "Commence": "Başlamak, başlatmak", "Break out": "Patlak vermek", "Originate from": "Kaynaklanmak, ortaya çıkmak", "Derive from": "Türemek, -den elde etmek, kaynaklanmak", "Result from": "-den kaynaklanmak", "Stem from": "-den kaynaklanmak, ileri gelmek", "Suggest": "Önermek, teklif etmek, iddia etmek", "Propose": "Önermek, teklif etmek", "Recommend": "Tavsiye etmek", "Offer": "Teklif etmek, sunmak", "Reveal": "Açığa çıkarmak, ortaya koymak", "Suggest (that)": "Önermek, teklif etmek, iddia etmek", "Think": "Düşünmek, sanmak", "Consider": "Düşünmek, göz önünde bulundurmak, hesaba katmak", "Regard": "Saymak, olarak görmek, önemsemek", "Feel": "Hissetmek, sezmek", "Stop (from)": "Durmak, son vermek", "Cease": "Durmak, sona ermek", "Quit": "Bırakmak, vazgeçmek", "Halt": "Durmak, durdurmak", "Give up": "Vazgeçmek, bırakmak", "Abandon": "Terk etmek, bırakmak", "Terminate": "Son vermek, sona ermek", "Understand": "Anlamak, kavramak", "Comprehend": "Anlamak, kavramak, algılamak", "Realize": "Fark etmek, anlamak; gerçekleştirmek", "Recognize": "Tanımak, fark etmek, kabul etmek", "Conclude": "Sonuca varmak, bitirmek, sonuçlandırmak", "Discover": "Keşfetmek, ortaya çıkarmak", "Find out": "Öğrenmek, bulup çıkarmak", "Sort out": "Çözmek, halletmek, düzenlemek", "Emerge": "Ortaya çıkmak, gün ışığına çıkmak", "Arise": "Ortaya çıkmak, kaynaklanmak", "Originate": "Kaynaklanmak, ortaya çıkmak", "Appear": "Görünmek, belirmek, gibi görünmek", "Establish": "Kurmak, tesis etmek", "Enable": "Olanak sağlamak, imkân vermek", "Empower": "Güçlendirmek, yetki vermek", "Facilitate": "Kolaylaştırmak, rahatlatmak", "Ruin": "Mahvetmek, bozmak", "Harm": "Zarar vermek", "Damage": "Zarar vermek, bozmak", "Injure": "Yaralamak, incitmek", "Impair": "Zarar vermek, zayıflatmak", "Disrupt": "Bozmak, sekteye uğratmak, aksatmak", "Interrupt": "Yarıda kesmek, araya girmek", "Devastate": "Harap etmek, tahrip etmek", "Mess up": "Berbat etmek, darmadağın etmek", "Cause": "Yol açmak, sebep olmak", "Engender": "Neden olmak, meydana getirmek", "Lead to": "İle sonuçlanmak, -e yol açmak", "Trigger": "Neden olmak, başlatmak, harekete geçirmek", "Stimulate": "Teşvik etmek, uyarmak, canlandırmak", "Inspire": "İlham vermek, esinlendirmek", "Motivate": "Motive etmek, harekete geçirmek", "Induce": "Teşvik etmek, neden olmak", "Suppose": "Farz etmek, varsaymak, sanmak", "Assume": "Varsaymak, farz etmek; (sorumluluk) üstlenmek", "Imagine": "Düşlemek, düşünmek, hayal etmek", "Judge": "Yargılamak, hüküm vermek, değerlendirmek", "Assess": "Değerlendirmek, değerini biçmek", "Appreciate": "Takdir etmek, değer vermek; değerlendirmek", "Permit": "Müsaade etmek, imkân vermek", "Allow": "İzin vermek, olanak vermek", "Consent": "Razı olmak, kabul etmek, izin vermek", "Authorize": "Yetki vermek", "Agree": "Aynı fikirde olmak, hemfikir olmak", "Concur": "Hemfikir olmak, aynı görüşte olmak", "Come to terms with": "Uzlaşmak; kabullenmek", "Oppose": "Karşı çıkmak, karşı olmak", "Resist": "Direnmek, göğüs germek", "Reject": "Reddetmek, geri çevirmek", "Refuse": "Reddetmek, kabul etmemek", "Decline": "Reddetmek, geri çevirmek; azalmak", "Turn down": "Reddetmek, geri çevirmek", "Confront": "Yüzleşmek, karşı karşıya gelmek", "Discard": "Atmak, elden çıkarmak, kurtulmak", "Deny": "Reddetmek, inkâr etmek", "Explain": "Açıklamak, izah etmek", "Shed / throw / cast light on sth": "Aydınlatmak, ışık tutmak", "Enlighten": "Aydınlatmak, öğretmek, bilgi vermek", "Succeed (in)": "Başarmak, başarılı olmak", "Accomplish": "Başarmak, gerçekleştirmek", "Achieve": "Başarmak, elde etmek", "Complete": "Tamamlamak, eksiksiz bitirmek", "Count on / upon": "Güvenmek, bel bağlamak", "Rely on / upon": "Güvenmek, itimat etmek", "Depend on / upon": "Bağlı olmak, güvenmek", "Trust in": "Güvenmek", "Believe in": "-e inanmak, -e güvenmek", "Use": "Kullanmak", "Make use of": "Yararlanmak, faydalanmak", "Benefit from": "-den yararlanmak", "Exploit": "Sömürmek, istismar etmek; yararlanmak", "Rely on": "Güvenmek, itimat etmek", "Manage": "Yönetmek, çekip çevirmek", "Direct": "Yönetmek, yönlendirmek", "Supervise": "Denetlemek, yönetmek", "Administer": "Yönetmek, idare etmek, uygulamak", "Govern": "Hükmetmek, idare etmek", "Rule": "Yönetmek, egemenlik kurmak", "Reign": "Hüküm sürmek, saltanat sürmek", "Build": "İnşa etmek", "Construct": "İnşa etmek, dikmek", "Set up": "Kurmak", "Spend": "Harcamak, vakit geçirmek", "Consume": "Tüketmek, harcamak", "Waste": "İsraf etmek, boşa harcamak", "Deal with": "İlgilenmek, ele almak, üstesinden gelmek", "Cope with": "Başa çıkmak, çaresini bulmak", "Tackle": "Ele almak, üstesinden gelmek, mücadele etmek", "Handle": "Üstesinden gelmek, başa çıkmak", "Search (for)": "Araştırmak, aramak", "Explore": "Keşfetmek, araştırmak", "Recollect": "Hatırlamak, anımsamak", "Remember": "Hatırlamak, anımsamak", "Remind of / about": "Hatırlatmak; (remind of) andırmak", "Fund": "Finanse etmek, fon sağlamak", "Subsidize": "Mali destek vermek, sübvanse etmek", "Provide with / for": "Sağlamak, karşılamak, temin etmek", "Supply with": "Sağlamak", "Grant": "Vermek, bahşetmek, onaylamak", "Evolve": "Gelişmek, geliştirmek", "Cancel": "Geçersiz kılmak, iptal etmek", "Call off": "İptal etmek, durdurmak", "Withdraw": "Geri çekmek, geri almak, çekilmek", "Abolish": "Kaldırmak, feshetmek", "Invalidate": "Geçersiz kılmak, iptal etmek", "Nullify": "İptal etmek, hükümsüz kılmak", "Put an end to": "Bitirmek, son vermek, sona erdirmek", "Use up": "Tüketmek, harcamak", "Lessen": "Azalmak, azaltmak", "Diminish": "Azalmak, azaltmak, küçülmek", "Reduce": "Azaltmak, düşürmek", "Shrink": "Küçülmek, daralmak, azalmak", "Mitigate": "Hafifletmek, azaltmak", "Increase": "Artmak, çoğalmak", "Boost": "Artırmak, desteklemek, yükseltmek", "Exceed": "Aşmak, geçmek", "Surpass": "Aşmak, geçmek, geride bırakmak", "Overtake": "Geçmek, sollamak", "Go / be beyond": "Aşmak", "Go / be above": "Aşmak", "Pay attention to": "Dikkat etmek, dikkatini vermek", "Ignore": "Göz ardı etmek, aldırmamak", "Neglect": "İhmal etmek", "Disregard": "Aldırmamak, önemsememek", "Overlook": "Gözden kaçırmak, atlamak", "Alter": "Değiştirmek, değişiklik yapmak", "Shift": "Değiştirmek, yön değiştirmek", "Modify": "Değiştirmek, değişiklik yapmak", "Adjust": "Ayarlamak", "Evolve into": "-e dönüşmek, evrilmek", "Transform into": "Dönüştürmek", "Revolutionize": "Köklü değişiklik yapmak", "Turn into": "Dönüşmek, -e çevirmek", "Vanish": "Gözden kaybolmak, yok olmak", "Disappear": "Yok olmak, gözden kaybolmak", "Destroy": "İmha etmek, tahrip etmek", "Eradicate": "Kökünü kurutmak, yok etmek", "Look at": "Bakmak, görmek", "Stare at": "Dik dik bakmak, gözlerini dikmek", "Gaze at": "Uzun uzun bakmak, dalıp bakmak", "Glance at": "Göz atmak, göz gezdirmek", "Separate": "Ayrılmak, ayırmak", "Diverge": "Ayrılmak, farklılaşmak", "Differ": "Farklı olmak, aynı fikirde olmamak", "Identify": "Tanımlamak, kimliğini belirlemek", "Depict": "Çizmek, resmetmek, betimlemek", "Affect": "Etkilemek, etki etmek", "Impress": "Etkilemek, hayran bırakmak", "Appeal to": "İlgisini çekmek, hoşuna gitmek; başvurmak", "Influence": "Etkilemek", "Hold": "Düzenlemek (toplantı, etkinlik); tutmak", "Plan": "Planlamak", "Schedule": "Programlamak, zamanlamak", "Arrange": "Düzenlemek, ayarlamak", "Organize": "Organize etmek, düzenlemek", "Foresee": "Öngörmek", "Forecast": "Tahmin etmek (hava, ekonomi)", "Project": "Öngörmek, tahmin etmek (rakam)", "Predict": "Tahmin etmek", "Guess": "Tahmin etmek", "Foretell": "Önceden bildirmek, kehanette bulunmak", "Anticipate": "Beklemek, öngörüp hazırlanmak", "Estimate": "Tahmini hesaplamak", "Envisage": "Öngörmek, gözünde canlandırmak", "Claim": "İddia etmek", "Allege": "İddia etmek (kanıtsız)", "Maintain (that)": "İddia etmek", "Maintain": "Sürdürmek, korumak", "Put forward": "İleri sürmek, öne sürmek", "Speculate": "Spekülasyon yapmak, tahmin yürütmek", "Hypothesize": "Hipotez ileri sürmek", "Rumour": "Söylenti çıkarmak", "Gossip": "Dedikodu yapmak", "Promise": "Söz vermek", "Pledge": "Taahhüt etmek, söz vermek", "Spread (out)": "Yayılmak, yaymak", "Extend": "Uzanmak, genişlemek, uzatmak", "Prevail": "Hâkim olmak, yaygın olmak", "Expand": "Genişlemek", "Break": "Kırmak, parçalamak", "Tear apart": "Parçalara ayırmak, yırtmak", "Dismantle": "Sökmek, parçalarına ayırmak", "Fragment": "Parçalanmak", "Disintegrate": "Dağılmak, parçalanmak", "Divide": "Bölmek", "Split": "Bölmek, yarmak", "Unite": "Birleştirmek, birleşmek", "Merge": "Birleşmek, birleştirmek", "Tie": "Bağlamak", "Combine": "Birleştirmek", "Bring together": "Bir araya getirmek", "Match": "Eşleştirmek, uymak", "Worsen": "Kötüleşmek", "Get / make worse": "Kötüleşmek / kötüleştirmek", "Deteriorate": "Kötüleşmek, bozulmak", "Decay": "Çürümek, bozulmak", "Aggravate": "Ağırlaştırmak, kötüleştirmek", "Remove": "Kaldırmak", "Eliminate": "Ortadan kaldırmak, elemek", "Do away with": "Ortadan kaldırmak", "Get rid of": "Kurtulmak, başından atmak", "Dispose (of)": "Elden çıkarmak, atmak", "Miss": "Özlemek; kaçırmak", "Yearn for": "Hasretini çekmek", "Long for": "Özlemek, çok istemek", "Mix": "Karıştırmak", "Blend": "Harmanlamak, karıştırmak", "Stir": "Karıştırmak (kaşıkla)", "Confuse": "Karıştırmak, şaşırtmak", "Entangle": "Dolaştırmak, karıştırmak", "Wrap": "Sarmak", "Engulf": "Yutmak, kuşatmak", "Surround": "Çevrelemek, kuşatmak", "Overwhelm": "Bunaltmak, altında bırakmak", "Overcome": "Üstesinden gelmek, yenmek", "Get over": "Atlatmak, üstesinden gelmek", "Defeat": "Yenmek", "Overpower": "Alt etmek, boyun eğdirmek", "Subdue": "Bastırmak, boyun eğdirmek", "Suppress": "Bastırmak", "Conquer": "Fethetmek, yenmek", "March": "Yürümek, ilerlemek", "Advance": "İlerlemek", "Proceed": "İlerlemek, devam etmek", "Stay": "Kalmak", "Remain": "Kalmak", "Sustain": "Sürdürmek, ayakta tutmak", "Keep": "Korumak, tutmak", "Stand still": "Yerinde durmak", "Participate in": "Katılmak", "Get involved in / with": "Dahil olmak, karışmak", "Be engaged in": "Meşgul olmak, içinde olmak", "Take part in": "Katılmak", "Go in for": "Katılmak, hevesle uğraşmak", "Attend": "Katılmak, devam etmek", "Join": "Katılmak, birleşmek", "Unravel": "Çözmek, çözülmek", "Disclose": "İfşa etmek, açıklamak", "Unveil": "Açıklamak, perdesini kaldırmak", "Unearth": "Gün yüzüne çıkarmak", "Uncover": "Ortaya çıkarmak", "Unmask": "Maskesini düşürmek", "Conceal": "Gizlemek", "Hide": "Saklamak", "Disguise": "Kılık değiştirmek, gizlemek", "Mask": "Maskelemek, gizlemek", "Cover": "Örtmek, kapatmak", "Infer from": "-den çıkarım yapmak", "Conclude from": "-den sonuç çıkarmak", "Deduce from": "-den çıkarsamak", "Gather from": "-den anlamak, sonucuna varmak", "Collect": "Toplamak, biriktirmek", "Build up": "Biriktirmek, artırmak", "Accumulate": "Biriktirmek", "Store": "Depolamak", "Assemble": "Bir araya getirmek; monte etmek", "Gather": "Toplanmak, toplamak", "Come together": "Bir araya gelmek", "Devote sb/sth to": "Adamak", "Dedicate sb/sth to": "Adamak, ithaf etmek", "Commit sb / sth to": "Adamak, bağlamak", "Allocate": "Tahsis etmek", "Force": "Zorlamak", "Urge": "Israr etmek, teşvik etmek", "Compel": "Zorlamak, mecbur bırakmak", "Mandate": "Zorunlu kılmak", "Oblige": "Mecbur etmek", "Dictate": "Dikte etmek, dayatmak", "Command": "Emretmek", "Impose": "Dayatmak", "Deceive": "Aldatmak", "Trick": "Kandırmak", "Mislead": "Yanıltmak", "Betray": "İhanet etmek", "Cheat (on)": "Aldatmak, hile yapmak", "Accuse sb of": "Suçlamak", "Charge sb with": "Suçlamak, itham etmek", "Blame sb for": "Suçlamak, sorumlu tutmak", "Convict (of)": "Mahkûm etmek", "Sue sb for": "Dava etmek", "Prosecute": "Yargılamak, dava açmak", "Escape": "Kaçmak", "Flee": "Kaçmak", "Run away (from)": "Kaçmak", "Get away with": "Yaptığının cezasını çekmemek; sıyrılmak", "Adopt": "Benimsemek, evlat edinmek", "Accept": "Kabul etmek", "Embrace": "Kucaklamak, benimsemek", "Welcome": "Memnuniyetle karşılamak", "Evacuate": "Boşaltmak", "Withdraw from": "Çekilmek", "Retreat": "Geri çekilmek", "Desert": "Terk etmek", "Leave": "Ayrılmak, terk etmek", "Prepare for": "Hazırlanmak", "Train": "Antrenman yapmak, eğitim almak", "Practise": "Pratik yapmak", "Rehearse": "Prova yapmak", "Get ready": "Hazırlanmak", "Coincide": "Çakışmak, denk gelmek", "Overlap": "Üst üste binmek, kesişmek", "Run into": "Rastlamak, karşılaşmak", "Bump into": "Tesadüfen karşılaşmak", "Come across": "Rastlamak", "Encounter": "Karşılaşmak", "Walk": "Yürümek", "Get around": "Dolaşmak, gezmek", "Travel": "Seyahat etmek", "Wander": "Başıboş dolaşmak", "Roam": "Gezinmek", "Assure": "Güvence vermek", "Ensure": "Sağlamak, garanti altına almak", "Warrant": "Gerektirmek, garanti etmek", "Guarantee": "Garanti etmek", "Shorten": "Kısaltmak", "Cut": "Kesmek, kısaltmak", "Abbreviate": "Kısaltmak (kelime)", "Produce": "Üretmek", "Manufacture": "İmal etmek, üretmek", "Generate": "Üretmek, meydana getirmek", "Yield": "Ürün vermek, getiri sağlamak", "Tend to do": "Eğiliminde olmak", "Incline to do": "Meyletmek", "Be apt to do sth": "-e yatkın olmak", "Invent": "İcat etmek", "Devise": "Tasarlamak, bulmak", "Develop": "Geliştirmek", "Formulate": "Formüle etmek", "Create": "Yaratmak, oluşturmak", "Fabricate": "Uydurmak, imal etmek", "Make up": "Uydurmak, oluşturmak", "Form": "Oluşturmak, biçimlendirmek", "Suffer from": "-den muzdarip olmak", "Oppress": "Zulmetmek, ezmek", "Torture": "İşkence etmek", "Maltreat": "Kötü muamele etmek", "Account for": "Oluşturmak (oran); açıklamak, sebebi olmak", "Pose": "Oluşturmak (tehdit, sorun); (soru) sormak", "Constitute": "Oluşturmak, teşkil etmek", "Be marked by": "İle belirginleşmek, tipik özelliği olmak", "Be characterized by": "İle nitelendirilmek, özelliği olmak", "Feature": "Özelliği olmak, içermek; yer vermek", "Figure out": "Çözmek, anlamak, bulmak", "Work out": "Çözmek, hesaplamak; spor yapmak", "Take care of": "İlgilenmek, halletmek", "Settle": "Çözmek, halletmek; yerleşmek", "Come up with": "(Fikir, çözüm) bulmak, ortaya atmak", "Praise": "Övmek", "Acclaim": "Övmek, alkışlamak", "Applaud": "Alkışlamak, takdir etmek", "Compliment": "İltifat etmek, övmek", "Credit": "Takdir etmek, -e atfetmek", "Acknowledge": "Kabul etmek; takdir etmek", "Hail": "Övmek, selamlamak", "Investigate": "Soruşturmak, araştırmak", "Inspect": "Denetlemek, incelemek", "Examine": "İncelemek, muayene etmek", "Scrutinize": "Dikkatle incelemek", "Look into": "İncelemek, araştırmak", "Require": "Gerektirmek", "Necessitate": "Gerektirmek, zorunlu kılmak", "Entail": "Gerektirmek, beraberinde getirmek", "Involve": "Gerektirmek, içermek", "Bring forward": "Gündeme getirmek, öne sürmek; öne almak", "Bring up": "Gündeme getirmek; yetiştirmek", "Voice": "Dile getirmek", "Raise": "Gündeme getirmek; yükseltmek", "Put sth on the agenda": "Gündeme almak", "Predate": "Önce gelmek, daha eski olmak", "Precede": "Önce gelmek, öncesinde olmak", "Pave the way for": "Yolunu açmak, zemin hazırlamak", "Come before": "Önce gelmek", "Do": "Yapmak", "Conduct": "Yürütmek, yapmak (deney, araştırma)", "Carry out": "Yürütmek, gerçekleştirmek", "Perform": "Yapmak, icra etmek, sergilemek", "Execute": "Yürütmek, uygulamak; idam etmek", "Commit": "(Suç) işlemek", "Convey": "İletmek, aktarmak", "Transmit": "İletmek, aktarmak, bulaştırmak", "Pass on": "Aktarmak, iletmek", "Disseminate": "Yaymak", "Spread": "Yaymak, yayılmak", "Succeed": "Ardından gelmek, yerine geçmek", "Follow": "Takip etmek, ardından gelmek", "Associate (with/to)": "İlişkilendirmek", "Link (with/to)": "Bağlamak, ilişkilendirmek", "Relate (with/to)": "İlişkilendirmek", "Connect (with/to)": "Bağlamak, ilişkilendirmek", "Attribute (to)": "-e atfetmek, -e bağlamak", "Bond": "Bağlamak, bağ kurmak", "Refer to": "Atıfta bulunmak, değinmek", "Highlight": "Vurgulamak, altını çizmek", "Emphasize": "Vurgulamak", "Stress": "Vurgulamak", "Underline": "Altını çizmek", "Point out": "Belirtmek, işaret etmek", "Put / lay / place emphasis on": "-e vurgu yapmak", "Attach importance to": "-e önem vermek", "Assert": "İddia etmek, öne sürmek", "Enforce": "Uygulamak, yürürlüğe koymak", "Implement": "Uygulamak, hayata geçirmek", "Apply (to)": "Uygulamak; başvurmak", "Put into practice": "Uygulamaya koymak", "Put into effect": "Yürürlüğe koymak", "Enact": "Yasalaştırmak, yürürlüğe koymak", "Demand": "Talep etmek", "Ask for": "İstemek", "Request": "Rica etmek, talep etmek", "Wish": "Dilemek, istemek", "Desire": "Arzulamak", "Aspire": "Arzulamak, hedeflemek", "Crave": "Çok istemek, can atmak", "Attack": "Saldırmak", "Raid": "Baskın yapmak", "Assault": "Saldırmak", "Strike": "Vurmak, saldırmak", "Hit": "Vurmak", "Illustrate": "Örneklemek, göstermek", "Exemplify": "Örneklemek", "Cite": "Alıntı yapmak, örnek göstermek", "Mention": "Bahsetmek, değinmek", "Speak of": "-den söz etmek", "Protect": "Korumak", "Preserve": "Korumak, muhafaza etmek", "Conserve": "Korumak, muhafaza etmek", "Uphold": "Desteklemek, korumak", "Defend": "Savunmak", "Shield": "Korumak, siper olmak", "Shelter": "Barındırmak, korumak", "Guard": "Korumak, nöbet tutmak", "Safeguard": "Güvence altına almak, korumak", "Magnify": "Büyütmek", "Enlarge": "Büyütmek, genişletmek", "Broaden": "Genişletmek", "Widen": "Genişletmek", "Zoom": "Yakınlaştırmak", "Invade": "İşgal etmek", "Occupy": "İşgal etmek; meşgul etmek", "Annex": "İlhak etmek", "Seize": "Ele geçirmek, el koymak", "Capture": "Ele geçirmek, yakalamak", "Take hold of / take control of": "Ele geçirmek, kontrolü almak", "Fortify": "Takviye etmek, güçlendirmek", "Strengthen": "Güçlendirmek", "Reinforce": "Takviye etmek, pekiştirmek", "Toughen": "Sertleştirmek, güçlendirmek"}};
 
@@ -2072,7 +2188,9 @@ function mergeProg(a,b){
     const x=o[k],y=b[k];
     if(!x){o[k]=y;return}
     const nx=x.c+x.w+(x.fk||0)+(x.fu||0),ny=y.c+y.w+(y.fk||0)+(y.fu||0);
-    if(ny>nx||(ny===nx&&y.s>x.s))o[k]=y;
+    const t=Math.max(x.t||0,y.t||0);
+    if(ny>nx||(ny===nx&&y.s>x.s))o[k]=Object.assign({},y);else o[k]=Object.assign({},x);
+    if(t)o[k].t=t;
   });
   return o;
 }
@@ -3205,11 +3323,26 @@ function genOdd(){
     explain:()=>groupMini(g,three.map(x=>x.w))+groupMini(og,[odd.w]),
     rec:(ok)=>{three.forEach(x=>rec(x,ok,true));rec(odd,ok,true)}};
 }
+// %100 başarı sesleri: basari1.mp3 … basari4.mp3, index.html ile aynı klasörde. Rastgele biri çalar, aynısı üst üste gelmez.
+// Olmayan / bozuk dosya atlanır. Önce doğrudan bağlanır (file:// ile de çalar); sunucuda ayrıca belleğe alınır (çevrimdışı + iOS).
+const winSnds=[1,2,3,4].map(n=>{const f='basari'+n+'.mp3',a=new Audio(f);a.preload='auto';
+  if(location.protocol!=='file:')fetch(f).then(r=>r.ok?r.blob():null).then(b=>{if(b)a.src=URL.createObjectURL(b)}).catch(()=>{});
+  return a});
+let lastWin=null;
+function playWin(){
+  let pool=winSnds.filter(a=>!a.error);
+  if(pool.length>1)pool=pool.filter(a=>a!==lastWin);
+  if(!pool.length)return;
+  winSnds.forEach(a=>a.pause());
+  const a=lastWin=pool[Math.random()*pool.length|0];
+  try{a.currentTime=0}catch(e){}
+  a.play().catch(e=>console.warn('başarı sesi çalınamadı:',e.message));
+}
 function drawQuiz(){
   const k=Q.kind;
   if(!Q.cur){$('#view').innerHTML=`<div class="stage">${emptyState()}</div>`;return}
   if(Q.i>=Q.N){
-    if(!Q._hs){Q._hs=1;histCommit(Q.hm)}
+    if(!Q._hs){Q._hs=1;histCommit(Q.hm);if(!Q.retry&&Q.score===Q.N)playWin()}
     const pct=Math.round(Q.score/Q.N*100);
     const miss=dedupeK(Q.retry?Q.missed.filter(m=>Q.need.has(m.key)):Q.missed);
     const msg=pct>=90?'Mükemmel! 🏆':pct>=70?'Çok iyi gidiyor! 💪':pct>=50?'Fena değil, devam! 👍':'Tekrar zamanı 📚';
@@ -3278,6 +3411,7 @@ function drawBuild(){
   if(!B.cur){$('#view').innerHTML=`<div class="stage">${emptyState()}</div>`;return}
   if(B.i>=BN){
     const pct=Math.round(B.score/BN*100);
+    if(!B._snd){B._snd=1;if(B.score===BN)playWin()}
     $('#view').innerHTML=`<div class="stage"><div class="panel sum"><div class="ring" style="--v:${pct}"><div>${B.score}/${BN}</div></div>
       <h2>${pct>=80?'Gruplar senden sorulur! 🧱':'İyi antrenman!'}</h2><p>${BN} grubun ${B.score} tanesini eksiksiz kurdun</p>
       <div class="row"><button class="big primary" onclick="newBuild();drawBuild()">Yeni tur</button></div></div></div>`;return;
@@ -3348,6 +3482,7 @@ let TPV={id:null,sort:'asc',f:'all'};
 function openTestProg(id){TPV={id,sort:'asc',f:'all'};drawTestProg();const m=$('#progBody');if(m)m.scrollTop=0;const c=m&&m.closest('.pmodal');if(c)c.scrollTop=0}
 function tpSet(k,v){TPV[k]=v;drawTestProg()}
 function drawTestProg(){
+  qrStop();
   const t=tests.find(x=>x.id===TPV.id);if(!t)return drawProg();
   const all=t.groups.flatMap(g=>g.items);
   const st=i=>learnedIt(i)?'l':mast(i)>=1?'w':'n';
@@ -3372,30 +3507,85 @@ function goTest(id){
   S.type=t.type;sel=new Set([id]);S.weak=false;saveS();closeProg();render();
 }
 function studyWeak(){S.type='mix';sel=new Set(tests.map(x=>x.id));S.weak=true;saveS();closeProg();render()}
-async function packProg(){
-  let bytes=new TextEncoder().encode(JSON.stringify({app:'memoria-verbi',v:3,t:Date.now(),P,pins:{keys:[...PINS],lvl:PLVL}})),tag='MV3:';
-  if(window.CompressionStream){
-    try{
-      const z=new Blob([bytes]).stream().pipeThrough(new CompressionStream('gzip'));
-      bytes=new Uint8Array(await new Response(z).arrayBuffer());tag='MV3Z:';
-    }catch(e){}
-  }
-  let t='';
-  for(let i=0;i<bytes.length;i+=8192)t+=String.fromCharCode.apply(null,bytes.subarray(i,i+8192));
-  return tag+btoa(t);
+let _lib=null;
+function loadLib(){
+  if(window.MVLib)return Promise.resolve(window.MVLib);
+  return _lib||(_lib=new Promise((res,rej)=>{
+    const s=document.createElement('script');s.src='mvlib.js';
+    s.onload=()=>window.MVLib?res(window.MVLib):(_lib=null,rej(new Error('lib')));
+    s.onerror=()=>{_lib=null;rej(new Error('lib'))};
+    document.head.appendChild(s);
+  }));
+}
+async function nativeZip(bytes,dec){
+  const z=new Blob([bytes]).stream().pipeThrough(dec?new DecompressionStream('gzip'):new CompressionStream('gzip'));
+  return new Uint8Array(await new Response(z).arrayBuffer());
+}
+async function gz(bytes){
+  let L=null;try{L=await loadLib()}catch(e){}
+  if(L)return L.gzip(bytes);
+  if(window.CompressionStream&&Blob.prototype.stream){try{return await nativeZip(bytes,false)}catch(e){}}
+  return bytes;
+}
+async function gunz(bytes){
+  let L=null;try{L=await loadLib()}catch(e){}
+  if(L)return L.gunzip(bytes);
+  if(window.DecompressionStream&&Blob.prototype.stream)return nativeZip(bytes,true);
+  throw new Error('nozip');
+}
+const b64e=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(t).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'')};
+const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
+function progData(){
+  const Pc={};
+  Object.keys(P).forEach(k=>{const x=P[k];Pc[k]=[x.c||0,x.w||0,x.s||0,x.t||0,x.fk||0,x.fu||0,x.r===undefined?-1:x.r]});
+  return {app:'memoria-verbi',v:5,t:Date.now(),P:Pc,pins:{keys:[...PINS],lvl:PLVL}};
+}
+async function packBytes(){
+  const raw=new TextEncoder().encode(JSON.stringify(progData()));
+  return gz(raw);
+}
+async function packProg(){return 'MV5:'+b64e(await packBytes())}
+function finishUnpack(d){
+  if(!d||!d.P||typeof d.P!=='object')throw new Error('bad');
+  let src=d.P;
+  if(d.v===4||d.v===5){
+    const o={};
+    Object.keys(src).forEach(k=>{const a=src[k];if(!Array.isArray(a))return;
+      const e={c:a[0],w:a[1],s:a[2]};
+      if(d.v===5){if(a[3])e.t=a[3]|0}else if(a[2]>=8)e.t=1;
+      if(a[4])e.fk=a[4];
+      if(a[5])e.fu=a[5];
+      if(a[6]>=0)e.r=a[6];
+      o[k]=e});
+    src=o;
+  }else if(d.v===2)src=fromLabelKeys(src);
+  const pk=d.pins&&Array.isArray(d.pins.keys)?[...new Set(d.pins.keys.map(k=>{k=String(k);return byKey.has(k)?k:k.replace(/ı/g,'i')}))].filter(k=>byKey.has(k)):[];
+  return {P:cleanProg(src),pins:pk,lvl:d.pins&&PIN_LV[d.pins.lvl]?d.pins.lvl:null};
+}
+async function parseBytes(bytes){
+  if(bytes[0]===0x1f&&bytes[1]===0x8b)bytes=await gunz(bytes);
+  let d;try{d=JSON.parse(new TextDecoder().decode(bytes))}catch(e){throw new Error('bad')}
+  return finishUnpack(d);
 }
 async function unpackProg(code){
-  const m=String(code).replace(/\s+/g,'').match(/^(MV[23]Z?):(.+)$/);
+  const s=String(code).replace(/[\u200B-\u200D\uFEFF\s]+/g,'');
+  const m=s.match(/MV[2-5]Z?:([A-Za-z0-9+\/_=-]+)/);
   if(!m)throw new Error('bad');
-  let bytes=Uint8Array.from(atob(m[2]),c=>c.charCodeAt(0));
-  if(m[1].endsWith('Z')){
-    const z=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
-    bytes=new Uint8Array(await new Response(z).arrayBuffer());
+  let b=m[1],last=null;
+  /* sondaya yapışmış fazladan karakterleri (saat, "bitti" gibi) kırparak dene */
+  for(let cut=0;cut<=48&&b.length-cut>8;cut++){
+    try{return await parseBytes(b64d(b.slice(0,b.length-cut)))}
+    catch(e){last=e;if(e&&e.message==='nozip')throw e}
   }
-  const d=JSON.parse(new TextDecoder().decode(bytes));
-  if(!d||!d.P||typeof d.P!=='object')throw new Error('bad');
-  const pk=d.pins&&Array.isArray(d.pins.keys)?[...new Set(d.pins.keys.map(k=>{k=String(k);return byKey.has(k)?k:k.replace(/ı/g,'i')}))].filter(k=>byKey.has(k)):[];
-  return {P:cleanProg(d.v===2?fromLabelKeys(d.P):d.P),pins:pk,lvl:d.pins&&PIN_LV[d.pins.lvl]?d.pins.lvl:null};
+  throw last||new Error('bad');
+}
+function applyProg(u){
+  const before=Object.keys(P).length;
+  P=mergeProg(P,u.P);dirty=true;saveProg(true);
+  if(u.pins.length){if(!PINS.size&&u.lvl)PLVL=u.lvl;u.pins.forEach(k=>PINS.add(k));savePins()}
+  const added=Object.keys(P).length-before;
+  render();drawProg();
+  toast(added>0?`İlerleme eklendi · ${added} yeni kelime kaydı`:'İlerleme birleştirildi')
 }
 function fillTransfer(){packProg().then(c=>{const o=$('#progOut');if(o)o.value=c}).catch(()=>{})}
 function copyProg(){
@@ -3407,13 +3597,112 @@ function copyProg(){
 async function pasteProg(){
   const v=$('#progIn').value;
   if(!v.trim()){toast('Önce kodu yapıştır');return}
-  try{
-    const u=await unpackProg(v);
-    P=mergeProg(P,u.P);dirty=true;saveProg(true);
-    if(u.pins.length){if(!PINS.size&&u.lvl)PLVL=u.lvl;u.pins.forEach(k=>PINS.add(k));savePins()}
-    render();drawProg();toast('İlerleme aktarıldı')
-  }catch(e){toast('Kod okunamadı')}
+  let u;
+  try{u=await unpackProg(v)}
+  catch(e){toast(e&&e.message==='nozip'?'Bu cihaz sıkıştırılmış kodu açamıyor, uygulamayı bir kez internetle açıp güncelle':'Kod okunamadı: eksik ya da bozuk kopyalanmış, baştan sona tekrar kopyala');return}
+  try{applyProg(u)}catch(e){console.error(e);toast('Kod okundu ama eklenirken hata oldu: '+(e&&e.message||e))}
 }
+/* ---------- QR ile aktarım ---------- */
+const QR_CHUNK=420,QR_SPEEDS=[1300,850,550,380];
+let QR={timer:null,stream:null,sess:null,got:null,total:0,frames:null,i:0,sp:1,paused:false,done:false,wl:null};
+function qrStop(clear){
+  if(QR.timer){clearInterval(QR.timer);QR.timer=null}
+  if(QR.stream){QR.stream.getTracks().forEach(t=>t.stop());QR.stream=null}
+  if(QR.wl){try{QR.wl.release()}catch(e){}QR.wl=null}
+  QR.frames=null;QR.got=null;QR.sess=null;
+  if(clear){const b=$('#qrBox');if(b)b.innerHTML=''}
+}
+function qrFrames(bytes){
+  const total=Math.max(1,Math.ceil(bytes.length/QR_CHUNK)),sid=Math.floor(Math.random()*65536),out=[];
+  for(let i=0;i<total;i++){
+    const c=bytes.subarray(i*QR_CHUNK,(i+1)*QR_CHUNK),f=new Uint8Array(7+c.length);
+    f[0]=0xA5;f[1]=sid>>8;f[2]=sid&255;f[3]=i>>8;f[4]=i&255;f[5]=total>>8;f[6]=total&255;f.set(c,7);out.push(f);
+  }
+  return out;
+}
+function qrDraw(cv,u8){
+  let s='';for(let i=0;i<u8.length;i++)s+=String.fromCharCode(u8[i]);
+  const q=window.MVLib.qr(0,'M');q.addData(s,'Byte');q.make();
+  const n=q.getModuleCount(),dpr=Math.min(window.devicePixelRatio||1,3),avail=Math.min(window.innerWidth-70,380);
+  const cell=Math.max(2,Math.floor(avail*dpr/(n+8))),px=cell*(n+8);
+  cv.width=px;cv.height=px;cv.style.width=px/dpr+'px';cv.style.height=px/dpr+'px';
+  const x=cv.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,px,px);x.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++)if(q.isDark(r,c))x.fillRect((c+4)*cell,(r+4)*cell,cell,cell);
+}
+function qrShow(){
+  if(!QR.frames)return;
+  const cv=$('#qrCv');if(!cv)return;
+  qrDraw(cv,QR.frames[QR.i]);
+  const inf=$('#qrInfo');if(inf)inf.textContent=QR.frames.length>1?`Parça ${QR.i+1} / ${QR.frames.length}`:'Tek parça';
+}
+function qrTick(){
+  if(QR.timer){clearInterval(QR.timer);QR.timer=null}
+  if(QR.frames.length<2)return;
+  QR.timer=setInterval(()=>{if(QR.paused||!QR.frames)return;QR.i=(QR.i+1)%QR.frames.length;qrShow()},QR_SPEEDS[QR.sp]);
+}
+async function openQrSend(){
+  qrStop();
+  const box=$('#qrBox');if(!box)return;
+  box.innerHTML='<p class="pnote">QR hazırlanıyor…</p>';
+  try{
+    await loadLib();
+    const bytes=await packBytes();
+    const fr=qrFrames(bytes);
+    if(fr.length>400){box.innerHTML='';toast('İlerleme QR için fazla büyük, yazılı kodu kullan');return}
+    QR.frames=fr;QR.i=0;QR.paused=false;QR.sp=1;
+    box.innerHTML=`<div class="qrwrap"><canvas id="qrCv"></canvas><div class="qrinfo" id="qrInfo"></div>
+      <div class="prow"><button class="mini" id="qrPause" onclick="qrPause()">Duraklat</button><button class="mini" onclick="qrSpeed(-1)">Yavaşlat</button><button class="mini" onclick="qrSpeed(1)">Hızlandır</button><button class="mini" onclick="qrStop(true)">Kapat</button></div>
+      <p class="pnote">Diğer cihazda bu bölümü aç, "QR ile al"a bas ve kamerayı bu ekrana tut. Parçalar sırayla döner, hepsi okununca ilerleme kendiliğinden eklenir. Ekranı açık tut.</p></div>`;
+    qrShow();qrTick();
+    try{if(navigator.wakeLock)QR.wl=await navigator.wakeLock.request('screen')}catch(e){}
+  }catch(e){box.innerHTML='';toast('QR oluşturulamadı, internete bağlanıp tekrar dene')}
+}
+function qrPause(){QR.paused=!QR.paused;const b=$('#qrPause');if(b)b.textContent=QR.paused?'Devam':'Duraklat'}
+function qrSpeed(d){QR.sp=Math.max(0,Math.min(QR_SPEEDS.length-1,QR.sp+d));qrTick();toast(['Çok yavaş','Normal','Hızlı','Çok hızlı'][QR.sp])}
+function qrDots(){
+  const el=$('#qrDots'),inf=$('#qrInfo');if(!el||!QR.got)return;
+  el.innerHTML=Array.from({length:QR.total},(_,i)=>`<i class="${QR.got.has(i)?'on':''}"></i>`).join('');
+  if(inf)inf.textContent=`${QR.got.size} / ${QR.total} parça okundu`;
+}
+async function qrFeed(f){
+  if(QR.done||f[0]!==0xA5||f.length<8)return;
+  const sid=f[1]<<8|f[2],i=f[3]<<8|f[4],total=f[5]<<8|f[6];
+  if(!total||i>=total)return;
+  if(QR.sess!==sid){QR.sess=sid;QR.got=new Map();QR.total=total}
+  if(QR.got.has(i))return;
+  QR.got.set(i,f.slice(7));qrDots();
+  if(QR.got.size<total)return;
+  QR.done=true;
+  let n=0;QR.got.forEach(c=>n+=c.length);
+  const all=new Uint8Array(n);let o=0;
+  for(let k=0;k<total;k++){const c=QR.got.get(k);all.set(c,o);o+=c.length}
+  qrStop(true);
+  let u;try{u=await parseBytes(all)}catch(e){toast('QR verisi okunamadı, tekrar dene');return}
+  try{applyProg(u)}catch(e){console.error(e);toast('Veri okundu ama eklenirken hata oldu: '+(e&&e.message||e))}
+}
+async function openQrScan(){
+  qrStop();
+  const box=$('#qrBox');if(!box)return;
+  if(!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia)){toast('Bu tarayıcıda kamera kullanılamıyor');return}
+  let L;try{L=await loadLib()}catch(e){toast('QR bileşeni yüklenemedi, internete bağlanıp tekrar dene');return}
+  box.innerHTML=`<div class="qrwrap"><video id="qrVid" playsinline muted></video><div class="qrinfo" id="qrInfo">Kamera açılıyor…</div><div class="qrdots" id="qrDots"></div>
+    <div class="prow"><button class="mini" onclick="qrStop(true)">Kapat</button></div>
+    <p class="pnote">Kamerayı diğer cihazdaki dönen QR'a tut. Tüm parçalar okununca ilerleme mevcut ilerlemenin üstüne eklenir.</p></div>`;
+  try{QR.stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1280},height:{ideal:720}},audio:false})}
+  catch(e){box.innerHTML='';toast('Kamera izni verilmedi');return}
+  const v=$('#qrVid');v.srcObject=QR.stream;try{await v.play()}catch(e){}
+  QR.sess=null;QR.got=new Map();QR.total=0;QR.done=false;
+  const inf=$('#qrInfo');if(inf)inf.textContent='QR\'ı kameraya göster';
+  const cv=document.createElement('canvas'),cx=cv.getContext('2d',{willReadFrequently:true});
+  QR.timer=setInterval(()=>{
+    if(!v.videoWidth||QR.done)return;
+    const w=Math.min(v.videoWidth,1000),h=Math.round(v.videoHeight*w/v.videoWidth);
+    cv.width=w;cv.height=h;cx.drawImage(v,0,0,w,h);
+    const r=L.jsQR(cx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});
+    if(r&&r.binaryData&&r.binaryData.length>7)qrFeed(Uint8Array.from(r.binaryData));
+  },110);
+}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)qrStop(true)});
 async function checkUpdate(btn){
   btn.disabled=true;
   try{
@@ -3430,6 +3719,7 @@ function confList(){
     return `<li><div><b>${esc(e.a)}</b><em>${e.n}× yanlış</em></div><span>Anlam grubu <u>${esc(e.c)}</u> · yanlışlıkla ${ws.map(x=>`<s>${esc(x)}</s>`).join(', ')} seçtin</span></li>`}).join('')+'</ul><p class="pnote">Doğru bildikçe listeden kendiliğinden düşer.</p>';
 }
 function drawProg(){
+  qrStop();
   const s=progStats(),N=items.length,pct=N?Math.round(s.learned/N*100):0;
   const attempts=s.c+s.w,acc=attempts?Math.round(s.c/attempts*100)+'%':'-';
   const tile=t=>{
@@ -3456,15 +3746,17 @@ function drawProg(){
     <div class="psec"><h3>En çok karıştırdıkların</h3>${confList()}</div>
     <details class="ptransfer" ontoggle="if(this.open)fillTransfer()">
       <summary>İlerlemeyi başka yere aktar</summary>
-      <p class="pnote">İlerlemeni ve "sık sorulsun" kelimelerini başka bir tarayıcıya ya da uygulamaya taşımak için burada kodu kopyala, diğer yerde bu bölümü açıp kodu yapıştır. Mevcut ilerlemeyle birleşir, hiçbir şey silinmez.</p>
+      <p class="pnote">İlerlemeni ve "sık sorulsun" kelimelerini başka bir tarayıcıya ya da uygulamaya taşımak için burada kodu kopyala, diğer yerde bu bölümü açıp kodu yapıştır. Gelen ilerleme bu cihazdaki ilerlemenin üstüne eklenir: yalnızca diğerinde olan ya da orada daha çok çalışılmış kelimeler güncellenir, hiçbir şey silinmez. QR için de aynısı geçerli.</p>
       <textarea id="progOut" class="ptext" rows="2" readonly onclick="this.select()"></textarea>
       <div class="prow"><button class="mini" onclick="copyProg()">Kodu kopyala</button></div>
-      <textarea id="progIn" class="ptext" rows="2" placeholder="Başka yerden kopyaladığın kodu buraya yapıştır" spellcheck="false"></textarea>
+      <div class="prow"><button class="mini" onclick="openQrSend()">📱 QR ile gönder</button><button class="mini" onclick="openQrScan()">📷 QR ile al</button></div>
+      <div id="qrBox"></div>
+      <textarea id="progIn" class="ptext" rows="2" placeholder="Başka yerden kopyaladığın kodu buraya yapıştır" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"></textarea>
       <div class="prow"><button class="mini" onclick="pasteProg()">Yükle</button></div>
     </details>`;
 }
 function openProg(){drawProg();$('#progModal').hidden=false;document.body.style.overflow='hidden'}
-function closeProg(){$('#progModal').hidden=true;document.body.style.overflow=''}
+function closeProg(){qrStop();$('#progModal').hidden=true;document.body.style.overflow=''}
 const modalOpen=()=>!$('#progModal').hidden||!$('#setModal').hidden||!$('#eggModal').hidden;
 const EGGS=["Kelime candır","May'ler but'a, not'lar but'a!","So that - can","Allah'ını seven çalışsın arkadaşlar","Namaz dinin, bağlaç YDS'nin direğidir"];
 const EGG_MIN=25,EGG_SPAN=35;
