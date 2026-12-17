@@ -3328,8 +3328,11 @@ function genOdd(){
 const winSnds=[1,2,3,4].map(n=>{const f='basari'+n+'.mp3',a=new Audio(f);a.preload='auto';
   if(location.protocol!=='file:')fetch(f).then(r=>r.ok?r.blob():null).then(b=>{if(b)a.src=URL.createObjectURL(b)}).catch(()=>{});
   return a});
-let lastWin=null;
+let lastWin=null,WIN_ON=true;
+try{WIN_ON=localStorage.getItem('ka_winsnd')!=='false'}catch(e){}
+function toggleWinSnd(btn){WIN_ON=!WIN_ON;try{localStorage.setItem('ka_winsnd',WIN_ON)}catch(e){}if(!WIN_ON)winSnds.forEach(a=>a.pause());btn.textContent=WIN_ON?'Açık':'Kapalı'}
 function playWin(){
+  if(!WIN_ON)return;
   let pool=winSnds.filter(a=>!a.error);
   if(pool.length>1)pool=pool.filter(a=>a!==lastWin);
   if(!pool.length)return;
@@ -3811,6 +3814,7 @@ function drawSettings(){
       <div class="srow"><div><b>Aksan</b><small>Otomatik seçim bu aksana göre yapılır.</small></div><span style="display:flex;gap:6px"><button class="mini"${on(VS.accent==='us')} onclick="setAccent('us')">ABD</button><button class="mini"${on(VS.accent==='uk')} onclick="setAccent('uk')">İngiliz</button></span></div>
       <div class="srow"><div><b>Hız</b></div><span style="display:flex;gap:6px"><button class="mini"${on(VS.rate===.75)} onclick="setRate(.75)">Yavaş</button><button class="mini"${on(VS.rate===.92)} onclick="setRate(.92)">Normal</button><button class="mini"${on(VS.rate===1.1)} onclick="setRate(1.1)">Hızlı</button></span></div>
       ${rv.length?`<div class="srow"><div><b>Ses seç</b><small>Otomatik: en doğal ses seçilir. Beğenmezsen buradan değiştir.</small></div><select class="mini" style="max-width:190px;color:var(--text);background:rgba(255,255,255,.06)" onchange="setVoiceName(this.value)"><option value="">Otomatik</option>${rv.map(v=>`<option value="${esc(v.name)}"${VS.name===v.name?' selected':''}>${esc(v.name)} (${esc(v.lang)})</option>`).join('')}</select></div>`:''}`})()}
+    <div class="srow"><div><b>Başarı sesleri</b><small>Testi %100 bitirince çalan sesler.</small></div><button class="mini" onclick="toggleWinSnd(this)">${WIN_ON?'Açık':'Kapalı'}</button></div>
     <div class="srow"><div><b>Sürpriz pencereler</b><small>Test çözerken ara sıra çıkan şaka pencereleri.</small></div><button class="mini" onclick="toggleEgg(this)">${EGG_ON?'Açık':'Kapalı'}</button></div>
     <div class="srow"><div><b>İlerlemeyi sıfırla</b><small>Tüm ilerleme silinir, geri alınamaz.</small></div><button class="mini" onclick="resetProg(this)">Sıfırla</button></div>`;
 }
