@@ -284,7 +284,7 @@ css.textContent=`#pg-bosluk{position:fixed;inset:0;z-index:1000;overflow:auto;ba
 .bq .r{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center}
 .bq h1{font:700 30px var(--disp);margin:20px 0 4px}
 .bq .sub{color:var(--mute);margin:0 0 12px;font-size:14px}
-.bq .fbar{display:flex;gap:8px;margin:6px 0 14px}
+.bq .bqf{display:flex;gap:8px;margin:6px 0 14px}
 .bq select{flex:1;min-width:0;font:600 16px var(--ui);color:var(--text);background:var(--panel2) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239b98b6' stroke-width='2'/%3E%3C/svg%3E") no-repeat right 14px center;border:1px solid var(--line);border-radius:12px;padding:11px 36px 11px 14px;appearance:none;-webkit-appearance:none;cursor:pointer;text-overflow:ellipsis}
 .bq select:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .bq select option{background:#16132a;color:#ece9fb}
@@ -293,9 +293,9 @@ css.textContent=`#pg-bosluk{position:fixed;inset:0;z-index:1000;overflow:auto;ba
 .bq .fpanel{display:grid;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:-6px 0 16px;background:var(--panel2)}
 .bq .fpanel .lb{font-size:12px;color:var(--mute);margin-bottom:6px}
 .bq .fpanel small{display:block;color:var(--mute);font-size:12px;margin-top:6px;line-height:1.4}
-.bq .seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border:1px solid var(--line);border-radius:12px}
-.bq .seg button{border:0;background:transparent;min-height:40px;padding:8px 6px;border-radius:9px;font-size:13px}
-.bq .seg button.on{background:var(--a1);color:#140f24}
+.bq .bqseg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:3px;padding:3px;border:1px solid var(--line);border-radius:12px}
+.bq .bqseg button{border:0;background:transparent;min-height:40px;padding:8px 6px;border-radius:9px;font-size:13px}
+.bq .bqseg button.on{background:var(--a1);color:#140f24}
 .bq .tg{display:flex;align-items:center;gap:14px;justify-content:space-between;cursor:pointer;font-weight:600;font-size:14px;padding-top:12px;border-top:1px solid var(--line)}
 .bq .tg small{font-weight:400}
 .bq .tg input{position:absolute;opacity:0;width:1px;height:1px}
@@ -403,8 +403,8 @@ function draw(){
     const n=Q.filter(q=>(v<0||q.c===v)&&(!st.lv||q.lv===st.lv)).length,acc=v<0?null:catAcc(v);
     return `<option value="${v}"${st.cat===v?' selected':''}>${esc(l)} · ${n} soru${acc&&acc.a>=3?` · %${acc.p}`:''}</option>`}).join('');
   const ex=[st.lv==='k'?'Kolay':st.lv==='z'?'Zor':'',st.m==='mix'?'Karışık':''].filter(Boolean).join(' · ');
-  const seg=(key,list,cur)=>`<div class="seg">${list.map(([l,v])=>`<button data-${key}="${v}" class="${cur===v?'on':''}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
-  const filt=`<div class="fbar"><select data-sel="cat" aria-label="Konu">${opts}</select><button class="gear${fOpen||ex?' on':''}" data-a="filt" aria-expanded="${fOpen}" aria-label="Seviye ve soru seçimi ayarları">⚙${ex?' '+ex:''}</button></div>
+  const seg=(key,list,cur)=>`<div class="bqseg">${list.map(([l,v])=>`<button data-${key}="${v}" class="${cur===v?'on':''}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
+  const filt=`<div class="bqf"><select data-sel="cat" aria-label="Konu">${opts}</select><button class="gear${fOpen||ex?' on':''}" data-a="filt" aria-expanded="${fOpen}" aria-label="Seviye ve soru seçimi ayarları">⚙${ex?' '+ex:''}</button></div>
   ${fOpen?`<div class="fpanel"><div><div class="lb">Seviye</div>${seg('lv',[['Tümü',''],['Kolay','k'],['Zor','z']],st.lv)}<small>Kolay: temel kelime ve kalıplar · Zor: ileri düzey</small></div>
   <label class="tg"><span>🎯 Akıllı seçim<small>${st.m==='smart'?'Yanlışlarını, tekrar zamanı gelenleri, zayıf konu ve kelimelerini öne çıkarır.':'Kapalı: sorular tamamen rastgele gelir.'}</small></span><input type="checkbox" role="switch" data-sel="md"${st.m==='smart'?' checked':''}><i></i></label>${weakBox()}</div>`:''}`;
   let body;
