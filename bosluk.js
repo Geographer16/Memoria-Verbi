@@ -307,7 +307,7 @@ css.textContent=`#pg-bosluk{position:fixed;inset:0;z-index:1000;overflow:auto;ba
 .bq .why{display:inline-block;font:600 12px var(--ui);border:1px solid var(--line);color:var(--mute);border-radius:99px;padding:3px 11px;margin-top:12px}
 .bq .why.bad{color:var(--bad);border-color:var(--bad)}.bq .why.due{color:var(--warn);border-color:var(--warn)}.bq .why.wk{color:#d5c2ff;border-color:var(--a1)}
 .bq .w.wk{border-bottom:2px solid var(--warn);color:#ffdba0}
-.bq .wbox{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin:0 0 16px;background:var(--panel2)}
+.bq .wbox{border-top:1px solid var(--line);padding:12px 0 0}
 .bq .wbox .v{font-weight:700;margin-bottom:8px}.bq .wbox small{display:block;color:var(--mute);font-size:12.5px;margin-top:8px;line-height:1.4}
 .bq .wrow{display:grid;grid-template-columns:70px 1fr 42px;gap:8px;align-items:center;font-size:13px;margin:5px 0}
 .bq .wrow i{height:7px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.bq .wrow b{display:block;height:100%;border-radius:9px}
@@ -317,13 +317,7 @@ css.textContent=`#pg-bosluk{position:fixed;inset:0;z-index:1000;overflow:auto;ba
 .bq .opts button span{line-height:1.45}
 .bq .opts button[data-lg]{font-size:14.5px;font-weight:500;align-items:flex-start}
 .bq .osym{font-size:13px;line-height:1.5;color:var(--mute);border:1px dashed var(--line);border-radius:12px;padding:9px 12px;margin:0 0 14px}.bq .osym a{color:#d5c2ff}
-.bq .dots{display:grid;grid-template-columns:repeat(10,1fr);gap:5px;margin:-8px 0 12px}
-.bq .dots button{min-width:0;height:36px;padding:0;border-radius:9px;font-size:12px;color:var(--mute)}
-.bq .dots button.ok{border-color:var(--ok);color:var(--ok)}.bq .dots button.no{border-color:var(--bad);color:var(--bad)}
-.bq .dots button.cur{background:var(--a1);color:#140f24;border-color:var(--a1)}
-.bq .nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.bq .nav2 button:disabled{opacity:.4}
-.bq .bar{height:4px;background:var(--panel2);border-radius:9px;margin-bottom:16px}
-.bq .bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,#b794ff,#ff7ab6)}
+.bq .nav2{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:18px}.bq .nav2.one{grid-template-columns:1fr}.bq .nav2 button:disabled{opacity:.4}
 .bq .meta{display:flex;justify-content:space-between;color:var(--mute);font-size:13px}
 .bq .qs{font:500 clamp(21px,5vw,28px)/1.45 var(--disp);padding:18px 0 20px}
 .bq .gap{display:inline-block;min-width:3.2em;border-bottom:3px solid #ff7ab6;text-align:center;color:transparent}
@@ -342,12 +336,9 @@ css.textContent=`#pg-bosluk{position:fixed;inset:0;z-index:1000;overflow:auto;ba
 .bq .ex{border-left:3px solid #b794ff;padding:4px 0 4px 14px;margin:0 0 14px;line-height:1.55}
 .bq .ex .v{font-weight:700;margin-bottom:4px}.bq .ex .v.ok{color:var(--ok)}.bq .ex .v.no{color:var(--bad)}
 .bq .ex small{display:block;color:var(--mute);margin-top:6px;font-size:13px}
-.bq button.pri{background:linear-gradient(135deg,#b794ff,#ff7ab6);color:#140f24;border:0;width:100%}
-.bq .sum{text-align:center;padding:24px 0}
-.bq .sum .big{font:700 52px var(--disp)}`;
+.bq button.pri{background:linear-gradient(135deg,#b794ff,#ff7ab6);color:#140f24;border:0;width:100%}`;
 document.head.append(css);
 const page=document.createElement('div');page.id='pg-bosluk';page.className='bq';page.hidden=true;document.body.append(page);
-const N=10;
 let st={r:{},cat:-1,lv:'',m:'smart'};
 try{const o=JSON.parse(localStorage.getItem('mv-bosluk'));if(o&&typeof o==='object'){st.r=o.r||{};if(Number.isInteger(o.cat)&&o.cat<CATS.length)st.cat=o.cat;if(o.lv==='k'||o.lv==='z')st.lv=o.lv;if(o.m==='mix')st.m='mix'}}catch(e){}
 const save=()=>{try{localStorage.setItem('mv-bosluk',JSON.stringify(st))}catch(e){}};
@@ -388,20 +379,20 @@ function why(q){
   if((!r||!cls)&&ce>=.4){tag='Zayıf konu: '+CATS[q.c];cls='wk'}
   return {w,tag,cls,wk};
 }
-let lastIds=new Set();
 const pool=()=>Q.filter(q=>(st.cat<0||q.c===st.cat)&&(!st.lv||q.lv===st.lv));
-function newRound(){
-  const p=pool();if(!p.length){R={q:[],i:0,score:0,miss:[],empty:1};return}
-  let p0=p.filter(q=>!lastIds.has(q.id));if(p0.length<N)p0=p;
-  const W=new Map(p0.map(q=>[q.id,st.m==='mix'?1:why(q).w])),w=q=>W.get(q.id);
-  const picks=[],left=p0.slice();
-  while(picks.length<Math.min(N,p0.length)){
-    let x=Math.random()*left.reduce((a,q)=>a+w(q),0),i=0;
-    for(;i<left.length-1;i++){x-=w(left[i]);if(x<=0)break}
-    picks.push(left.splice(i,1)[0]);
-  }
-  lastIds=new Set(picks.map(q=>q.id));
-  R={q:picks.map(q=>({q,o:q.roman?['I','II','III','IV','V']:shuffle(q.o),y:why(q),a:null})),i:0,score:0,miss:[]};
+// Oturum: R.q = bu oturumda görülen sorular (geri dönülebilir), R.i = şu anki, score/wrong = oturum sayaçları
+function newRound(){R={q:[],i:0,score:0,wrong:0};if(!pool().length){R.empty=1;return}addCard()}
+function addCard(){
+  const p=pool();if(!p.length)return false;
+  const K=Math.min(15,Math.floor(p.length/2)),recent=new Set(R.q.slice(-K).map(c=>c.q.id));
+  let c0=p.filter(q=>!recent.has(q.id));if(!c0.length)c0=p;
+  const W=c0.map(q=>st.m==='mix'?1:why(q).w);
+  let x=Math.random()*W.reduce((a,b)=>a+b,0),k=0;
+  for(;k<c0.length-1;k++){x-=W[k];if(x<=0)break}
+  const q=c0[k];
+  R.q.push({q,o:q.roman?['I','II','III','IV','V']:shuffle(q.o),y:why(q),a:null});
+  if(R.q.length>100)R.q.shift();
+  return true;
 }
 const stats=()=>{const p=pool(),now=Date.now();let n=0,w=0,d=0;p.forEach(q=>{const r=st.r[q.id];if(!r)n++;else if(r.l)w++;else if(r.d<=now)d++});return {t:p.length,n,w,d}};
 function draw(){
@@ -415,30 +406,22 @@ function draw(){
   const seg=(key,list,cur)=>`<div class="seg">${list.map(([l,v])=>`<button data-${key}="${v}" class="${cur===v?'on':''}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
   const filt=`<div class="fbar"><select data-sel="cat" aria-label="Konu">${opts}</select><button class="gear${fOpen||ex?' on':''}" data-a="filt" aria-expanded="${fOpen}" aria-label="Seviye ve soru seçimi ayarları">⚙${ex?' '+ex:''}</button></div>
   ${fOpen?`<div class="fpanel"><div><div class="lb">Seviye</div>${seg('lv',[['Tümü',''],['Kolay','k'],['Zor','z']],st.lv)}<small>Kolay: temel kelime ve kalıplar · Zor: ileri düzey</small></div>
-  <label class="tg"><span>🎯 Akıllı seçim<small>${st.m==='smart'?'Yanlışlarını, tekrar zamanı gelenleri, zayıf konu ve kelimelerini öne çıkarır.':'Kapalı: sorular tamamen rastgele gelir.'}</small></span><input type="checkbox" role="switch" data-sel="md"${st.m==='smart'?' checked':''}><i></i></label></div>`:''}`;
+  <label class="tg"><span>🎯 Akıllı seçim<small>${st.m==='smart'?'Yanlışlarını, tekrar zamanı gelenleri, zayıf konu ve kelimelerini öne çıkarır.':'Kapalı: sorular tamamen rastgele gelir.'}</small></span><input type="checkbox" role="switch" data-sel="md"${st.m==='smart'?' checked':''}><i></i></label>${weakBox()}</div>`:''}`;
   let body;
   if(R.empty){body='<p class="sub">Bu seviye ve kategoride soru yok. Başka bir seçim yap.</p>'}
-  else if(R.i>=R.q.length){
-    const pct=Math.round(R.score/R.q.length*100);
-    body=`<div class="sum"><div class="big">${R.score}/${R.q.length}</div><h2>${pct>=90?'Mükemmel! 🏆':pct>=70?'Çok iyi! 💪':pct>=50?'Fena değil 👍':'Tekrar zamanı 📚'}</h2></div>
-    ${R.miss.length?`<div class="ex"><div class="v no">Kaçırdıkların</div>${R.miss.map(m=>`<div style="margin-bottom:8px">${m.q.body.includes('----')?(()=>{const t=m.q.o[0].includes(' / ')&&m.q.body.split('----').length===3?m.q.o[0].split(' / '):[m.q.o[0]];let j=0;return esc(plain(m.q)).replace(/----/g,()=>'<b>'+esc(t[Math.min(j++,t.length-1)])+'</b>')})():esc(plain(m.q).slice(0,140))+'… → <b>'+esc(m.q.o[0].slice(0,90))+'</b>'}<small>${esc(m.q.tr)}</small></div>`).join('')}</div>`:''}
-    ${weakBox()}
-    <div class="nav2"><button data-a="review">← Sorulara dön</button><button class="pri" data-a="again" style="margin:0">Yeni tur</button></div>`;
-  }else{
-    const c=R.q[R.i],q=c.q,a=c.a,done=R.q.filter(x=>x.a!=null).length;
+  else{
+    const c=R.q[R.i],q=c.q,a=c.a;
     // İki boşluklu sorularda ("by / into") her boşluğa kendi parçası yazılır
     const pp=q.body.split('----'),two=pp.length===3&&q.o[0].includes(' / ');
     const part=(s,j)=>two?s.split(' / ')[j]||s:s;
     const gapAt=j=>a==null?'<span class="gap">____</span>':`<span class="gap ${a===q.o[0]?'f':'x'}">${esc(part(a,j))}</span>${a!==q.o[0]?` <span class="gap f">${esc(part(q.o[0],j))}</span>`:''}`;
-    body=`<div class="meta"><span>Soru ${R.i+1} / ${R.q.length}</span><span>Puan ${R.score}</span></div>
-    <div class="bar"><i style="width:${done/R.q.length*100}%"></i></div>
-    <div class="dots">${R.q.map((x,j)=>`<button data-go="${j}" class="${j===R.i?'cur ':''}${x.a==null?'':x.a===x.q.o[0]?'ok':'no'}" aria-label="Soru ${j+1}">${j+1}</button>`).join('')}</div>
+    body=`<div class="meta"><span>Bu oturum</span><span><b style="color:var(--ok)">✓ ${R.score}</b> · <b style="color:var(--bad)">✗ ${R.wrong}</b></span></div>
     ${st.m==='smart'&&c.y&&c.y.tag?`<span class="why ${c.y.cls}">${c.y.cls==='bad'?'⚠ ':c.y.cls==='due'?'↻ ':c.y.cls==='wk'?'🎯 ':'✨ '}${esc(c.y.tag)}</span>`:''}
     ${q.ins?`<div class="ins">${esc(q.ins)}</div>`:''}<div class="qs${q.body.length>200?' long':''}" lang="${q.tr2en?'tr':'en'}">${(q.tr2en?esc(q.body):pp.map((s,j)=>wrap(s)+(j<pp.length-1?gapAt(j):'')).join('')).replace(/\s*¶\s*/g,'<br>')}</div>
     ${q.tr2en?'':`<div class="tip" aria-live="polite">${R.tip?`<b>${esc(R.tip)}</b> = ${esc(gloss(R.tip))}`:'<span>Kelimeye dokununca anlamı çıkar.</span>'}</div>`}
     <div class="opts">${c.o.map((o,k)=>`<button data-o="${k}"${o.length>70?' data-lg':''} ${a!=null?'disabled':''} class="${a!=null?(o===q.o[0]?'good':o===a?'badc':'dim'):''}"><b>${k+1}</b><span>${esc(o)}${a!=null&&!q.roman&&!q.ins&&gloss(o)?`<small>${esc(gloss(o))}</small>`:''}</span></button>`).join('')}</div>
-    ${a!=null?`<div class="ex"><div class="v ${a===q.o[0]?'ok':'no'}">${a===q.o[0]?'✓ Doğru!':'✗ Doğru cevap: '+esc(q.o[0])}</div>${esc(q.tr)}<small>💡 ${esc(q.n)}</small></div><button class="pri" data-a="next">${R.i+1>=R.q.length?(done===R.q.length?'Sonucu gör':'Boş kalan soruya git'):'Sonraki'} →</button>`:''}
-    <div class="nav2"><button data-a="prev" ${R.i===0?'disabled':''}>← Önceki</button><button data-a="next">${R.i+1>=R.q.length?(done===R.q.length?'Sonuç':'Boş soruya git'):'Sonraki'} →</button></div>`;
+    ${a!=null?`<div class="ex"><div class="v ${a===q.o[0]?'ok':'no'}">${a===q.o[0]?'✓ Doğru!':'✗ Doğru cevap: '+esc(q.o[0])}</div>${esc(q.tr)}<small>💡 ${esc(q.n)}</small></div><button class="pri" data-a="next">Sonraki →</button>`:''}
+    <div class="nav2${a!=null?' one':''}"><button data-a="prev" ${R.i===0?'disabled':''}>← Önceki</button>${a==null?'<button data-a="next">Atla →</button>':''}</div>`;
   }
   page.innerHTML=`<div class="r"><button data-a="home">← Geri</button><span class="sub" style="margin:0">Yeni ${s.n} · Yanlış ${s.w} · Tekrar ${s.d} · Toplam ${s.t}</span></div>
   <h1>Soru Çöz</h1>${filt}${body}`;
@@ -448,23 +431,22 @@ function weakBox(){
   const rows=CATS.map((c,i)=>({c,...catAcc(i)})).filter(x=>x.a>=3).sort((x,y)=>x.p-y.p);
   if(!rows.length)return '';
   const wq=Q.filter(q=>st.r[q.id]&&st.r[q.id].l).length;
-  return `<div class="wbox"><div class="v">🎯 Zayıf noktaların</div>${rows.slice(0,4).map(x=>`<div class="wrow"><span>${esc(cap(x.c))}</span><i><b style="width:${x.p}%" class="${x.p<60?'lo':x.p<80?'mid':'hi'}"></b></i><em>%${x.p}</em></div>`).join('')}<small>${wq?`Tekrar bekleyen yanlış soru: <b>${wq}</b>. `:''}Akıllı seçim bunları ve ana uygulamada zayıf işaretli kelimelerini öne çıkarır.</small></div>`;
+  return `<div class="wbox"><div class="v">🎯 Zayıf noktaların</div>${rows.slice(0,4).map(x=>`<div class="wrow"><span>${esc(cap(x.c))}</span><i><b style="width:${x.p}%" class="${x.p<60?'lo':x.p<80?'mid':'hi'}"></b></i><em>%${x.p}</em></div>`).join('')}<small>${wq?`Tekrar bekleyen yanlış soru: <b>${wq}</b>. `:''}Akıllı seçim bunları öne çıkarır.</small></div>`;
 }
 function pickAns(k){
-  if(!R||R.i>=R.q.length)return;
+  if(!R||R.empty||!R.q[R.i])return;
   const c=R.q[R.i];if(c.a!=null||k<0||k>=c.o.length)return;
   c.a=c.o[k];const ok=c.a===c.q.o[0];
-  if(ok)R.score++;else R.miss.push(c);
+  if(ok)R.score++;else R.wrong++;
   const now=Date.now(),r=st.r[c.q.id]||{c:0,w:0,s:0,l:0};
   if(ok){r.c++;r.s=Math.min(STEP.length-1,(r.l?0:r.s)+1);r.l=0;r.d=now+STEP[r.s]*DAY}
   else{r.w++;r.s=0;r.l=1;r.d=now}
   r.t=now;st.r[c.q.id]=r;save();
-  if(R.q.every(x=>x.a!=null)&&R.score===R.q.length&&!R.done){R.done=1;try{if(typeof playWin==='function')playWin()}catch(e){}}
   draw();
 }
-function go(i){if(!R||R.empty)return;R.i=Math.max(0,Math.min(R.q.length,i));R.tip=null;draw();page.scrollTo(0,0)}
-// Sonraki: son sorudan sonra hepsi cevaplıysa sonuç, değilse ilk boş soru
-function next(){if(!R||R.empty||R.i>=R.q.length)return;if(R.i+1<R.q.length)return go(R.i+1);const u=R.q.findIndex(x=>x.a==null);go(u<0?R.q.length:u)}
+function go(i){if(!R||R.empty)return;R.i=Math.max(0,Math.min(R.q.length-1,i));R.tip=null;draw();page.scrollTo(0,0)}
+// Sonraki: geçmişte ilerdeysek oraya, değilse akıllı seçimle yeni soru
+function next(){if(!R||R.empty)return;if(R.i+1>=R.q.length&&!addCard())return;go(R.i+1)}
 function prev(){if(R&&R.i>0)go(R.i-1)}
 page.addEventListener('click',e=>{
   const t=e.target,wd=t.closest('.w');
@@ -474,12 +456,9 @@ page.addEventListener('click',e=>{
   const md=t.closest('[data-md]');if(md){st.m=md.dataset.md;save();R=null;draw();return}
   const lv=t.closest('[data-lv]');if(lv){st.lv=lv.dataset.lv;save();R=null;draw();return}
   if(o){pickAns(+o.dataset.o);return}
-  const gt=t.closest('[data-go]');if(gt){go(+gt.dataset.go);return}
   if(a==='home')history.back();
   if(a==='next')next();
   if(a==='prev')prev();
-  if(a==='review')go(R.q.length-1);
-  if(a==='again'){R=null;draw();page.scrollTo(0,0)}
 });
 page.addEventListener('change',e=>{
   const s=e.target.dataset.sel;

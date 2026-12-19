@@ -120,9 +120,6 @@ button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .search input{width:100%;font-size:16px;padding:12px 14px 12px 40px;border-radius:12px;border:1px solid var(--line);background:rgba(0,0,0,.25);color:var(--text);font:inherit;outline:none}
 .search input:focus{border-color:color-mix(in srgb,var(--a1) 70%,transparent)}
 .search::before{content:"⌕";position:absolute;left:14px;top:50%;transform:translateY(-52%);color:var(--mute);font-size:20px}
-.toggles{display:flex;gap:6px}
-.tg{padding:10px 13px;border-radius:12px;border:1px solid var(--line);font-size:13px;font-weight:700;color:var(--mute);background:rgba(0,0,0,.2)}
-.tg.on{color:#140f24;background:var(--warn);border-color:var(--warn)}
 .th{display:flex;align-items:center;gap:10px;font-family:var(--disp);font-weight:700;font-size:21px;margin:26px 0 12px;letter-spacing:-.01em}
 .th:first-child{margin-top:4px}
 .tbadge{font-family:var(--ui);font-size:10px;font-weight:800;letter-spacing:.12em;padding:4px 7px;border-radius:7px;background:#b794ff33;color:#d5c2ff}
@@ -352,8 +349,6 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
   .tab .f{display:none}.tab .s{display:block}
   .tab.on{box-shadow:none;background:color-mix(in srgb,var(--a1) 22%,transparent)}
   .toolbar{margin:0 -12px 10px;padding-left:12px;padding-right:12px}
-  .toggles{width:100%}
-  .tg{flex:1;padding:10px 6px;font-size:12.5px}
   .legend{gap:10px;font-size:11px}
   .th{font-size:18px;margin:20px 0 10px}
   .ggrid{grid-template-columns:1fr;gap:10px}
@@ -489,11 +484,7 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
 .top .brand h1{min-width:0}
 @media(max-width:360px){.top .brand{gap:8px}.top .brand h1{font-size:18px}.bchips{gap:6px}.bstreak{font-size:12px}}
 .bstreak{font:800 13px var(--ui);color:var(--text,#ece9fb);white-space:nowrap}
-.bstreak small{font-weight:600;color:var(--mute)}
-.bstreak .s{display:none}
-@media(max-width:400px){.bstreak .l{display:none}.bstreak .s{display:inline}}
 .gstep{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:rgba(255,255,255,.04)}
-.gstep.on{border-color:var(--a1)}
 .gstep button{width:38px;height:36px;font:800 17px var(--ui);color:var(--text,#ece9fb);background:transparent;border:0;cursor:pointer}
 .gstep button:disabled{opacity:.35}
 .gstep input{width:58px;height:36px;text-align:center;font:800 16px var(--ui);color:var(--text,#ece9fb);background:transparent;border:0;border-left:1px solid var(--line);border-right:1px solid var(--line);-moz-appearance:textfield;appearance:textfield}
@@ -2326,9 +2317,8 @@ function rec(it,ok,soft,card){
 }
 // ---- Günlük hedef: bugün cevaplanan soru sayısı ----
 const dayKey=d=>{d=d||new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
-const GOALS=[10,20,30,50];
 const GMIN=1,GMAX=999,okGoal=g=>Number.isInteger(g)&&g>=GMIN&&g<=GMAX;
-let DY=(()=>{const d=LS.get('ka_daily',null);return {goal:d&&okGoal(d.goal)?d.goal:20,days:d&&d.days&&typeof d.days==='object'?d.days:{}}})();
+let DY=(()=>{const d=LS.get('ka_daily',null);return {goal:d&&okGoal(d.goal)?d.goal:50,days:d&&d.days&&typeof d.days==='object'?d.days:{}}})();
 function saveDY(){const ks=Object.keys(DY.days).sort();while(ks.length>120)delete DY.days[ks.shift()];LS.set('ka_daily',DY)}
 const todayN=()=>DY.days[dayKey()]||0;
 function dayStreak(){let n=0;const d=new Date();if((DY.days[dayKey(d)]||0)<DY.goal)d.setDate(d.getDate()-1);while((DY.days[dayKey(d)]||0)>=DY.goal){n++;d.setDate(d.getDate()-1)}return n}
@@ -2581,7 +2571,7 @@ function drawStats(){
   // Günlük hedef: başlık yazısı soldan sağa yeşille dolar
   const bt=$('#brandT');
   if(bt){bt.style.setProperty('--p',pc+'%');bt.classList.toggle('done',dn);bt.setAttribute('aria-valuenow',tn);bt.setAttribute('aria-valuemax',DY.goal);bt.setAttribute('aria-valuetext',`Bugün ${tn} / ${DY.goal}`);bt.title=`Bugün ${tn} / ${DY.goal} · hedefi değiştirmek için dokun`}
-  const bs=$('#bstreak');if(bs){bs.innerHTML=`🔥 ${streak}<small class="l"> · en iyi ${best}</small><small class="s"> 🏆${best}</small>`;bs.title=`Seri: ${streak} · en iyi: ${best}`;bs.setAttribute('aria-label',`Seri ${streak}, en iyi ${best}`)}
+  const bs=$('#bstreak');if(bs){bs.innerHTML=`🔥 ${streak}`;bs.title=`Seri: ${streak} · en iyi: ${best}`;bs.setAttribute('aria-label',`Seri ${streak}, en iyi ${best}`)}
   $('#stats').innerHTML=`
     <button class="stat progbtn" onclick="openProg()" aria-label="İlerleme"><b>${learned}<small style="font-size:12px;color:var(--mute)"> / ${items.length}</small></b><span>Öğrenilen ›</span></button>`;
 }
@@ -3003,16 +2993,13 @@ function emptyState(){
 }
 
 function viewList(){
+  S.hideTr=S.hideEn=false; // gizleme seçenekleri kaldırıldı; eskiden açık bırakılmışsa kapat
   $('#view').innerHTML=`
   <div class="toolbar">
     <div class="search"><input id="q" placeholder="Kelime veya Türkçe anlam ara…" value="${esc(S.search||'')}" oninput="S.search=this.value;drawList()"></div>
-    <div class="toggles">
-      <button class="tg ${S.hideTr?'on':''}" onclick="S.hideTr=!S.hideTr;saveS();this.classList.toggle('on');drawList()">Türkçeyi gizle</button>
-      <button class="tg ${S.hideEn?'on':''}" onclick="S.hideEn=!S.hideEn;saveS();this.classList.toggle('on');drawList()">İngilizceyi gizle</button>
-    </div>
   </div>
   <div id="pinbox"></div>
-  <div class="legend"><span><i></i>Yeni</span><span><i style="background:var(--warn)"></i>Çalışılıyor (1–7)</span><span><i style="background:var(--ok)"></i>Öğrenildi (8+ / 10, en az 1 test doğrusu)</span><span>Kartlar en fazla 2 puan kazandırır</span><span><b style="color:var(--warn)">*</b> Kitapta yıldızlı</span><span>🔊 Kelimeye tıkla → telaffuz</span><span><b style="color:var(--warn)">★</b> Kelimeye basılı tut → sık sorulsun</span></div>
+  <div class="legend"><span><i></i>Yeni</span><span><i style="background:var(--warn)"></i>Çalışılıyor</span><span><i style="background:var(--ok)"></i>Öğrenildi</span><span>🔊 Kelimeye tıkla → telaffuz</span><span><b style="color:var(--warn)">★</b> Kelimeye basılı tut → sık sorulsun</span></div>
   <div id="lres"></div>`;
   drawPinBox();drawList();
 }
@@ -3854,13 +3841,11 @@ function drawProg(){
   $('#progBody').innerHTML=`
     <div class="phead"><h2>📊 İlerleme</h2><button class="pclose" onclick="closeProg()" aria-label="Kapat">✕</button></div>
     <div class="psec" style="margin-top:6px"><h3>Günlük hedef</h3>
-      <div class="prow" style="margin-top:0;align-items:center">${GOALS.map(g=>`<button class="mini ${DY.goal===g?'on':''}" onclick="setGoal(${g})">${g}</button>`).join('')}
-        <span class="gstep${GOALS.includes(DY.goal)?'':' on'}"><button onclick="setGoal(DY.goal-(DY.goal>20?5:1))" aria-label="Azalt" ${DY.goal<=GMIN?'disabled':''}>−</button><input id="goalIn" type="number" inputmode="numeric" min="${GMIN}" max="${GMAX}" value="${DY.goal}" aria-label="Özel günlük hedef" onchange="setGoal(this.value)" onkeydown="if(event.key==='Enter')this.blur()"><button onclick="setGoal(DY.goal+(DY.goal>=20?5:1))" aria-label="Artır" ${DY.goal>=GMAX?'disabled':''}>+</button></span>
+      <div class="prow" style="margin-top:0;align-items:center"><span class="gstep"><button onclick="setGoal(DY.goal-(DY.goal>20?5:1))" aria-label="Azalt" ${DY.goal<=GMIN?'disabled':''}>−</button><input id="goalIn" type="number" inputmode="numeric" min="${GMIN}" max="${GMAX}" value="${DY.goal}" aria-label="Özel günlük hedef" onchange="setGoal(this.value)" onkeydown="if(event.key==='Enter')this.blur()"><button onclick="setGoal(DY.goal+(DY.goal>=20?5:1))" aria-label="Artır" ${DY.goal>=GMAX?'disabled':''}>+</button></span>
         <span class="pnote" style="margin:0 0 0 4px;flex-basis:100%">Bugün <b>${todayN()}</b> / ${DY.goal}${dayStreak()?` · 🗓 ${dayStreak()} gün üst üste`:''}</span></div></div>
     <div class="pbig">
       <div class="pring" style="background:conic-gradient(var(--ok) ${pct*3.6}deg,rgba(255,255,255,.08) 0)"><div>%${pct}</div></div>
-      <div class="pnums"><b>${s.learned.toLocaleString('tr-TR')}</b> <span style="color:var(--mute)">/ ${N.toLocaleString('tr-TR')} kelime öğrenildi</span>
-        <small>Öğrenildi sayılması için: kelimenin puanı en az ${LEARN}/${MAXS} olmalı ve testlerde en az bir kez doğru bilinmeli. Kartlarda "bildim" demek tek başına yetmez.</small></div>
+      <div class="pnums"><b>${s.learned.toLocaleString('tr-TR')}</b> <span style="color:var(--mute)">/ ${N.toLocaleString('tr-TR')} kelime öğrenildi</span></div>
     </div>
     <div class="pstack"><i class="a" style="width:${s.learned/N*100}%"></i><i class="b" style="width:${s.learning/N*100}%"></i></div>
     <div class="plegend"><span><em style="background:var(--ok)"></em><b>${s.learned}</b> öğrenildi</span><span><em style="background:var(--warn)"></em><b>${s.learning}</b> çalışılıyor</span><span><em style="background:rgba(255,255,255,.2)"></em><b>${s.fresh}</b> yeni</span></div>
