@@ -1985,7 +1985,7 @@ const RAW = `
 [p21]ARPA|Barley
 #ch 4 Quantity & Proportion
 [p1]%100 - TAMAMI|All=Hepsi, tümü;Hundred percent=Yüzde yüz;The whole=Bütünü, tamamı;The entire=Tamamı, bütün;Every=Her;Any=Herhangi bir, her (olumlu cümlede)
-[p2]ÇOĞUNLUK - YÜKSEK ORAN|The (overwhelming) majority of=(ezici) çoğunluğu;The largest percentage of=En büyük yüzdesi;As many as=... kadar çok (as many as 80%: %80 gibi yüksek bir oran);The highest proportion of=En yüksek oranı
+[p2]ÇOĞUNLUK - YÜKSEK ORAN|Majority=Çoğunluk;The (overwhelming) majority of=(ezici) çoğunluğu;The largest percentage of=En büyük yüzdesi;As many as=... kadar çok (as many as 80%: %80 gibi yüksek bir oran);The highest proportion of=En yüksek oranı
 [p3]AZINLIK - DÜŞÜK ORAN|The minority of=Azınlığı;The smallest percentage of=En küçük yüzdesi;The fewest=En az (sayılabilir);The lowest percentage of=En düşük yüzdesi;A fraction of=Küçük bir kısmı
 [p4]%0 - HİÇBİRİ|Zero percent=Yüzde sıfır;None=Hiçbiri;Not a single=Tek bir ... bile değil;No=Hiç (no + isim);No one=Hiç kimse;Nothing=Hiçbir şey
 [p5]EŞİT SAYI - ORAN|An (almost) equal number of=(neredeyse) eşit sayıda;(Exactly) the same number of=(tam olarak) aynı sayıda;An identical amount of=Özdeş miktarda, aynı miktarda;Similar amounts of=Benzer miktarlarda
@@ -1996,23 +1996,33 @@ const RAW = `
 [p6e]%25 · AZINLIK|Twenty-five percent=Yüzde yirmi beş;A quarter=Dörtte bir, çeyrek (a/one quarter);A fourth=Dörtte bir (a/one fourth)
 [p6f]%20 · AZINLIK|Twenty percent=Yüzde yirmi;A fifth=Beşte bir (a/one fifth);One out of five=Beşte bir (her beş kişiden biri)
 [p6g]%10 · AZINLIK|Ten percent=Yüzde on;A tenth=Onda bir (a/one tenth);One out of ten=Onda bir (her on kişiden biri)
-[q1]AZ - YETERSİZ · KIT - DÜŞÜK MİKTAR|A bit=Biraz;A few=Birkaç (sayılabilir);A little=Biraz (sayılamaz);Meagre=Kıt, yetersiz, cüzi;Scant=Kıt, az;Scarce=Kıt, az bulunur;Sparse=Seyrek, dağınık;Rare=Nadir, seyrek;Poor=Zayıf, yetersiz;Slim=Zayıf, düşük (slim chance: düşük ihtimal)
-[q1b]AZ - YETERSİZ · SINIRLI|Inadequate=Yetersiz;Insufficient=Yetersiz, eksik;Limited=Sınırlı;Restricted=Kısıtlı, sınırlı
-[q1c]AZ - YETERSİZ · KÜÇÜK - ÖNEMSİZ|Minor=Küçük, önemsiz;Negligible=Önemsiz, göz ardı edilebilir;Slight=Hafif, küçük;Small=Küçük;Subtle=İnce, belli belirsiz;Tiny=Minicik
-[q2]SADECE - YALNIZCA (ZARF)|Just=Sadece, yalnızca;Merely=Sadece, yalnızca;Only=Sadece;Solely=Yalnızca, tek başına;Simply=Sadece, basitçe;Purely=Tamamen, yalnızca;Barely*=Zar zor, ancak, neredeyse hiç
-[q3]ORTA - ILIMLI|Average=Ortalama;Fair=Makul, epey;Moderate=Orta, ılımlı;Modest=Mütevazı, ölçülü;Mild=Hafif, ılıman;Reasonable=Makul, uygun;Usual=Olağan, her zamanki;Normal=Normal, olağan
-[q3b]BİRKAÇ - ÇEŞİTLİ (BELİRSİZ SAYI)|A number of=Bir dizi, birçok;Diverse=Çeşitli, farklı;Several=Birkaç, birçok;Some*=Bazı, biraz;Various=Çeşitli
-[q4]YAKLAŞIK|About=Yaklaşık;Almost=Neredeyse;Approximately=Yaklaşık olarak;Around=Civarında, yaklaşık;More or less=Aşağı yukarı;Nearly=Neredeyse;Some*=Yaklaşık (some 50 people: 50 kadar kişi);Virtually=Neredeyse, hemen hemen
-[q5]FAZLA - ÇOK · SAYISIZ - ÇOĞUNLUK (BÜYÜK SAYI)|A large number of=Çok sayıda;Numerous=Çok sayıda;Innumerable=Sayısız;Incalculable=Hesaplanamaz, sayısız;Majority=Çoğunluk;Mass=Kitle, büyük miktar, toplu;Overwhelming=Ezici, çok büyük
-[q5b]FAZLA - ÇOK · BOL - GENİŞ - YAYGIN|Abundant=Bol;Ample=Bol, yeterinden fazla;Plenty=Bol, çok;Plentiful=Bol;Comprehensive=Kapsamlı;Extensive=Geniş, kapsamlı;Excessive=Aşırı;Profound=Derin, büyük;Vast=Engin, çok büyük
-[q6]GENİŞ ÇAPTA - ÖNEMLİ ÖLÇÜDE - ÇARPICI|Broadly=Genel olarak, geniş ölçüde;Chiefly=Başlıca, esas olarak;Considerably=Önemli ölçüde, epeyce;Dramatically=Çarpıcı biçimde;Drastically=Şiddetli biçimde, köklü olarak;Fundamentally=Temelden, esasen;Handsomely=Bolca, cömertçe;Noticeably=Gözle görülür biçimde
-[q7]AŞIRI - HADDİNDEN FAZLA|Astronomic=Astronomik, aşırı yüksek;Beyond=Ötesinde, aşan;Exaggerated=Abartılı;Excessive=Aşırı;Extreme=Aşırı, uç;Too=Fazla, çok;Hyper=Aşırı (hyper-);Redundant=Gereksiz, fazla;Outrageous=Fahiş, aşırı
-[q7b]AŞIRI · SERT - KESKİN - ÇARPICI (ARTIŞ / DEĞİŞİM)|Steep=Dik, sert (steep rise: sert artış);Sharp=Keskin, ani;Violent=Şiddetli;Radical=Köklü, radikal;Extensive=Geniş çaplı
-[q8]MİKTAR ANLAMI VEREN SÖZCÜKLER|Amount=Miktar;Deal=Miktar (a great deal of: çok miktarda);Dose=Doz;Figure=Rakam, sayı;Measure=Ölçü, miktar;Portion=Kısım, pay, porsiyon;Proportion=Oran;Quantity=Miktar, nicelik;Range=Aralık, yelpaze;Rate=Oran, hız;Sum=Toplam, meblağ;Volume=Hacim, miktar
+[q1]AZ - YETERSİZ · KIT - DÜŞÜK MİKTAR|A bit=Biraz;A few=Birkaç (sayılabilir);A little=Biraz (sayılamaz);Meagre=Kıt, yetersiz, cüzi;Scant=Kıt, az;Scarce=Kıt, az bulunur;Sparse=Seyrek, dağınık;Poor=Zayıf, yetersiz;Slim=Zayıf, düşük (slim chance: düşük ihtimal)
+[q1b]AZ - YETERSİZ · SINIRLI|Limited=Sınırlı;Restricted=Kısıtlı, sınırlı
+[q1c]AZ - YETERSİZ · KÜÇÜK - ÖNEMSİZ|Minor=Küçük, önemsiz;Negligible=Önemsiz, göz ardı edilebilir;Slight=Hafif, küçük;Small=Küçük;Tiny=Minicik
+[q2]SADECE - YALNIZCA (ZARF)|Just=Sadece, yalnızca;Merely=Sadece, yalnızca;Only=Sadece;Solely=Yalnızca, tek başına;Simply=Sadece, basitçe;Purely=Tamamen, yalnızca
+[q3]ORTA · ILIMLI - MAKUL|Moderate=Orta, ılımlı;Modest=Mütevazı, ölçülü;Mild=Hafif, ılıman;Reasonable=Makul, uygun;Fair=Makul, epey
+[q3c]ORTA · OLAĞAN - ORTALAMA|Average=Ortalama, olağan;Usual=Olağan, her zamanki;Normal=Normal, olağan
+[q3b]BİRKAÇ (BELİRSİZ SAYI)|A number of=Bir dizi, birçok;Several=Birkaç, birçok;Some*=Bazı, birkaç;Various=Çeşitli, birçok
+[q3d]ÇEŞİTLİ - FARKLI|Diverse=Çeşitli, farklı;Various=Çeşitli
+[q4]YAKLAŞIK|About=Yaklaşık;Approximately=Yaklaşık olarak;Around=Civarında, yaklaşık;More or less=Aşağı yukarı;Some*=Yaklaşık (some 50 people: 50 kadar kişi)
+[q4b]NEREDEYSE (YAKLAŞIK)|Almost=Neredeyse;Nearly=Neredeyse;Virtually=Neredeyse, hemen hemen
+[q5]FAZLA - ÇOK · ÇOK SAYIDA - SAYISIZ (BÜYÜK SAYI)|A large number of=Çok sayıda;Numerous=Çok sayıda;Innumerable=Sayısız;Incalculable=Hesaplanamaz, sayısız
+[q5b]FAZLA - ÇOK · BOL|Abundant=Bol;Ample=Bol, yeterinden fazla;Plenty=Bol, çok;Plentiful=Bol
+[q5c]FAZLA - ÇOK · GENİŞ - KAPSAMLI - YAYGIN|Comprehensive=Kapsamlı;Extensive=Geniş, kapsamlı
+[q5d]FAZLA - ÇOK · ÇOK BÜYÜK - ENGİN|Vast=Engin, çok büyük;Overwhelming=Ezici, çok büyük;Profound=Derin, büyük;Mass=Kitlesel, büyük çaplı
+[q6]ÖNEMLİ ÖLÇÜDE - ÇARPICI (ZARF)|Considerably=Önemli ölçüde, epeyce;Dramatically=Çarpıcı biçimde;Drastically=Şiddetli biçimde, köklü olarak;Fundamentally=Temelden, köklü olarak;Noticeably=Gözle görülür biçimde;Handsomely=Bolca, önemli ölçüde
+[q7]AŞIRI - HADDİNDEN FAZLA|Astronomic=Astronomik, aşırı yüksek;Exaggerated=Abartılı;Excessive=Aşırı;Extreme=Aşırı, uç;Too=Fazla, çok;Hyper=Aşırı (hyper-);Redundant=Gereksiz, fazla;Outrageous=Fahiş, aşırı
+[q7b]AŞIRI · SERT - KESKİN - ÇARPICI (ARTIŞ / DEĞİŞİM)|Steep=Dik, sert (steep rise: sert artış);Sharp=Keskin, ani;Violent=Şiddetli;Radical=Köklü, radikal
+[q8]MİKTAR|Amount=Miktar;Quantity=Miktar, nicelik;Volume=Hacim, miktar;Sum=Toplam, meblağ;Deal=Miktar (a great deal of: çok miktarda);Measure=Ölçü, miktar (a measure of: bir miktar)
+[q8b]ORAN|Proportion=Oran;Rate=Oran
+[q8c]KISIM - PAY (ORAN)|Portion=Kısım, pay;Proportion=Kısım, pay (a large proportion of: büyük bir kısmı)
 [q9]YETERLİ|Adequate=Yeterli;Enough=Yeterli, yeterince;Sufficient=Yeterli;Plenty=Bol, yeterinden fazla;Satisfying=Tatmin edici
 [q9b]YETERSİZ|Inadequate=Yetersiz;Insufficient=Yetersiz;Poor=Zayıf, yetersiz;Deficient=Eksik, yetersiz;Unsatisfying=Tatmin etmeyen;Incomplete=Eksik, tamamlanmamış
-[q10]YAYGIN|Common=Yaygın, ortak;Prevalent=Yaygın, hâkim;Mainstream=Ana akım;Rampant=Kol gezen, hızla yayılan;Widespread=Yaygın;Frequent=Sık;Popular=Popüler, yaygın;Global=Küresel;Universal=Evrensel;General=Genel;Worldwide=Dünya çapında
-[q11]NADİR - NEREDEYSE HİÇBİRİ|Rare=Nadir;Scarce=Kıt, az bulunur;Unusual=Alışılmadık;Atypical=Tipik olmayan;Exceptional=İstisnai, olağanüstü;Seldom=Nadiren;Uncommon=Nadir, yaygın olmayan;Infrequent=Seyrek;Unique=Eşsiz, benzersiz;Extraordinary=Olağanüstü;Hardly=Pek ... değil, neredeyse hiç;Barely*=Zar zor, neredeyse hiç
+[q10]YAYGIN|Common=Yaygın, sık görülen;Prevalent=Yaygın, hâkim;Mainstream=Ana akım, yaygın;Rampant=Kol gezen, hızla yayılan;Widespread=Yaygın;Frequent=Sık, sık görülen;Popular=Popüler, yaygın;General=Genel, yaygın
+[q10b]YAYGIN · KÜRESEL - EVRENSEL|Global=Küresel;Universal=Evrensel;Worldwide=Dünya çapında
+[q11]NADİR|Rare=Nadir;Scarce=Kıt, az bulunur;Unusual=Alışılmadık;Atypical=Tipik olmayan;Uncommon=Nadir, yaygın olmayan;Infrequent=Seyrek
+[q11b]NADİR · OLAĞANÜSTÜ - EŞSİZ|Exceptional=İstisnai, olağanüstü;Unique=Eşsiz, benzersiz;Extraordinary=Olağanüstü
+[q11c]NADİR · NADİREN - NEREDEYSE HİÇBİRİ (ZARF)|Seldom=Nadiren;Hardly=Neredeyse hiç, pek ... değil;Barely*=Zar zor, neredeyse hiç
 #sp 1 Special Selections
 [s1]İSTEKSİZCE|Reluctantly;Unwillingly;Halfheartedly;Hesitantly
 [s4]AŞIRI BİR ŞEKİLDE|Extremely;Excessively;Exceedingly;Exceptionally
