@@ -1248,7 +1248,7 @@ const RAW = `
 #adj 3
 [0]ZENGİN - VARLIKLI|Prosperous;Wealthy;Rich;Affluent;Well-off;Flourishing*;Thriving*;Blooming*
 [1]HIZLI - ÇABUK|Instant;Quick;Rapid;Fast;Swift;Prompt
-[2]ÇEŞİTLİ - TÜRLÜ - FARKLI|Various;Varied;Diverse;Divergent;Assorted;Miscellaneous;Separate*;Versatile*;Different*
+[2]ÇEŞİTLİ - TÜRLÜ - FARKLI|Various;Varied;Diverse;Divergent;Assorted;Miscellaneous;Separate*;Different*
 [3]YENİ - EŞİ GÖRÜLMEMİŞ - BENZERSİZ|Novel;Innovative;New*;Fresh;Latest;Unique;Unprecedented;Unparalleled;Unrivalled;Unmatched;Matchless
 [4]İSTENMEYEN - OLUMSUZ - ZARARLI|Adverse;Harmful;Damaging;Negative;Destructive;Detrimental;Disadvantageous
 [5]DERİN - BÜYÜK*|Deep;Bottomless;Profound (impact)*
@@ -1257,7 +1257,7 @@ const RAW = `
 [8]DİKKATLİ - TİTİZ|Careful;Cautious;Watchful;Alert;Meticulous;Attentive
 [9]GEÇİCİ - KISA - TEK KULLANIMLIK*|Temporary;Momentary;Brief;Interim;Tentative;Disposable (product)*
 #adj 4
-[0]AÇIK - NET - GÖRÜLÜR - BELİRGİN|Clear;Explicit;Apparent;Obvious;Evident;Transparent;Lucid
+[0]AÇIK - NET - GÖRÜLÜR - BELİRGİN|Clear;Explicit;Apparent;Obvious;Evident;Transparent;Lucid;Visible=Görünür, görülebilir
 [1]DÜŞMANCIL - KAVGACI|Hostile;Aggressive;Antagonistic;Belligerent;Inhospitable
 [2]RASTGELE - KAZARA|Random;Haphazard;Accidental;Incidental;Arbitrary
 [3]FAKİR - PARASIZ - YOKSUL|Poor;Impoverished;Underfunded;Broke;Needy
@@ -1342,7 +1342,7 @@ const RAW = `
 [3]AYNI - TIPKI|Identical (to);Same (as);Duplicate;Equivalent (to);Matching;Uniform
 [4]BENZER|Akin (to);Alike;Corresponding;Resembling;Similar (to);Counterpart;Indistinguishable
 [5]OLASI - MÜMKÜN|Probable;Likely (to);Possible;Potential;Prospective
-[6]PARLAYAN - CANLI|Shining;Luminous;Lively;Vibrant;Visible;Vivid
+[6]PARLAYAN - CANLI|Shining;Luminous;Lively;Vibrant;Vivid
 [7]İNANILMAZ - ANLAŞILMAZ|Unintelligible;Incomprehensible;Inconceivable
 [8]UZUN - UZATILMIŞ|Tall;Long;Lengthy;Long-term;Lengthened;Prolonged;Extended
 [9]YIKICI|Destructive;Devastating;Damaging;Catastrophic;Disruptive
@@ -1422,7 +1422,8 @@ const RAW = `
 [2]ARDIŞIK - TAKİP EDEN|Following;Succeeding;Successive;Consecutive;Ensuing
 [3]VERİLEN SIRAYLA|Respectively*
 [4]TARAFTAR - DESTEKLEYEN|Favouring;Supportive;Sympathetic
-[5]MEMNUN|Glad (with);Pleased (with);Satisfied (with);Content (with);Delighted (at);Delightful
+[5]MEMNUN|Glad (with);Pleased (with);Satisfied (with);Content (with);Delighted (at)
+[5b]HOŞ - ZEVKLİ|Delightful=Hoş, zevkli, memnun edici
 [6]KARŞIT - ÇELİŞEN - ÇATIŞMA İÇİNDE|Conflicting;Clashing;Confronting;Contradicting;Contradictory;Contrary to{Contrary to popular belief = yaygın inanışın aksine};Opposing;Antagonistic
 [7]FARKINDA - UYANIK|Conscious (of);Aware (of);Mindful (of);Awake;Alert
 [8]YAPAY|Artificial;Synthetic;Man-made
@@ -1462,7 +1463,8 @@ const RAW = `
 [2]İZİN VERMEK|Let;Permit;Allow;Consent;Authorize
 [3]ANLAŞMAK - UZLAŞMAK|Make a deal;Agree;Concur;Settle;Come to terms with;Reach a consensus / an agreement
 [4]DİRENMEK - GERİ ÇEVİRMEK - REDDETMEK*|Oppose;Resist;Reject;Refuse;Decline;Turn down;Confront*
-[5]ELDEN ÇIKARMAK|Discard;Dispose of;Get rid of;Deny*
+[5]ELDEN ÇIKARMAK|Discard;Dispose of;Get rid of
+[5b]İNKÂR ETMEK|Deny*=İnkâr etmek, reddetmek, mahrum bırakmak
 [6]AÇIKLAMAK|Explain;Clarify;Make clear;Shed / throw / cast light on sth;Enlighten;Illuminate
 [7]YASAKLAMAK|Prohibit;Ban{ban on sth};Forbid;Outlaw;Restrain;Bar
 [8]BAŞARMAK - GERÇEKLEŞTİRMEK|Succeed (in);Accomplish;Achieve;Attain (goal);Realize;Fulfil a goal / duty;Complete
@@ -1477,7 +1479,8 @@ const RAW = `
 [5]ÜSTLENMEK|Undertake;Take on;Embark on;Shoulder;Assume
 [6]SATIN ALMAK - DEVRALMAK - EDİNMEK*|Get;Buy;Purchase;Obtain*;Take over;Acquire*
 [7]İLGİLENMEK - ELE ALMAK|Deal with;Cope with;Tackle;Handle;Address*
-[8]ARAMAK|Search (for);Seek (for);Look for;Try to find;Hunt;Explore;Scan;Call*
+[8]ARAMAK|Search (for);Seek (for);Look for;Try to find;Hunt;Explore;Scan
+[8b]TELEFONLA ARAMAK - ÇAĞIRMAK|Call*=Telefonla aramak, çağırmak
 [9]HATIRLAMAK|Recollect;Recall;Remember
 [10]HATIRLATMAK - ANIMSATMAK|Remind of / about;Evoke;Arouse
 #verb 5
@@ -1535,7 +1538,9 @@ const RAW = `
 [8]YÜRÜRLÜKTEN / ORTADAN KALDIRMAK|Remove;Eliminate;Abolish;Do away with;Get rid of;Dispose (of)
 #verb 10
 [0]ÖZLEMEK|Miss;Yearn for;Long for
-[1]KARIŞTIRMAK|Mix;Blend;Stir;Confuse*;Entangle
+[1]KARIŞTIRMAK|Mix;Blend;Stir
+[1b]KAFA KARIŞTIRMAK - ŞAŞIRTMAK|Confuse*=Kafa karıştırmak, şaşırtmak
+[1c]DOLAŞTIRMAK - İÇİNE ÇEKMEK|Entangle=Dolaştırmak, (bir işin) içine çekmek
 [2]SARMAK - KUŞATMAK|Wrap;Engulf;Surround;Overwhelm
 [3]ÜSTESİNDEN GELMEK|Overcome;Get over;Defeat;Eliminate;Overpower;Subdue;Suppress;Conquer
 [4]İLERLEMEK|March;Advance;Proceed
@@ -1660,7 +1665,8 @@ const RAW = `
 [t1lb]ÖNERMEK|Suggest;Put forward
 [t1m]BAŞARI|Success;Triumph=zafer;Victory;Achievement;Accomplishment
 [t1n]GELİŞME|Breakthrough;Advance;Development;Progress
-[t1o]BAŞARISIZLIK|Failure;Disappointment;Frustration
+[t1o]BAŞARISIZLIK|Failure=Başarısızlık
+[t1ob]HAYAL KIRIKLIĞI|Disappointment=Hayal kırıklığı;Frustration=Hayal kırıklığı, engellenmişlik
 [t2a]KAPSAMLI|Extensive;Comprehensive;Inclusive;Exhaustive;Large-scale;Far-reaching;Thorough
 [t2b]DETAYLI - KARMAŞIK|Intricate;Complex*;Complicated*;Sophisticated*;Elaborate
 [t2c]YAYGIN|Widespread;Universal;Common;Worldwide;Prevalent;Expansive
@@ -1823,10 +1829,13 @@ const RAW = `
 [a3]BÖCEK - HAŞERE|Insect;Bug;Pest
 [a4]SÜRÜNGENLER|Reptiles
 [a5]YAŞAM ALANI - DOĞAL YAŞAM ALANI|Habitat;Ecosystem;Home
-[a6]GÖÇ ETMEK|Migrate;Immigrate;Emigrate;Move out
+[a6]GÖÇ ETMEK · ÜLKEYE GELMEK|Migrate=Göç etmek;Immigrate=(Bir ülkeye) göç etmek
+[a6c]GÖÇ ETMEK · ÜLKEDEN GİTMEK|Migrate=Göç etmek;Emigrate=(Bir ülkeden) göç etmek;Move out=Taşınmak, ayrılmak
 [a7]DOLAŞMAK|Roam;Wander
-[a8]GÖÇ|Migration;Immigration;Emigration
-[a9]GÖÇMEN|Migrant;Immigrant;Emigrant
+[a8]GÖÇ · ÜLKEYE GELİŞ|Migration=Göç;Immigration=(Bir ülkeye) göç
+[a8c]GÖÇ · ÜLKEDEN GİDİŞ|Migration=Göç;Emigration=(Bir ülkeden) göç
+[a9]GÖÇMEN · GELEN|Migrant=Göçmen;Immigrant=(Ülkeye gelen) göçmen
+[a9c]GÖÇMEN · GİDEN|Migrant=Göçmen;Emigrant=(Ülkeden giden) göçmen
 [a10]ÇİFTLEŞMEK|Mate;Pair;Couple
 [a10b]ÜREMEK|Breed;Propagate;Reproduce;Proliferate;Bear
 [a11]YOK OLMAK|Vanish;Die out;Become extinct;Disappear
@@ -1924,11 +1933,11 @@ const RAW = `
 [m5]YAĞIŞ|Precipitation;Rainfall;Downfall
 [m7]BUHAR|Vapour
 [m7b]BUHARLAŞMAK|Vaporize;Evaporate;Evaporation
-[m8]YOĞUNLAŞMA|Condensation;Concentration
+[m8]YOĞUŞMA|Condensation=Yoğuşma
 [m8b]BİRİKME|Accumulation;Build up
 [m9]SOĞUK - DONDURUCU|Cold;Chilly;Frosty;Freezing
 [m10]KURAKLIK|Drought;Dryness;Aridity;Lack of water
-[m11]ÇÖLLEŞME|Desertification;Erosion
+[m11]ÇÖLLEŞME|Desertification=Çölleşme
 [m11b]ORMANSIZLAŞMA|Deforestation;Clear-cutting
 [m12]İKLİM BÖLGELERİ|Climatic zones;Climatic regions
 [n1]KÜRESEL ISIDA ARTIŞ|Rise in global temperatures
@@ -1958,7 +1967,8 @@ const RAW = `
 [n25]TÜRLERİN ADAPTASYONU|Adaptation of species
 [n26]SERA ETKİSİ|Greenhouse effect
 [p1]BİTKİLER|Flora;Plants;Vegetation
-[p2]OT - BİTKİ|Herb;Plant;Grass
+[p2]ŞİFALI / AROMATİK OT|Herb=Şifalı ot, baharat otu
+[p2c]ÇİMEN - OT|Grass=Çimen, ot
 [p2b]YABANİ OT|Weed
 [p3]YAPRAK DÖKEN|Deciduous;Non-evergreen
 [p4]TOHUM|Seed
@@ -2029,7 +2039,7 @@ const RAW = `
 [s8]RAHATSIZLIK|Disturbance;Disruption;Interference;Disorder
 [s10]KARARLILIK|Determination;Resolve;Persistence;Willpower;Tenacity
 [s14]DUYARLI|Susceptible;Vulnerable;Sensitive;Prone;Receptive
-[s16]GÖRECELİ|Relative;Comparative;Proportional;Related
+[s16]GÖRECELİ|Relative;Comparative;Proportional
 [s17]ATIF, REFERANS|Reference;Citation;Mention;Allusion
 [s19]ÖNCELİKLE|Primarily;Mainly;Chiefly;Principally;Predominantly
 [s21]TAM OLARAK|Precisely;Exactly;Accurately;Specifically
