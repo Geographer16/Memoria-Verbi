@@ -92,6 +92,7 @@ button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .tchip{position:relative;width:40px;height:40px;border-radius:11px;background:rgba(255,255,255,.04);border:1px solid var(--line);font-weight:800;font-size:14px;color:var(--mute);overflow:hidden;transition:.15s}
 .tchip:hover{border-color:color-mix(in srgb,var(--a1) 60%,transparent);color:var(--text)}
 .tchip.on{background:color-mix(in srgb,var(--a1) 22%,transparent);border-color:color-mix(in srgb,var(--a1) 70%,transparent);color:var(--text)}
+.tchip.tcname{width:auto;padding:0 13px;font-size:13px;white-space:nowrap}
 .tchip i{position:absolute;left:0;bottom:0;height:3px;width:calc(var(--p)*100%);background:var(--ok)}
 .scopebar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:10px;padding-top:12px;border-top:1px solid var(--line)}
 .scopeact{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
@@ -334,6 +335,7 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
   .rowlab{width:100%;margin-bottom:2px}
   .chiprow{gap:5px}
   .tchip{width:calc((100% - 6*5px)/7);height:40px;font-size:14px}
+  .tchip.tcname{width:auto}
   .scopebar{flex-direction:column;align-items:stretch}
   .scopeact{justify-content:space-between}
   body.study .top,body.study #scope{display:none}
@@ -2033,144 +2035,533 @@ const RAW = `
 [q11]NADİR|Rare=Nadir;Scarce=Kıt, az bulunur;Unusual=Alışılmadık;Atypical=Tipik olmayan;Uncommon=Nadir, yaygın olmayan;Infrequent=Seyrek
 [q11b]NADİR · OLAĞANÜSTÜ - EŞSİZ|Exceptional=İstisnai, olağanüstü;Unique=Eşsiz, benzersiz;Extraordinary=Olağanüstü
 [q11c]NADİR · NADİREN - NEREDEYSE HİÇBİRİ (ZARF)|Seldom=Nadiren;Hardly=Neredeyse hiç, pek ... değil;Barely*=Zar zor, neredeyse hiç
-#sp 1 Special Selections
-[s1]İSTEKSİZCE|Reluctantly;Unwillingly;Halfheartedly;Hesitantly
-[s4]AŞIRI BİR ŞEKİLDE|Extremely;Excessively;Exceedingly;Exceptionally
-[s8]RAHATSIZLIK|Disturbance;Disruption;Interference;Disorder
-[s10]KARARLILIK|Determination;Resolve;Persistence;Willpower;Tenacity
-[s14]DUYARLI|Susceptible;Vulnerable;Sensitive;Prone;Receptive
-[s16]GÖRECELİ|Relative;Comparative;Proportional
-[s17]ATIF, REFERANS|Reference;Citation;Mention;Allusion
-[s19]ÖNCELİKLE|Primarily;Mainly;Chiefly;Principally;Predominantly
-[s21]TAM OLARAK|Precisely;Exactly;Accurately;Specifically
-[s22]TAKINTI|Obsession;Fixation;Preoccupation;Mania
-[s23]ÖZELLİKLE|Notably;Especially;Particularly;Markedly
-[s25]YORUMLAMA|Interpretation;Explanation;Understanding;Analysis
-[s26]SÜRESİZ|Indefinitely;Endlessly;Infinitely;Unlimited
-[s27]GELİŞME|Improvement;Enhancement;Advancement;Progress
-[s31]ÖNEMLİ ÖLÇÜDE|Considerably;Significantly;Substantially;Markedly
-[s34]KABUL|Admission;Acceptance;Entry
-[s35]DOĞRU OLARAK|Accurately;Precisely;Correctly;Exactly
-[s37]ALIKOYMAK|Withhold;Retain;Keep back
-[s38]SAVUNMASIZ|Vulnerable;Susceptible;Exposed;Defenceless
-[s39]OLASI OLMAYAN|Unlikely;Improbable;Doubtful
-[s41]SIKICA|Tightly;Firmly;Securely;Closely
-[s43]TAMAMLAMAK|Supplement;Complement;Add to
-[s44]UYGUN ŞEKİLDE|Suitably;Appropriately;Properly
-[s46]SONRAKİ|Subsequent;Following;Later;Succeeding
-[s47]SADECE|Solely;Only;Exclusively;Merely
-[s48]PANZEHİR, ÇARE|Antidote=panzehir;Remedy=çare, derman;Cure=tedavi, çare
-[s49]KAYGI, KORKU|Apprehension=kaygı, endişe;Anxiety=kaygı;Unease=huzursuzluk
-[s50]PANİK|Panic=panik;Alarm=telaş, korku;Terror=dehşet
-[s51]ÖFKE|Anger=öfke;Rage=hiddet;Fury=gazap
-[s52]HEYECAN|Excitement=heyecan;Thrill=coşku;Enthusiasm=heves, coşku
-[s53]NEŞELİ|Joyful=neşeli;Cheerful=neşeli, güler yüzlü;Merry=şen
-[s54]TAVIR, BAKIŞ AÇISI|Attitude=tavır;Stance=duruş, tutum;Outlook=bakış açısı
-[s55]GÖRÜŞ, KANAAT|Opinion=görüş;Viewpoint=bakış açısı;Belief=inanç, kanaat
-[s56]ALGI, ÖNGÖRÜ|Perception=algı;Vision=görüş, vizyon;Insight=kavrayış
-[s57]DAVRANIŞ|Behaviour=davranış;Conduct=tutum, hareket
-[s58]BULAŞICI|Contagious=bulaşıcı (temasla);Infectious=bulaşıcı (enfeksiyon);Communicable=bulaşabilen
-[s59]TEDAVİSİ OLMAYAN|Incurable=tedavisi olmayan;Untreatable=tedavi edilemez;Terminal=ölümcül evrede
-[s60]ÖLÜMCÜL|Fatal=ölümcül;Deadly=öldürücü;Lethal=öldürücü
-[s61]İYİLEŞTİRİCİ|Therapeutic=tedavi edici;Healing=iyileştirici;Curative=şifa verici
-[s62]SAĞLIĞA YARARLI|Healthful=sağlığa yararlı;Wholesome=sağlıklı, faydalı
-[s63]HASTALIK|Disease=hastalık;Illness=rahatsızlık;Ailment=hafif hastalık
-[s64]TEDAVİ ETMEK|Treat=tedavi etmek;Heal=iyileştirmek
-[s65]REÇETE|Prescription=reçete
-[s66]İLAÇ|Drug=ilaç;Medication=ilaç, ilaç tedavisi
-[s67]AĞRI KESİCİ|Painkiller=ağrı kesici;Analgesic=analjezik
-[s68]BAĞIŞIK|Immune=bağışık;Resistant=dirençli
-[s69]GEVŞEME|Relaxation=gevşeme;Ease=rahatlık
-[s70]BASKI, BASINÇ|Pressure=baskı, basınç;Strain=gerginlik, zorlanma
-[s71]TIBBİ|Medical=tıbbi;Clinical=klinik
-[s72]TEŞVİK ETMEK|Encourage=teşvik etmek;Urge=ısrarla önermek;Motivate=motive etmek
-[s73]İKNA ETMEK|Persuade=ikna etmek;Convince=inandırmak
-[s74]TERCİH ETMEK|Prefer=tercih etmek;Favour=yeğlemek, lehte olmak
-[s75]ÇARPICI BİÇİMDE|Dramatically=çarpıcı biçimde;Drastically=köklü biçimde;Strikingly=göze çarpacak şekilde
-[s76]ZIT, KARŞIT|Opposite=zıt;Contrary=aksi;Reverse=ters
-[s77]BÜYÜK ÖLÇÜDE|Largely=büyük ölçüde;Greatly=fazlasıyla;Mostly=çoğunlukla
-[s78]GENELLİKLE|Generally=genellikle;Usually=çoğunlukla;Typically=tipik olarak
-[s79]DEĞİŞMEZ BİÇİMDE|Invariably=daima;Consistently=istikrarlı biçimde
-[s80]SÜREKLİ|Constantly=sürekli;Continually=durmadan;Perpetually=aralıksız
-[s81]MUHTEMELEN|Probably=muhtemelen;Presumably=tahminen
-[s82]ETKİLİ BİÇİMDE|Effectively=etkili biçimde;Successfully=başarılı biçimde
-[s83]GÜNLÜK|Daily=günlük;Everyday=gündelik
-[s84]FAYDA|Benefit=fayda;Advantage=avantaj;Merit=değer, üstünlük
-[s85]DEZAVANTAJ|Drawback=sakınca;Disadvantage=dezavantaj;Downside=olumsuz yan
-[s86]KAZANÇ, KAZANMAK|Gain=kazanç, kazanmak;Acquire=edinmek;Obtain=elde etmek
-[s87]DÖNÜM NOKTASI|Milestone=dönüm noktası, kilometre taşı;Turning point=dönüm noktası
-[s88]BÜYÜME|Growth=büyüme;Expansion=genişleme
-[s89]DEĞER|Value=değer;Worth=değer, kıymet, -e değer
-[s90]MERAK|Curiosity=merak;Inquisitiveness=sorgulayıcılık
-[s91]EMPATİ|Empathy=empati;Compassion=şefkat
-[s92]ŞÜPHECİ|Skeptical=şüpheci;Doubtful=kuşkulu;Suspicious=kuşkucu
-[s93]CAHİL, HABERSİZ|Ignorant=habersiz, cahil;Unaware=farkında olmayan;Uninformed=bilgisiz
-[s94]SUÇLU|Guilty=suçlu;Culpable=kabahatli
-[s95]BERAAT ETTİRMEK|Acquit=beraat ettirmek;Exonerate=aklamak;Absolve=temize çıkarmak
-[s96]KARAR, HÜKÜM|Verdict=hüküm;Ruling=mahkeme kararı;Judgement=yargı
-[s97]CEZA|Punishment=ceza;Penalty=yaptırım
-[s98]HAK ETMEK|Deserve=hak etmek;Merit=layık olmak
-[s99]BAHANE, MAZERET|Excuse=mazeret;Pretext=bahane;Justification=gerekçe
-[s100]MAHKEME|Court=mahkeme;Tribunal=yargı kurulu
-[s101]YASA|Law=yasa;Legislation=mevzuat;Statute=kanun
-[s102]KURTULUŞ|Liberation=kurtuluş;Emancipation=azat, özgürleşme
-[s103]KÖLELİK, SERFLİK|Serfdom=serflik;Slavery=kölelik;Bondage=esaret
-[s104]KÜÇÜMSENMİŞ|Underrated=değeri bilinmemiş;Undervalued=değeri az biçilmiş
-[s105]KASVETLİ|Dismal=kasvetli;Gloomy=iç karartıcı;Bleak=umutsuz
-[s106]ÇÖKÜŞ, YOZLAŞMA|Decadence=yozlaşma;Degeneration=soysuzlaşma;Corruption=bozulma
-[s107]AHLAKİ|Moral=ahlaki;Ethical=etik
-[s108]DUYGUSAL|Emotional=duygusal;Sentimental=içli, hassas
-[s109]YOĞUN, ŞİDDETLİ|Intense=şiddetli;Severe=ağır, sert;Fierce=sert, hararetli
-[s110]KRİZ, DURGUNLUK|Crisis=kriz;Recession=ekonomik durgunluk;Slump=ani düşüş
-[s111]ENFLASYON|Inflation=enflasyon
-[s112]YATIRIM|Investment=yatırım
-[s113]TİCARET|Trade=ticaret;Commerce=ticaret, alışveriş
-[s114]EKONOMİK|Economic=ekonomiyle ilgili;Financial=mali
-[s115]REKABET|Competition=rekabet;Rivalry=çekişme
-[s116]MÜŞTERİ|Customer=müşteri;Client=danışan, müvekkil
-[s117]PARA BİRİMİ|Currency=para birimi;Money=para
-[s118]ÜRETİM|Production=üretim;Manufacture=imalat;Output=çıktı
-[s119]VERİMLİLİK (TOPRAK)|Fertility=verimlilik;Productivity=üretkenlik
-[s120]HIZLANDIRMAK|Hasten=çabuklaştırmak;Accelerate=hızlandırmak;Expedite=süreci hızlandırmak
-[s121]ALIKONMA, TUTULMA|Retention=tutulma;Preservation=korunma
-[s122]DOLAŞIMDA OLMAK, AKMAK|Circulate=dolaşmak (kan, su, para);Flow=akmak
-[s123]OLUŞMAK|Consist=oluşmak (consist of);Comprise=kapsamak;Compose=oluşturmak
-[s124]KATKIDA BULUNMAK|Contribute=katkıda bulunmak;Add=eklemek
-[s125]BENZEMEK|Resemble=benzemek;Look like=gibi görünmek
-[s126]ELEŞTİRMEK|Criticize=eleştirmek;Condemn=kınamak;Denounce=açıkça suçlamak
-[s127]KARŞI KARŞIYA GELME|Confrontation=çatışma;Clash=çarpışma;Conflict=anlaşmazlık
-[s128]BAĞLANTI|Connection=bağlantı;Link=bağ;Association=ilişki
-[s129]İCAT|Invention=icat;Innovation=yenilik;Creation=yaratım
-[s130]DEVRİM|Revolution=devrim;Transformation=dönüşüm
-[s131]KURUCU|Founder=kurucu;Pioneer=öncü
-[s132]USTA|Master=usta;Expert=uzman;Virtuoso=virtüöz
-[s133]BECERİ|Skill=beceri;Ability=yetenek;Competence=yeterlik
-[s134]AMAÇ, HEDEF|Goal=hedef;Aim=amaç;Objective=amaç, hedef
-[s135]GÖZLEM, İZLEME|Observation=gözlem;Monitoring=takip;Surveillance=gözetim
-[s136]DENEY|Experiment=deney;Trial=deneme;Test=sınama
-[s137]ANALİZ ETMEK|Analyze=çözümlemek;Examine=incelemek
-[s138]GÖNÜLLÜ|Volunteer=gönüllü
-[s139]RİSK|Risk=risk;Hazard=tehlike;Peril=büyük tehlike
-[s140]DÜŞMAN|Enemy=düşman;Foe=hasım;Adversary=rakip, hasım
-[s141]VATANDAŞ|Citizen=vatandaş;National=(bir ülkenin) vatandaşı, uyruklu
-[s142]TOPLUM|Society=toplum;Community=topluluk
-[s143]İNSANLIK|Humanity=insanlık;Mankind=insanoğlu
-[s144]EFSANE|Legend=efsane;Myth=mit
-[s145]ÖZ, CEVHER|Quintessence=en saf öz;Essence=öz;Epitome=en iyi örnek
-[s146]AŞIRI KİLOLU|Overweight=fazla kilolu;Obese=obez
-[s147]BESLENME|Diet=beslenme düzeni;Nutrition=besin alımı
-[s148]SAĞLIK, İYİLİK HALİ|Health=sağlık;Well-being=esenlik;Welfare=refah
-[s149]GERİLİM|Suspense=merak uyandıran gerilim;Tension=gerginlik
-[s150]DEHŞET|Horror=korku, dehşet;Dread=büyük korku
-[s151]SESSİZLİK|Silence=sessizlik;Stillness=durgunluk
-[s152]FOSİL, KALINTI|Fossil=fosil;Remains=kalıntılar
-[s153]CANLI VARLIK|Organism=organizma;Creature=yaratık, canlı
-[s154]İKLİMSEL|Climatic=iklimle ilgili;Meteorological=meteorolojik
-[s155]KAHKAHA, GÜLME|Laughter=gülme, kahkaha;Giggle=kıkırdama;Chuckle=kıs kıs gülme
-[s156]CANLI, AYRINTILI (ANLATIM)|Graphic=tüm ayrıntılarıyla, çarpıcı;Vivid=canlı;Explicit=apaçık
-[s157]DOZ|Dose=doz;Dosage=dozaj
-[s158]YATIRIM YAPMAK|Invest=yatırım yapmak;Fund=finanse etmek, fon sağlamak;Finance=finanse etmek
-[s159]SİVİL|Civilian=sivil (asker olmayan);Non-combatant=savaşmayan kişi, sivil
+#sp 1 Sağlık & Beden
+[sp1-s48]PANZEHİR, ÇARE|Antidote=panzehir;Remedy=çare, derman;Cure=tedavi, çare
+[sp1-s58]BULAŞICI|Contagious=bulaşıcı (temasla);Infectious=bulaşıcı (enfeksiyon);Communicable=bulaşabilen
+[sp1-s59]TEDAVİSİ OLMAYAN|Incurable=tedavisi olmayan;Untreatable=tedavi edilemez;Terminal=ölümcül evrede
+[sp1-s60]ÖLÜMCÜL|Fatal=ölümcül;Deadly=öldürücü;Lethal=öldürücü
+[sp1-s61]İYİLEŞTİRİCİ|Therapeutic=tedavi edici;Healing=iyileştirici;Curative=şifa verici
+[sp1-s62]SAĞLIĞA YARARLI|Healthful=sağlığa yararlı;Wholesome=sağlıklı, faydalı
+[sp1-s63]HASTALIK|Disease=hastalık;Illness=rahatsızlık;Ailment=hafif hastalık
+[sp1-s64]TEDAVİ ETMEK|Treat=tedavi etmek;Heal=iyileştirmek
+[sp1-s65]REÇETE|Prescription=reçete
+[sp1-s66]İLAÇ|Drug=ilaç;Medication=ilaç, ilaç tedavisi
+[sp1-s67]AĞRI KESİCİ|Painkiller=ağrı kesici;Analgesic=analjezik
+[sp1-s68]BAĞIŞIK|Immune=bağışık;Resistant=dirençli
+[sp1-s71]TIBBİ|Medical=tıbbi;Clinical=klinik
+[sp1-s146]AŞIRI KİLOLU|Overweight=fazla kilolu;Obese=obez
+[sp1-s147]BESLENME|Diet=beslenme düzeni;Nutrition=besin alımı
+[sp1-s148]SAĞLIK, İYİLİK HALİ|Health=sağlık;Well-being=esenlik;Welfare=refah
+[sp1-s157]DOZ|Dose=doz;Dosage=dozaj
+[sp2-e5]BAĞIMLILIK (MADDE)|Addiction=bağımlılık
+[sp2-e6]ALKOL BAĞIMLILIĞI|Alcoholism=alkolizm
+[sp2-e7]BAĞIMLI KİŞİ|Addict=bağımlı (kişi)
+[sp2-e13]ALERJİK|Allergic=alerjik
+[sp2-e15]KANSIZLIK|Anaemia=kansızlık, anemi
+[sp2-e16]ANESTEZİ|Anaesthesia=anestezi
+[sp2-e17]ANESTEZİK MADDE|Anaesthetic=anestezik, uyuşturucu madde
+[sp2-e47]EMZİRME|Breastfeeding=emzirme
+[sp2-e48]MORLUK, ÇÜRÜK|Bruise=morluk, çürük
+[sp2-e53]KARBONHİDRAT|Carbohydrate=karbonhidrat
+[sp2-e71]KOMPLİKASYON|Complication=komplikasyon, sorun
+[sp2-e88]KOLTUK DEĞNEĞİ|Crutch=koltuk değneği
+[sp3-e105]ENGELLİ|Disabled=engelli
+[sp3-e119]DAMAR TIKANMASI|Embolism=emboli, damar tıkanması
+[sp3-e124]DAYANMA GÜCÜ|Endurance=dayanıklılık;Stamina=dayanma gücü
+[sp3-e179]BİTKİSEL|Herbal=bitkisel
+[sp3-e181]HORMONAL|Hormonal=hormonal
+[sp3-e190]ENFEKSİYON|Infection=enfeksiyon
+[sp4-e193]YARALANMA|Injury=yaralanma, sakatlık
+[sp4-e204]KAŞINTI|Itching=kaşıntı
+[sp4-e215]SITMA|Malaria=sıtma
+[sp4-e230]KASA AİT, KASLI|Muscular=kaslı, kasa ait
+[sp4-e236]YENİ DOĞMUŞ|Newborn=yeni doğmuş
+[sp4-e239]BESİN MADDESİ|Nutrient=besin maddesi
+[sp4-e240]OBEZİTE|Obesity=obezite
+[sp4-e271]HAMİLE|Pregnant=hamile
+[sp4-e280]ERGENLİK|Puberty=ergenlik
+[sp5-e296]SOLUNUMLA İLGİLİ|Respiratory=solunumla ilgili
+[sp5-e305]SAĞLIK KOŞULLARI|Sanitation=sağlık koşulları, atık su hizmetleri
+[sp5-e325]STERİLİZASYON|Sterilization=sterilizasyon
+[sp5-e332]MUZDARİP KİŞİ|Sufferer=muzdarip kişi, hasta
+[sp5-e333]CERRAH|Surgeon=cerrah
+[sp5-e334]HAYATTA KALAN|Survivor=hayatta kalan, atlatan
+[sp5-e337]TER, TERLEMEK|Sweat=ter, terlemek
+[sp5-e350]DOKU|Tissue=doku
+[sp5-e358]BULAŞMA, İLETİM|Transmission=bulaşma, iletim
+[sp5-e360]TEDAVİ|Treatment=tedavi
+#sp 2 Duygu & Kişilik
+[sp1-s10]KARARLILIK|Determination;Resolve;Persistence;Willpower;Tenacity
+[sp1-s22]TAKINTI|Obsession;Fixation;Preoccupation;Mania
+[sp1-s49]KAYGI, KORKU|Apprehension=kaygı, endişe;Anxiety=kaygı;Unease=huzursuzluk
+[sp1-s50]PANİK|Panic=panik;Alarm=telaş, korku;Terror=dehşet
+[sp1-s51]ÖFKE|Anger=öfke;Rage=hiddet;Fury=gazap
+[sp1-s52]HEYECAN|Excitement=heyecan;Thrill=coşku;Enthusiasm=heves, coşku
+[sp1-s53]NEŞELİ|Joyful=neşeli;Cheerful=neşeli, güler yüzlü;Merry=şen
+[sp1-s54]TAVIR, BAKIŞ AÇISI|Attitude=tavır;Stance=duruş, tutum;Outlook=bakış açısı
+[sp1-s55]GÖRÜŞ, KANAAT|Opinion=görüş;Viewpoint=bakış açısı;Belief=inanç, kanaat
+[sp1-s56]ALGI, ÖNGÖRÜ|Perception=algı;Vision=görüş, vizyon;Insight=kavrayış
+[sp1-s57]DAVRANIŞ|Behaviour=davranış;Conduct=tutum, hareket
+[sp1-s69]GEVŞEME|Relaxation=gevşeme;Ease=rahatlık
+[sp1-s70]BASKI, BASINÇ|Pressure=baskı, basınç;Strain=gerginlik, zorlanma
+[sp1-s72]TEŞVİK ETMEK|Encourage=teşvik etmek;Urge=ısrarla önermek;Motivate=motive etmek
+[sp1-s73]İKNA ETMEK|Persuade=ikna etmek;Convince=inandırmak
+[sp1-s74]TERCİH ETMEK|Prefer=tercih etmek;Favour=yeğlemek, lehte olmak
+[sp1-s90]MERAK|Curiosity=merak;Inquisitiveness=sorgulayıcılık
+[sp1-s91]EMPATİ|Empathy=empati;Compassion=şefkat
+[sp1-s92]ŞÜPHECİ|Skeptical=şüpheci;Doubtful=kuşkulu;Suspicious=kuşkucu
+[sp1-s93]CAHİL, HABERSİZ|Ignorant=habersiz, cahil;Unaware=farkında olmayan;Uninformed=bilgisiz
+[sp1-s105]KASVETLİ|Dismal=kasvetli;Gloomy=iç karartıcı;Bleak=umutsuz
+[sp1-s107]AHLAKİ|Moral=ahlaki;Ethical=etik
+[sp1-s108]DUYGUSAL|Emotional=duygusal;Sentimental=içli, hassas
+[sp1-s126]ELEŞTİRMEK|Criticize=eleştirmek;Condemn=kınamak;Denounce=açıkça suçlamak
+[sp1-s149]GERİLİM|Suspense=merak uyandıran gerilim;Tension=gerginlik
+[sp1-s150]DEHŞET|Horror=korku, dehşet;Dread=büyük korku
+[sp1-s155]KAHKAHA, GÜLME|Laughter=gülme, kahkaha;Giggle=kıkırdama;Chuckle=kıs kıs gülme
+[sp2-e51]SAKİN|Calm=sakin
+[sp2-e58]KARAKTER, KİŞİLİK|Character=karakter
+[sp2-e73]GÜVEN, ÖZGÜVEN|Confidence=güven, özgüven
+[sp3-e97]İÇLER ACISI|Deplorable=içler acısı, üzücü
+[sp3-e100]UMUTSUZCA|Desperately=umutsuzca, çaresizce
+[sp3-e108]MİZAÇ, KARAKTER|Disposition=mizaç, yaradılış
+[sp3-e121]DUYGU|Emotion=duygu
+[sp3-e134]BEKLEMEK, UMMAK|Expect=beklemek, ummak
+[sp3-e135]BEKLENTİ|Expectation=beklenti
+[sp3-e144]İNANÇ|Faith=inanç
+[sp3-e147]KORKU|Fear=korku, korkmak
+[sp3-e161]DOSTÇA|Friendly=dostça, arkadaşça
+[sp3-e174]AÇGÖZLÜLÜKLE|Greedily=açgözlülükle
+[sp3-e176]HUYSUZ|Grouchy=huysuz, aksi
+[sp3-e178]KALBİ KIRIK|Heartbroken=kalbi kırık
+[sp4-e201]İLGİ, FAİZ|Interest=ilgi, faiz
+[sp4-e202]HOŞGÖRÜSÜZ|Intolerant=hoşgörüsüz
+[sp4-e220]OLGUNLUK|Maturity=olgunluk
+[sp4-e224]ZİHNİYET|Mindset=zihniyet
+[sp5-e327]STRESLİ|Stressful=stresli
+[sp5-e344]DEHŞETE DÜŞMÜŞ|Terrified=dehşete düşmüş
+[sp5-e382]BİLGELİK|Wisdom=bilgelik
+#sp 3 Toplum, Hukuk & Siyaset
+[sp1-s94]SUÇLU|Guilty=suçlu;Culpable=kabahatli
+[sp1-s95]BERAAT ETTİRMEK|Acquit=beraat ettirmek;Exonerate=aklamak;Absolve=temize çıkarmak
+[sp1-s96]KARAR, HÜKÜM|Verdict=hüküm;Ruling=mahkeme kararı;Judgement=yargı
+[sp1-s97]CEZA|Punishment=ceza;Penalty=yaptırım
+[sp1-s99]BAHANE, MAZERET|Excuse=mazeret;Pretext=bahane;Justification=gerekçe
+[sp1-s100]MAHKEME|Court=mahkeme;Tribunal=yargı kurulu
+[sp1-s101]YASA|Law=yasa;Legislation=mevzuat;Statute=kanun
+[sp1-s102]KURTULUŞ|Liberation=kurtuluş;Emancipation=azat, özgürleşme
+[sp1-s103]KÖLELİK, SERFLİK|Serfdom=serflik;Slavery=kölelik;Bondage=esaret
+[sp1-s106]ÇÖKÜŞ, YOZLAŞMA|Decadence=yozlaşma;Degeneration=soysuzlaşma;Corruption=bozulma
+[sp1-s127]KARŞI KARŞIYA GELME|Confrontation=çatışma;Clash=çarpışma;Conflict=anlaşmazlık
+[sp1-s130]DEVRİM|Revolution=devrim;Transformation=dönüşüm
+[sp1-s131]KURUCU|Founder=kurucu;Pioneer=öncü
+[sp1-s138]GÖNÜLLÜ|Volunteer=gönüllü
+[sp1-s140]DÜŞMAN|Enemy=düşman;Foe=hasım;Adversary=rakip, hasım
+[sp1-s141]VATANDAŞ|Citizen=vatandaş;National=(bir ülkenin) vatandaşı, uyruklu
+[sp1-s142]TOPLUM|Society=toplum;Community=topluluk
+[sp1-s143]İNSANLIK|Humanity=insanlık;Mankind=insanoğlu
+[sp1-s159]SİVİL|Civilian=sivil (asker olmayan);Non-combatant=savaşmayan kişi, sivil
+[sp2-e45]SINIR (ÜLKE)|Border=sınır
+[sp2-e49]BÜROKRATİK|Bureaucratic=bürokratik
+[sp2-e62]VATANDAŞLIK|Citizenship=vatandaşlık;Nationality=vatandaşlık, milliyet
+[sp2-e63]YURTTAŞLIKLA İLGİLİ|Civic=yurttaşlıkla ilgili
+[sp2-e68]KOMİSYON|Commission=komisyon
+[sp2-e87]SUÇ|Crime=suç
+[sp2-e96]DEMOKRATİK|Democratic=demokratik
+[sp3-e113]HANEDAN|Dynasty=hanedan
+[sp3-e117]OYLA SEÇMEK|Elect=(oyla) seçmek
+[sp3-e122]İMPARATOR|Emperor=imparator
+[sp3-e132]SÜRGÜN|Exile=sürgün
+[sp3-e133]YABANCI ÜLKEDE YAŞAYAN|Expatriate=yurt dışında yaşayan (kişi)
+[sp3-e152]ATEŞLİ SİLAH|Firearm=ateşli silah
+[sp3-e153]SİLAH|Weapon=silah
+[sp3-e165]KUŞAK, NESİL|Generation=kuşak, nesil
+[sp3-e170]JEOPOLİTİK|Geopolitics=jeopolitik
+[sp3-e171]VALİ|Governor=vali
+[sp3-e172]BELEDİYE BAŞKANI|Mayor=belediye başkanı
+[sp3-e186]BAĞIMSIZLIK|Independence=bağımsızlık
+[sp3-e192]SAKİN, OTURAN|Inhabitant=sakin, oturan kişi;Resident=sakin, oturan kişi
+[sp4-e197]MÜFETTİŞ|Inspector=müfettiş
+[sp4-e208]LİDER|Leader=lider, önder
+[sp4-e222]ÜYE|Member=üye
+[sp4-e223]ÜYELİK|Membership=üyelik
+[sp4-e229]CİNAYET (SUÇ), ÖLDÜRMEK|Murder=cinayet, öldürmek
+[sp4-e234]ULUS|Nation=ulus
+[sp4-e241]İTİRAZ|Objection=itiraz
+[sp4-e244]RESMÎ, YETKİLİ|Official=resmî, yetkili (kişi)
+[sp4-e248]DEVİRMEK (HÜKÛMET)|Overthrow=(hükûmeti) devirmek
+[sp4-e256]BARIŞÇIL|Peaceful=barışçıl
+[sp4-e262]SİYASİ|Political=siyasi
+[sp4-e265]NÜFUS|Population=nüfus
+[sp4-e267]GELECEK KUŞAKLAR|Posterity=gelecek kuşaklar
+[sp4-e268]YOKSULLUK|Poverty=yoksulluk
+[sp4-e275]HAPİSHANE|Prison=hapishane
+[sp4-e276]MAHKÛM|Prisoner=mahkûm
+[sp4-e278]KORUMA|Protection=koruma, güvence
+[sp4-e279]PROTESTO|Protest=protesto (etmek)
+[sp4-e288]İSYAN, AYAKLANMA|Rebellion=isyan, ayaklanma
+[sp5-e292]REFORMCU|Reformist=reformcu
+[sp5-e293]DÜZENLEMEK, DENETLEMEK|Regulate=düzenlemek, denetlemek
+[sp5-e297]SORUMLULUK|Responsibility=sorumluluk
+[sp5-e300]SOYGUN|Robbery=soygun, hırsızlık
+[sp5-e304]GÜVENLİK, EMNİYET|Safety=güvenlik, emniyet;Security=güvenlik
+[sp5-e312]YERLEŞİMCİ|Settler=yerleşimci
+[sp5-e316]SOSYOEKONOMİK|Socioeconomic=sosyoekonomik
+[sp5-e317]DAYANIŞMA|Solidarity=dayanışma
+[sp5-e321]CASUS|Spy=casus
+[sp5-e324]KALIP YARGI|Stereotype=kalıp yargı
+[sp5-e330]ALT KÜLTÜR|Subculture=alt kültür
+[sp5-e331]BANLİYÖYE AİT|Suburban=banliyöye ait
+[sp5-e347]TEHDİT|Threat=tehdit
+[sp5-e348]TEHDİT ETMEK|Threaten=tehdit etmek
+[sp5-e361]ASKERÎ BİRLİKLER|Troops=askerler, askerî birlikler
+[sp5-e367]ADALETSİZ|Unfair=adaletsiz
+[sp5-e369]KENTSEL|Urban=kentsel
+[sp5-e371]VETO ETMEK|Veto=veto etmek
+[sp5-e374]ŞİDDET|Violence=şiddet
+#sp 4 Ekonomi & İş
+[sp1-s89]DEĞER|Value=değer;Worth=değer, kıymet, -e değer
+[sp1-s110]KRİZ, DURGUNLUK|Crisis=kriz;Recession=ekonomik durgunluk;Slump=ani düşüş
+[sp1-s111]ENFLASYON|Inflation=enflasyon
+[sp1-s112]YATIRIM|Investment=yatırım
+[sp1-s113]TİCARET|Trade=ticaret;Commerce=ticaret, alışveriş
+[sp1-s114]EKONOMİK|Economic=ekonomiyle ilgili;Financial=mali
+[sp1-s115]REKABET|Competition=rekabet;Rivalry=çekişme
+[sp1-s116]MÜŞTERİ|Customer=müşteri;Client=danışan, müvekkil
+[sp1-s117]PARA BİRİMİ|Currency=para birimi;Money=para
+[sp1-s118]ÜRETİM|Production=üretim;Manufacture=imalat;Output=çıktı
+[sp1-s132]USTA|Master=usta;Expert=uzman;Virtuoso=virtüöz
+[sp1-s133]BECERİ|Skill=beceri;Ability=yetenek;Competence=yeterlik
+[sp1-s158]YATIRIM YAPMAK|Invest=yatırım yapmak;Fund=finanse etmek, fon sağlamak;Finance=finanse etmek
+[sp2-e3]MUHASEBECİ|Accountant=muhasebeci
+[sp2-e4]MUHASEBECİLİK|Accountancy=muhasebecilik
+[sp2-e9]REKLAMINI YAPMAK|Advertise=reklamını yapmak, tanıtmak
+[sp2-e11]AJANS, KURUM|Agency=ajans, kurum
+[sp2-e24]ATAMAK|Appoint=atamak
+[sp2-e29]ASİSTAN, YARDIMCI|Assistant=asistan, yardımcı
+[sp2-e54]YÜK, SEVKİYAT|Cargo=yük, kargo;Shipment=sevkiyat, gönderi
+[sp2-e66]SİKKE, MADENÎ PARA|Coin=madenî para, sikke
+[sp2-e77]İNŞAAT, YAPIM|Construction=inşaat, yapım
+[sp2-e78]TÜKETİCİ|Consumer=tüketici
+[sp2-e80]SÖZLEŞME, (HASTALIK) KAPMAK|Contract=sözleşme, (hastalık) kapmak
+[sp3-e110]DAĞITMAK|Distribute=dağıtmak
+[sp3-e114]PARA KAZANMAK|Earn=(para) kazanmak
+[sp3-e118]AMBARGO|Embargo=ambargo
+[sp3-e123]ÇALIŞAN, PERSONEL|Employee=çalışan;Personnel=personel
+[sp3-e136]MASRAF, GİDER|Expense=masraf, gider
+[sp3-e137]PAHALI|Expensive=pahalı
+[sp3-e139]İHRAÇ ETMEK|Export=ihraç etmek, ihracat
+[sp3-e140]İTHAL ETMEK|Import=ithal etmek, ithalat
+[sp3-e189]ENDÜSTRİ, SANAYİ|Industry=sanayi, sektör
+[sp4-e209]ÖDÜNÇ VERMEK|Lend=ödünç vermek
+[sp4-e211]RUHSAT, EHLİYET|Licence=ruhsat, ehliyet
+[sp4-e216]YÖNETİM|Management=yönetim;Administration=yönetim, idare
+[sp4-e221]TAMİRCİ|Mechanic=tamirci
+[sp4-e249]SAHİP|Owner=sahip
+[sp4-e261]BORU HATTI|Pipeline=boru hattı
+[sp4-e277]ÜRETİCİ|Producer=üretici
+[sp5-e318]KAYNAK, REZERV|Reserve=rezerv, yedek
+[sp5-e319]UZMANLAŞMAK|Specialize=uzmanlaşmak
+[sp5-e340]GÖREV|Task=görev
+[sp5-e341]TELEKOMÜNİKASYON|Telecommunication=telekomünikasyon
+[sp5-e354]TÜCCAR|Trader=tüccar
+[sp5-e366]İŞSİZLİK|Unemployment=işsizlik
+[sp5-e377]ÜCRET, MAAŞ|Wage=ücret;Salary=maaş
+#sp 5 Doğa & Çevre
+[sp1-s119]VERİMLİLİK (TOPRAK)|Fertility=verimlilik;Productivity=üretkenlik
+[sp1-s152]FOSİL, KALINTI|Fossil=fosil;Remains=kalıntılar
+[sp1-s153]CANLI VARLIK|Organism=organizma;Creature=yaratık, canlı
+[sp1-s154]İKLİMSEL|Climatic=iklimle ilgili;Meteorological=meteorolojik
+[sp2-e14]KEHRİBAR|Amber=kehribar
+[sp2-e52]KAMUFLAJ|Camouflage=kamuflaj
+[sp2-e64]KIYI, SAHİL|Coast=kıyı, sahil;Shore=kıyı, sahil;Coastline=kıyı şeridi
+[sp2-e65]KIYIYA AİT|Coastal=kıyıdaki, kıyıya ait
+[sp2-e75]KOZALAKLI AĞAÇ|Conifer=kozalaklı ağaç
+[sp2-e76]ÇEVRE KORUYUCU|Conservationist=çevre koruyucu
+[sp2-e79]KİRLETMEK|Contaminate=kirletmek
+[sp3-e106]FELAKET|Disaster=felaket
+[sp3-e148]TÜY (KUŞ)|Feather=(kuş) tüyü
+[sp3-e151]YÜZGEÇ|Fin=yüzgeç
+[sp3-e155]FİYORT|Fjord=fiyort
+[sp3-e162]KÜRK|Fur=kürk
+[sp3-e164]GAZ|Gas=gaz
+[sp3-e167]COĞRAFİ|Geographical=coğrafi
+[sp3-e168]JEOLOJİK|Geological=jeolojik
+[sp3-e175]SERA|Greenhouse=sera
+[sp3-e177]ANİ RÜZGÂR|Gust=ani rüzgâr
+[sp3-e182]HÖRGÜÇ|Hump=hörgüç
+[sp4-e207]ÇÖP SAHASI|Landfill=çöp sahası
+[sp4-e225]MADEN OCAĞI|Mine=maden (ocağı)
+[sp4-e246]ORGANİK|Organic=organik
+[sp4-e259]FOTOSENTEZ|Photosynthesis=fotosentez
+[sp4-e263]KİRLETİCİ MADDE|Pollutant=kirletici (madde)
+[sp4-e264]KİRLİLİK|Pollution=kirlilik
+[sp5-e299]KÜKREME|Roar=kükreme, kükremek
+[sp5-e320]SÜNGERİMSİ|Spongy=süngerimsi
+[sp5-e335]SÜRDÜRÜLEBİLİRLİK|Sustainability=sürdürülebilirlik
+[sp5-e336]SÜRÜ (BÖCEK)|Swarm=(böcek) sürüsü
+[sp5-e342]ILIMAN|Temperate=ılıman
+[sp5-e349]KERESTE|Timber=kereste
+[sp5-e352]SAĞANAK (YAĞMUR)|Torrential=sağanak (yağmur)
+[sp5-e362]TROPİKAL|Tropical=tropikal
+[sp5-e365]YER ALTI|Underground=yer altı
+[sp5-e368]MEVSİM DIŞI|Unseasonable=mevsim dışı
+[sp5-e370]BİTKİYLE KAPLI|Vegetated=bitkiyle kaplı
+[sp5-e373]ÜZÜM BAĞI|Vineyard=üzüm bağı
+[sp5-e378]SULAK ALAN|Wetland=sulak alan
+[sp5-e379]BALİNA AVCISI|Whaler=balina avcısı
+[sp5-e381]YABAN, EL DEĞMEMİŞ DOĞA|Wilderness=el değmemiş doğa, yaban
+#sp 6 Bilim & Eğitim
+[sp1-s17]ATIF, REFERANS|Reference;Citation;Mention;Allusion
+[sp1-s25]YORUMLAMA|Interpretation;Explanation;Understanding;Analysis
+[sp1-s129]İCAT|Invention=icat;Innovation=yenilik;Creation=yaratım
+[sp1-s135]GÖZLEM, İZLEME|Observation=gözlem;Monitoring=takip;Surveillance=gözetim
+[sp1-s136]DENEY|Experiment=deney;Trial=deneme;Test=sınama
+[sp1-s137]ANALİZ ETMEK|Analyze=çözümlemek;Examine=incelemek
+[sp2-e12]ETKEN MADDE|Agent=etken (madde), temsilci
+[sp2-e19]ANTROPOLOG|Anthropologist=antropolog
+[sp2-e20]ARKEOLOG|Archaeologist=arkeolog
+[sp2-e21]SOSYOLOG|Sociologist=sosyolog
+[sp2-e22]FİLOZOF, DÜŞÜNÜR|Philosopher=filozof;Thinker=düşünür
+[sp2-e28]DEĞERLENDİRME|Assessment=değerlendirme
+[sp2-e30]VARSAYIM|Assumption=varsayım
+[sp2-e31]GÖKBİLİM|Astronomy=gökbilim, astronomi
+[sp2-e32]GÖKBİLİMSEL|Astronomical=gökbilimsel, astronomik
+[sp2-e43]BİYOLOG|Biologist=biyolog
+[sp2-e59]KİMYASAL MADDE|Chemical=kimyasal (madde)
+[sp2-e70]KARŞILAŞTIRMA|Comparison=karşılaştırma
+[sp2-e72]KOMPOZİSYON, DENEME|Composition=kompozisyon, yazı;Essay=deneme, makale
+[sp2-e83]REHBER, DANIŞMAN|Counselor=danışman, rehber öğretmen
+[sp2-e89]KRİSTALLEŞME|Crystallization=kristalleşme
+[sp2-e91]MÜFREDAT|Curriculum=müfredat
+[sp2-e95]TANIM|Definition=tanım
+[sp3-e107]BİLİM DALI, DİSİPLİN|Discipline=bilim dalı, disiplin
+[sp3-e112]DOKTORA|Doctorate=doktora
+[sp3-e116]EĞİTİM|Education=eğitim
+[sp3-e125]KAYDOLMAK|Enrol=kaydolmak
+[sp3-e128]KANIT|Evidence=kanıt
+[sp3-e130]SINAV, İNCELEME|Examination=sınav, inceleme
+[sp3-e141]ETKEN, FAKTÖR|Factor=etken, faktör
+[sp3-e142]FAKÜLTE|Faculty=fakülte
+[sp3-e158]AKICILIK|Fluency=akıcılık
+[sp3-e159]DİPNOT|Footnote=dipnot
+[sp3-e166]GEN|Gene=gen
+[sp3-e169]GEOMETRİ|Geometry=geometri
+[sp4-e206]LABORATUVAR|Laboratory=laboratuvar
+[sp4-e210]KÜTÜPHANE|Library=kütüphane
+[sp4-e227]KARIŞIM|Mixture=karışım
+[sp4-e237]KAVRAM, FİKİR|Notion=kavram, fikir;Idea=fikir
+[sp4-e238]NÜKLEER|Nuclear=nükleer
+[sp4-e242]GÖZLEMLEMEK|Observe=gözlemlemek
+[sp4-e258]OLGU|Phenomenon=olgu (çoğulu: phenomena)
+[sp4-e274]SUNUM|Presentation=sunum
+[sp4-e284]ALINTI|Quotation=alıntı
+[sp4-e285]RADYOAKTİF|Radioactive=radyoaktif
+[sp5-e295]TEMSİL, CANLANDIRMA|Representation=temsil, canlandırma
+[sp5-e302]DÖNME|Rotation=dönme
+[sp5-e306]BURS|Scholarship=burs
+[sp5-e307]OKULLA İLGİLİ, AKADEMİK|Scholastic=okulla ilgili, akademik
+[sp5-e338]SENTEZ|Synthesis=sentez
+[sp5-e345]TEORİ, KURAM|Theory=teori, kuram
+[sp5-e346]TEZ|Thesis=tez
+[sp5-e357]ÇEVİRİ|Translation=çeviri
+#sp 7 Kültür & Günlük Hayat
+[sp1-s83]GÜNLÜK|Daily=günlük;Everyday=gündelik
+[sp1-s144]EFSANE|Legend=efsane;Myth=mit
+[sp1-s156]CANLI, AYRINTILI (ANLATIM)|Graphic=tüm ayrıntılarıyla, çarpıcı;Vivid=canlı;Explicit=apaçık
+[sp2-e8]YETİŞKİN|Adult=yetişkin
+[sp2-e23]APARTMAN DAİRESİ|Apartment=apartman dairesi
+[sp2-e25]RANDEVU|Appointment=randevu
+[sp2-e26]MİMAR|Architect=mimar
+[sp2-e27]TARİHÎ ESER|Artifact=tarihî eser, insan yapımı nesne
+[sp2-e34]İLGİ ÇEKEN YER, CAZİBE|Attraction=ilgi çeken yer, cazibe
+[sp2-e35]YAZAR|Author=yazar;Writer=yazar
+[sp2-e36]ROMANCI|Novelist=romancı
+[sp2-e37]ÖDÜL|Award=ödül
+[sp2-e40]PİL, AKÜ|Battery=pil, akü
+[sp2-e42]BİYOGRAFİ|Biography=biyografi
+[sp2-e44]DOĞUM YERİ|Birthplace=doğum yeri
+[sp2-e50]GÖMMEK|Bury=gömmek
+[sp2-e55]KARİKATÜR|Caricature=karikatür
+[sp2-e57]BODRUM, MAHZEN|Cellar=bodrum, mahzen
+[sp2-e60]ÇOCUKLUK|Childhood=çocukluk
+[sp2-e67]KOLEKSİYON|Collection=koleksiyon
+[sp2-e69]YOLDAŞ, ARKADAŞ|Companion=yoldaş, arkadaş
+[sp2-e82]KULÜBE, KÜÇÜK EV|Cottage=kulübe, küçük ev
+[sp2-e84]ÇARPMAK, KAZA YAPMAK|Crash=çarpmak, kaza yapmak
+[sp2-e85]EMEKLEMEK|Crawl=emeklemek
+[sp2-e86]MÜRETTEBAT|Crew=mürettebat
+[sp2-e90]KÜLTÜREL|Cultural=kültürel
+[sp3-e101]VARIŞ YERİ|Destination=varış yeri
+[sp3-e103]GÜNLÜK, AJANDA|Diary=günlük, ajanda
+[sp3-e111]DALMAK|Dive=dalmak, dalış
+[sp3-e115]YENİLEBİLİR|Edible=yenilebilir
+[sp3-e143]MASALSI|Fairy-tale=masalsı, peri masalı
+[sp3-e145]ÜN, ŞÖHRET|Fame=ün, şöhret
+[sp3-e146]İTİBAR, ÜN|Reputation=itibar, ün
+[sp3-e149]FERİBOT|Ferry=feribot
+[sp3-e154]İTFAİYECİ|Firefighter=itfaiyeci
+[sp3-e157]UÇUŞ|Flight=uçuş
+[sp3-e163]MOBİLYA|Furniture=mobilya
+[sp3-e187]KAPALI ALANDA|Indoor=kapalı alanda olan, iç mekân
+[sp3-e188]AÇIK HAVADA|Outdoor=açık havada olan, dış mekân
+[sp4-e205]MÜCEVHER, TAKI|Jewellery=mücevher, takı
+[sp4-e213]EDEBÎ|Literary=edebî, edebiyatla ilgili
+[sp4-e218]EVLİLİK|Marriage=evlilik
+[sp4-e219]EVLENMEK|Marry=evlenmek
+[sp4-e231]GİZEM|Mystery=gizem
+[sp4-e232]EFSANEVİ|Mythical=efsanevi
+[sp4-e233]ANLATI, ÖYKÜLEYİCİ|Narrative=anlatı, öyküleyici
+[sp4-e235]KOMŞU|Neighbour / Neighbor=komşu
+[sp4-e250]PARAŞÜT|Parachute=paraşüt
+[sp4-e251]EBEVEYNE AİT|Parental=ebeveyne ait
+[sp4-e253]YOLCU|Passenger=yolcu
+[sp4-e257]PERFORMANS|Performance=performans, gösteri
+[sp4-e260]İSKELE|Pier=iskele
+[sp4-e281]YAYINCI|Publisher=yayıncı
+[sp4-e283]SIRA, KUYRUK|Queue=sıra, kuyruk
+[sp5-e291]HAKEM|Referee=hakem
+[sp5-e301]AŞK HİKÂYESİ|Romance=aşk hikâyesi, romantizm
+[sp5-e303]RUTİN|Routine=rutin, günlük düzen
+[sp5-e309]HEYKELTIRAŞ|Sculptor=heykeltıraş
+[sp5-e322]LEKE|Stain=leke
+[sp5-e339]KALKIŞ|Take-off=kalkış
+[sp5-e351]MEZAR|Tomb=mezar
+[sp5-e353]TURNUVA|Tournament=turnuva
+[sp5-e355]GELENEK|Tradition=gelenek
+[sp5-e359]ULAŞIM, TAŞIMA|Transportation=ulaşım, taşıma;Transport=ulaşım, taşımak
+[sp5-e372]İZLEYİCİ|Viewer=izleyici
+[sp5-e375]GÖRSEL|Visual=görsel
+[sp5-e376]SESLE İLGİLİ|Vocal=sesle ilgili
+[sp5-e380]DUL KALMIŞ|Widowed=dul kalmış
+#sp 8 Genel Kelimeler
+[sp1-s1]İSTEKSİZCE|Reluctantly;Unwillingly;Halfheartedly;Hesitantly
+[sp1-s4]AŞIRI BİR ŞEKİLDE|Extremely;Excessively;Exceedingly;Exceptionally
+[sp1-s8]RAHATSIZLIK|Disturbance;Disruption;Interference;Disorder
+[sp1-s14]DUYARLI|Susceptible;Vulnerable;Sensitive;Prone;Receptive
+[sp1-s16]GÖRECELİ|Relative;Comparative;Proportional
+[sp1-s19]ÖNCELİKLE|Primarily;Mainly;Chiefly;Principally;Predominantly
+[sp1-s21]TAM OLARAK|Precisely;Exactly;Accurately;Specifically
+[sp1-s23]ÖZELLİKLE|Notably;Especially;Particularly;Markedly
+[sp1-s26]SÜRESİZ|Indefinitely;Endlessly;Infinitely;Unlimited
+[sp1-s27]GELİŞME|Improvement;Enhancement;Advancement;Progress
+[sp1-s31]ÖNEMLİ ÖLÇÜDE|Considerably;Significantly;Substantially;Markedly
+[sp1-s34]KABUL|Admission;Acceptance;Entry
+[sp1-s35]DOĞRU OLARAK|Accurately;Precisely;Correctly;Exactly
+[sp1-s37]ALIKOYMAK|Withhold;Retain;Keep back
+[sp1-s38]SAVUNMASIZ|Vulnerable;Susceptible;Exposed;Defenceless
+[sp1-s39]OLASI OLMAYAN|Unlikely;Improbable;Doubtful
+[sp1-s41]SIKICA|Tightly;Firmly;Securely;Closely
+[sp1-s43]TAMAMLAMAK|Supplement;Complement;Add to
+[sp1-s44]UYGUN ŞEKİLDE|Suitably;Appropriately;Properly
+[sp1-s46]SONRAKİ|Subsequent;Following;Later;Succeeding
+[sp1-s47]SADECE|Solely;Only;Exclusively;Merely
+[sp1-s75]ÇARPICI BİÇİMDE|Dramatically=çarpıcı biçimde;Drastically=köklü biçimde;Strikingly=göze çarpacak şekilde
+[sp1-s76]ZIT, KARŞIT|Opposite=zıt;Contrary=aksi;Reverse=ters
+[sp1-s77]BÜYÜK ÖLÇÜDE|Largely=büyük ölçüde;Greatly=fazlasıyla;Mostly=çoğunlukla
+[sp1-s78]GENELLİKLE|Generally=genellikle;Usually=çoğunlukla;Typically=tipik olarak
+[sp1-s79]DEĞİŞMEZ BİÇİMDE|Invariably=daima;Consistently=istikrarlı biçimde
+[sp1-s80]SÜREKLİ|Constantly=sürekli;Continually=durmadan;Perpetually=aralıksız
+[sp1-s81]MUHTEMELEN|Probably=muhtemelen;Presumably=tahminen
+[sp1-s82]ETKİLİ BİÇİMDE|Effectively=etkili biçimde;Successfully=başarılı biçimde
+[sp1-s84]FAYDA|Benefit=fayda;Advantage=avantaj;Merit=değer, üstünlük
+[sp1-s85]DEZAVANTAJ|Drawback=sakınca;Disadvantage=dezavantaj;Downside=olumsuz yan
+[sp1-s86]KAZANÇ, KAZANMAK|Gain=kazanç, kazanmak;Acquire=edinmek;Obtain=elde etmek
+[sp1-s87]DÖNÜM NOKTASI|Milestone=dönüm noktası, kilometre taşı;Turning point=dönüm noktası
+[sp1-s88]BÜYÜME|Growth=büyüme;Expansion=genişleme
+[sp1-s98]HAK ETMEK|Deserve=hak etmek;Merit=layık olmak
+[sp1-s104]KÜÇÜMSENMİŞ|Underrated=değeri bilinmemiş;Undervalued=değeri az biçilmiş
+[sp1-s109]YOĞUN, ŞİDDETLİ|Intense=şiddetli;Severe=ağır, sert;Fierce=sert, hararetli
+[sp1-s120]HIZLANDIRMAK|Hasten=çabuklaştırmak;Accelerate=hızlandırmak;Expedite=süreci hızlandırmak
+[sp1-s121]ALIKONMA, TUTULMA|Retention=tutulma;Preservation=korunma
+[sp1-s122]DOLAŞIMDA OLMAK, AKMAK|Circulate=dolaşmak (kan, su, para);Flow=akmak
+[sp1-s123]OLUŞMAK|Consist=oluşmak (consist of);Comprise=kapsamak;Compose=oluşturmak
+[sp1-s124]KATKIDA BULUNMAK|Contribute=katkıda bulunmak;Add=eklemek
+[sp1-s125]BENZEMEK|Resemble=benzemek;Look like=gibi görünmek
+[sp1-s128]BAĞLANTI|Connection=bağlantı;Link=bağ;Association=ilişki
+[sp1-s134]AMAÇ, HEDEF|Goal=hedef;Aim=amaç;Objective=amaç, hedef
+[sp1-s139]RİSK|Risk=risk;Hazard=tehlike;Peril=büyük tehlike
+[sp1-s145]ÖZ, CEVHER|Quintessence=en saf öz;Essence=öz;Epitome=en iyi örnek
+[sp1-s151]SESSİZLİK|Silence=sessizlik;Stillness=durgunluk
+[sp2-e1]BOL MİKTARDA BULUNMAK|Abound=bol miktarda bulunmak
+[sp2-e2]ERİŞİM|Access=erişim, erişmek
+[sp2-e10]DAHA SONRA, ARDINDAN|Afterwards=daha sonra, ardından
+[sp2-e18]YILLIK|Annual=yıllık, her yıl olan
+[sp2-e33]ÇEKMEK, İLGİ ÇEKMEK|Attract=çekmek, ilgi çekmek
+[sp2-e38]DENGE|Balance=denge
+[sp2-e39]KURTARMAK|Rescue=kurtarmak, kurtarma
+[sp2-e41]BAŞLANGIÇ|Beginning=başlangıç
+[sp2-e46]CANLILIK, ZIPLAMA|Bounce=canlılık, zıplama
+[sp2-e56]BOŞLUK, OYUK|Cavity=boşluk, oyuk
+[sp2-e61]SEÇİM, SEÇME|Choice=seçim, seçenek;Selection=seçim, seçme
+[sp2-e74]BİR ARAYA GELMEK|Congregate=bir araya gelmek, toplanmak
+[sp2-e81]KATKI|Contribution=katkı
+[sp2-e92]ALDATICI|Deceptive=aldatıcı
+[sp2-e93]KARAR VERMEK|Decide=karar vermek
+[sp2-e94]KARAR|Decision=karar
+[sp3-e98]DERİNLİK|Depth=derinlik
+[sp3-e99]ARZU EDİLİR, İSTENEN|Desirable=arzu edilir, istenen
+[sp3-e102]AYRINTI|Detail=ayrıntı
+[sp3-e104]ZORLUK|Difficulty=zorluk, güçlük
+[sp3-e109]ÇARPITMA|Distortion=çarpıtma, bozulma
+[sp3-e120]ACİL DURUM|Emergency=acil durum
+[sp3-e126]ÇAĞ, DÖNEM|Era=çağ, dönem;Period=dönem
+[sp3-e127]OLAY|Event=olay, etkinlik
+[sp3-e129]ABARTMA|Exaggeration=abartma
+[sp3-e131]DEĞİŞ TOKUŞ|Exchange=değiş tokuş (etmek)
+[sp3-e138]PATLAMAK|Explode=patlamak
+[sp3-e150]SÜZMEK, FİLTRE|Filter=süzmek, filtre
+[sp3-e156]ESNEKLİK|Flexibility=esneklik
+[sp3-e160]SONSUZA DEK|Forever=sonsuza dek
+[sp3-e173]GÖRKEMLİ|Grand=görkemli, büyük
+[sp3-e180]YATAY|Horizontal=yatay
+[sp3-e183]BELİRLENEBİLİR|Identifiable=tanımlanabilir, belirlenebilir
+[sp3-e184]OLGUNLAŞMAMIŞ|Immature=olgunlaşmamış
+[sp3-e185]YETERSİZLİK, YAPAMAMA|Inability=yapamama, yetersizlik
+[sp3-e191]AKIN|Influx=akın
+[sp4-e194]İÇTEKİ - İÇ|Inner=iç, içteki
+[sp4-e195]DIŞTAKİ - DIŞ|Outer=dış, dıştaki
+[sp4-e196]ISRAR ETMEK|Insist=ısrar etmek
+[sp4-e198]KURMAK, TAKMAK (CİHAZ)|Install=(cihaz) kurmak, takmak
+[sp4-e199]AMAÇLAMAK, NİYET ETMEK|Intend=amaçlamak, niyet etmek
+[sp4-e200]ETKİLEŞMEK|Interact=etkileşmek
+[sp4-e203]ORTAYA ÇIKIŞ, TANITMA|Introduction=tanıtma, ortaya çıkış, giriş
+[sp4-e212]OLASILIK, ŞANS|Likelihood=olasılık;Chance=şans, olasılık
+[sp4-e214]YÜKLEMEK, YÜK|Load=yüklemek, yük
+[sp4-e217]TARZ, BİÇİM|Manner=tarz, biçim
+[sp4-e226]EN AZA İNDİRMEK|Minimize=en aza indirmek
+[sp4-e228]HAREKET, AKIM|Movement=hareket, akım
+[sp4-e243]MEYDANA GELMEK|Occur=meydana gelmek;Happen=meydana gelmek, olmak
+[sp4-e245]ZORLU DENEYİM, ÇİLE|Ordeal=çile, zorlu deneyim
+[sp4-e247]AĞIR BASMAK|Override=ağır basmak, geçersiz kılmak
+[sp4-e252]BELİRLİ, ÖZEL|Particular=belirli, özel
+[sp4-e254]GEÇİT, YOL|Pathway=geçit, yol
+[sp4-e255]KALIP, DÜZEN|Pattern=kalıp, düzen
+[sp4-e266]SAHİP OLMAK|Possess=sahip olmak
+[sp4-e269]UYGULAMA, PRATİK|Practice=uygulama, pratik
+[sp4-e270]ÖNLEM|Precaution=önlem
+[sp4-e272]ERKEN, VAKİTSİZ|Premature=erken, vakitsiz
+[sp4-e273]HAZIRLAMAK|Prepare=hazırlamak
+[sp4-e282]HAK KAZANMAK|Qualify=hak kazanmak, koşulu karşılamak
+[sp4-e286]KOLAYCA|Readily=kolayca, hemen;Easily=kolayca
+[sp4-e287]YENİDEN DÜZENLEMEK|Rearrange=yeniden düzenlemek
+[sp5-e289]TEKRARLAMAK, NÜKSETMEK|Recur=tekrarlamak, nüksetmek
+[sp5-e290]TEKRAR|Repetition=tekrar
+[sp5-e294]BAĞIMLILIK, GÜVENME|Reliance=bağımlılık, güvenme
+[sp5-e298]RESTORE ETMEK, ONARMAK|Restore=restore etmek, onarmak
+[sp5-e308]ÇİZMEK, TIRMALAMAK|Scratch=çizmek, tırmalamak
+[sp5-e310]GİBİ GÖRÜNMEK|Seem=gibi görünmek
+[sp5-e311]SEÇİCİ|Selective=seçici
+[sp5-e313]ŞEKİL, BİÇİMLENDİRMEK|Shape=şekil, biçimlendirmek
+[sp5-e314]KONUMLANMIŞ|Situated=konumlanmış, bulunan
+[sp5-e315]DURUM, VAZİYET|Situation=durum, vaziyet
+[sp5-e323]STANDART, DÜZEY|Standard=standart, düzey
+[sp5-e326]STRATEJİK OLARAK|Strategically=stratejik olarak
+[sp5-e328]SIKI SIKIYA, KESİNLİKLE|Strictly=sıkı sıkıya, kesinlikle
+[sp5-e329]YAPI|Structure=yapı
+[sp5-e343]EĞİLİMİNDE OLMAK|Tend=eğiliminde olmak
+[sp5-e356]DÖNÜŞTÜRMEK|Transform=dönüştürmek
+[sp5-e363]TİPİK|Typical=tipik
+[sp5-e364]RAHATSIZ (EDİCİ)|Uncomfortable=rahatsız (edici)
 `;
 const TRM={"adj": {"Important": "Önemli", "Critical": "Kritik, çok önemli", "Vital": "Hayati", "Crucial": "Çok önemli, kritik", "Paramount": "En önemli, üstün", "Necessary": "Gerekli", "Essential": "Gerekli, temel, elzem", "Fundamental": "Temel, esas", "Required": "Gerekli", "Basic": "Temel", "Primary": "Birincil, temel", "Strange": "Tuhaf", "Odd": "Acayip", "Weird": "Garip", "Bizarre": "Tuhaf", "Peculiar": "Garip", "Huge": "Dev, iri, kocaman", "Vast": "Engin, muazzam", "Immense": "Devasa", "Giant": "Devasa", "Gigantic": "Çok büyük, ihtişamlı", "Mighty": "Ulu, dev", "Compulsory": "Zorunlu", "Mandatory": "Zorunlu", "Obligatory": "Zorunlu", "Enforced": "Zorunlu, zorla uygulanan", "Imperative": "Zorunlu, elzem", "Sudden": "Ani", "Abrupt": "Ani", "Immediate": "Hemen, anında; yakın", "Steady": "İstikrarlı", "Stable": "İstikrarlı", "Consistent": "Tutarlı", "Fixed": "Sabit", "Persistent": "Israrlı, kalıcı, sürekli", "Abundant": "Bol", "Numerous": "Çok sayıda", "Plenty": "Çok", "Ample": "Bol, yeterli", "Considerable": "Kayda değer", "Substantial": "Hatırı sayılır", "Brilliant": "Zeki", "Fascinating": "Büyüleyici, çok ilginç", "Impressive": "Etkileyici", "Picturesque": "Pitoresk, resim gibi güzel", "Remarkable": "Kayda değer, dikkate değer", "Striking": "Çarpıcı", "Charming": "Büyüleyici, çekici", "Alluring": "Çekici, cezbedici", "Hazardous": "Tehlikeli", "Harmful": "Zararlı", "Detrimental": "Zararlı", "Malignant": "Kötü huylu, zararlı", "Benign": "Zararsız, iyi huylu", "Gentle": "Nazik, yumuşak", "Helpful": "Yararlı", "Innocent": "Masum", "Talented": "Yetenekli", "Gifted": "Yetenekli", "Versatile": "Çok yönlü", "Competent": "Yetkin, ehil", "Famous for": "Ünlü, iyi bilinen", "Illustrious": "Şanlı, ünlü", "Eminent": "Seçkin, ünlü", "Distinct": "Belirgin, farklı, ayrı", "Lucrative": "Kârlı, kazançlı", "Profitable": "Kârlı, kazançlı", "Gainful": "Kârlı, kazançlı", "Fruitful": "Verimli, yararlı", "Thriving": "Gelişen, büyüyen, serpilen", "Flourishing": "Gelişen, büyüyen, serpilen", "Little": "Çok az", "Few": "Çok az", "Tiny": "Çok küçük", "Meagre": "Az, yetersiz, kıt", "Negligible": "İhmal edilebilir, önemsiz", "Insignificant": "Önemsiz", "Invaluable": "Paha biçilmez, çok değerli", "Precious": "Kıymetli", "Priceless": "Paha biçilemez", "Prosperous": "Zengin", "Wealthy": "Zengin", "Rich": "Zengin", "Affluent": "Zengin", "Instant": "Anlık, anında", "Quick": "Hızlı", "Rapid": "Hızlı", "Fast": "Hızlı", "Swift": "Hızlı, tez canlı", "Prompt": "Hızlı, dakik, anında", "Various": "Çeşitli", "Varied": "Çeşitli", "Diverse": "Çeşitli, farklı", "Divergent": "Farklı, ayrı", "Miscellaneous": "Çeşitli", "Separate": "Ayrı, farklı", "Different": "Farklı", "Novel": "Yeni, yenilikçi", "Innovative": "Yenilikçi", "New": "Yeni", "Fresh": "Yeni, taze", "Latest": "En son", "Adverse": "Olumsuz, ters", "Destructive": "Yıkıcı", "Profound (impact)": "Derin, çok büyük", "Neutral": "Tarafsız", "Impartial": "Tarafsız", "Indifferent to": "Kayıtsız, ilgisiz", "Careful": "Dikkatli", "Cautious": "Dikkatli, temkinli", "Meticulous": "Titiz, dikkatli", "Temporary": "Geçici", "Momentary": "Anlık, kısa süreli", "Brief": "Kısa", "Clear": "Açık", "Apparent": "Belli, bariz", "Evident": "Açık, belli", "Hostile": "Düşmanca, elverişsiz", "Aggressive": "Saldırgan, agresif", "Antagonistic": "Düşmanca, karşıt", "Belligerent": "Saldırgan, agresif", "Inhospitable": "Yaşama elverişsiz", "Random": "Rastgele", "Accidental": "Kazara, tesadüfen", "Arbitrary": "Keyfi, gelişigüzel", "Broke": "Parasız", "Humble": "Mütevazı", "Moderate": "Ilımlı, orta", "Modest": "Mütevazı", "Real": "Gerçek", "Genuine": "Gerçek", "Authentic": "Gerçek, orijinal", "Original": "Orijinal, özgün; ilk", "Dangerous": "Tehlikeli", "Reasonable": "Makul, mantıklı", "Logical": "Mantıklı", "Acceptable": "Kabul edilebilir", "Plausible": "Akla yatkın, makul", "Practical": "Pratik, uygulanabilir", "Sound": "Sağlam, mantıklı", "Vague": "Belirsiz", "Ambiguous": "Belirsiz, muğlak", "Unclear": "Açık olmayan", "Obscure": "Belirsiz, anlaşılmaz", "Implicit": "Örtük, üstü kapalı", "Fertile": "Verimli, bereketli, doğurgan", "Productive": "Verimli, üretken", "Legitimate": "Yasal, meşru", "Applicable": "Uygulanabilir, geçerli", "Solid": "Katı, sağlam; (kanıt) geçerli", "Invalid": "Geçersiz", "Fragile": "Kırılgan", "Vulnerable to": "Savunmasız, zayıf", "Prone to": "Eğilimli, yatkın", "Susceptible to": "-e açık, hassas", "Delicate": "Hassas, narin", "Keen on sth / to do sth": "İstekli, hevesli", "Open to sth": "Bir şeye açık", "Bad": "Kötü", "Bitter": "Acı, üzücü, sert", "Unfavourable": "Olumsuz, elverişsiz", "Scarce": "Kıt", "Rare": "Nadir", "Short of": "-den yoksun, eksik", "Lack of": "Eksikliği, yokluğu", "Inadequate": "Yetersiz", "Absent": "Yok, bulunmayan", "Obsolete": "Modası geçmiş, kullanılmayan", "Out-of-date": "Tarihi geçmiş", "Overdue": "Gecikmiş", "Old": "Eski", "Firm": "Sağlam, katı, kararlı", "Rigid": "Katı", "Appropriate": "Uygun", "Suitable": "Uygun", "Convenient": "Uygun, elverişli", "Proper": "Uygun", "Infertile": "Verimsiz, kısır", "Barren": "Çorak, verimsiz", "Useless": "Faydasız", "Futile": "Nafile, boşuna", "Distinctive": "Ayırt edici, kendine özgü", "Eternal": "Ebedi", "Permanent": "Kalıcı", "Premier": "Önde gelen, birinci", "Invincible": "Yenilmez", "Unbeatable": "Yenilmez", "Disappointing": "Hayal kırıklığı yaratan", "Frustrating": "Sinir bozucu, hayal kırıklığı yaratan", "Variable": "Değişken, dalgalanan", "Volatile": "Değişken, uçucu, istikrarsız", "Fluctuating": "Değişken, dalgalanan", "Unstable": "İstikrarsız", "Wicked": "Fena, kötü", "Disgusting": "İğrenç", "Evil": "Kötü, şeytani", "Intelligent": "Zeki", "Clever": "Zeki", "Smart": "Zeki, akıllı", "Ingenious": "Dâhiyane, yaratıcı", "Wise": "Bilge, akıllıca", "Appealing": "Çekici, cazip", "Promising": "Umut vaat eden", "Hopeful": "Ümit veren", "Ridiculous": "Saçma", "Absurd": "Absürt", "Straightforward": "Basit, açık, dolaysız", "Pure": "Saf", "Commercial": "Ticari", "Beneficial": "Yararlı, faydalı", "Useful": "Yararlı", "Inclined to do": "Eğilimli, yatkın", "Unavoidable": "Kaçınılmaz", "Certain": "Emin, kesin", "Decisive": "Kararlı, belirleyici", "Doubtful": "Kuşkulu, şüpheli", "Identical (to)": "Aynı, eş", "Same (as)": "Aynı", "Matching": "Uyumlu", "Uniform": "Tek tip, aynı", "Akin (to)": "Yakın, benzer", "Alike": "Benzer", "Corresponding": "Karşılık gelen, denk", "Resembling": "Benzer", "Similar (to)": "Benzer", "Probable": "Muhtemel", "Likely (to)": "Muhtemel", "Possible": "Mümkün", "Shining": "Işıltılı", "Luminous": "Işıltılı", "Lively": "Canlı, hareketli", "Vibrant": "Canlı, hareketli", "Visible": "Görünür", "Vivid": "Canlı, dikkat çeken", "Compatible with": "Uyumlu", "In line with": "Uygun, uyumlu", "In harmony with": "Uygun, uyumlu", "In alignment with": "Uygun, uyumlu", "Incompatible with": "Uyumsuz", "At odds with": "Uyumsuz", "Existing": "Mevcut", "Existent": "Mevcut", "Accessible": "Erişilebilir", "Present": "Mevcut, şu anki", "Open": "Açık, erişilebilir", "Vacant": "Boş", "Overwhelming (majority)": "Ezici, karşı konulmaz", "Durable": "Dayanıklı", "Enduring": "Kalıcı, dayanıklı", "Lasting": "Uzun süreli", "Obstructive": "Engelleyici", "Hindering": "Engelleyici", "Increasing": "Artan", "Growing": "Büyüyen, artan", "Ascending": "Artan, yükselen", "Mounting": "Artan, biriken", "Soaring": "Artan", "Decreasing": "Azalan", "Lessening": "Azalan", "Descending": "Azalan", "Unlikely to": "Olası olmayan", "Noteworthy": "Kayda değer, dikkate değer", "Angry": "Sinirli", "Even": "Eşit, denk", "Equal": "Eşit, denk", "Relevant": "Alakalı", "Related": "Bağlantılı", "Linked with": "Bağlantılı", "Associated with": "İlişkili, bağlantılı", "As to": "İlişkili, -e dair", "Pertaining to": "-e dair, ilişkili", "Irrelevant": "Alakasız", "Legal": "Yasal", "Mortal": "Ölümlü", "Immortal": "Ölümsüz", "Disappointed": "Hayal kırıklığına uğramış", "Frustrated": "Hayal kırıklığına uğramış, bıkkın", "Annoyed": "Rahatsız, kızgın", "Controversial": "Tartışmalı", "Confusing": "Kafa karıştırıcı", "Extravagant": "Savurgan", "Insane": "Çılgın, deli", "Crazy": "Çılgın, deli", "Persistent (in)": "Israrlı, kalıcı, sürekli", "Determined (to)": "Kararlı", "Alien": "Yabancı, uzaylı", "Foreign(er)": "Yabancı", "Optimistic": "İyimser", "Pessimistic": "Kötümser", "Rebellious": "İsyankar", "Disobedient": "İtaat etmeyen", "Defiant": "Meydan okuyan, asi", "Cruel": "Zalim", "Brutal": "Zalim", "Bankrupt": "İflas etmiş", "Puzzling": "Şaşırtıcı, kafa karıştırıcı", "Perplexing": "Şaşırtıcı, kafa karıştırıcı", "Misleading": "Yanıltıcı", "On the brink of": "Eşiğinde", "On the verge of": "Eşiğinde", "On the edge of": "Eşiğinde", "Be about to V1": "Olmak üzere", "Gradual": "Yavaş, kademeli", "Slow": "Yavaş", "Determined": "Kararlı", "Thoughtless": "Düşüncesiz", "Reckless": "Pervasız, umursamaz", "Fake": "Sahte", "Forged": "Sahte", "Counterfeit": "Sahte", "Malfunctioning": "Bozuk", "Broken": "Bozuk", "Embarrassing": "Utandırıcı, mahcup edici", "Shameful": "Utanç verici", "Humiliating": "Küçük düşürücü, aşağılayıcı", "Corrupt": "Yozlaşmış, rüşvetçi", "Formidable": "Korkutucu, zorlu, çetin", "Frightening": "Korkutucu", "Alarming": "Endişe verici, kaygı verici", "Blameless": "Suçsuz, masum", "Conscious": "Bilinçli, farkında", "Contradictory": "Çelişkili, çelişen", "Contrary to": "Zıt, karşıt", "Opposing": "Zıt, karşıt", "Conscious (of)": "Bilinçli, farkında", "Thrilling": "Heyecan verici", "Up-to-date": "Güncel", "Harsh": "Sert, ağır, zorlu"}, "verb": {"Reside": "İkamet etmek, yaşamak", "Undergo": "Geçirmek, maruz kalmak, katlanmak", "Experience": "Yaşamak, deneyimlemek, maruz kalmak", "Face": "Yüz yüze gelmek, karşı karşıya kalmak", "Be exposed to": "Maruz kalmak", "Put up with": "Katlanmak, tahammül etmek", "Bear": "Katlanmak, taşımak, sineye çekmek", "Endure": "Dayanmak, katlanmak; sürmek", "Survive": "Sağ kalmak, hayatta kalmak", "Start (off)": "Başlamak, koyulmak, yola çıkmak", "Begin": "Başlamak, başlatmak", "Initiate": "Başlatmak", "Commence": "Başlamak, başlatmak", "Break out": "Patlak vermek", "Originate from": "Kaynaklanmak, ortaya çıkmak", "Derive from": "Türemek, -den elde etmek, kaynaklanmak", "Result from": "-den kaynaklanmak", "Stem from": "-den kaynaklanmak, ileri gelmek", "Suggest": "Önermek, teklif etmek, iddia etmek", "Propose": "Önermek, teklif etmek", "Recommend": "Tavsiye etmek", "Offer": "Teklif etmek, sunmak", "Reveal": "Açığa çıkarmak, ortaya koymak", "Suggest (that)": "Önermek, teklif etmek, iddia etmek", "Think": "Düşünmek, sanmak", "Consider": "Düşünmek, göz önünde bulundurmak, hesaba katmak", "Regard": "Saymak, olarak görmek, önemsemek", "Feel": "Hissetmek, sezmek", "Stop (from)": "Durmak, son vermek", "Cease": "Durmak, sona ermek", "Quit": "Bırakmak, vazgeçmek", "Halt": "Durmak, durdurmak", "Give up": "Vazgeçmek, bırakmak", "Abandon": "Terk etmek, bırakmak", "Terminate": "Son vermek, sona ermek", "Understand": "Anlamak, kavramak", "Comprehend": "Anlamak, kavramak, algılamak", "Realize": "Fark etmek, anlamak; gerçekleştirmek", "Recognize": "Tanımak, fark etmek, kabul etmek", "Conclude": "Sonuca varmak, bitirmek, sonuçlandırmak", "Discover": "Keşfetmek, ortaya çıkarmak", "Find out": "Öğrenmek, bulup çıkarmak", "Sort out": "Çözmek, halletmek, düzenlemek", "Emerge": "Ortaya çıkmak, gün ışığına çıkmak", "Arise": "Ortaya çıkmak, kaynaklanmak", "Originate": "Kaynaklanmak, ortaya çıkmak", "Appear": "Görünmek, belirmek, gibi görünmek", "Establish": "Kurmak, tesis etmek", "Enable": "Olanak sağlamak, imkân vermek", "Empower": "Güçlendirmek, yetki vermek", "Facilitate": "Kolaylaştırmak, rahatlatmak", "Ruin": "Mahvetmek, bozmak", "Harm": "Zarar vermek", "Damage": "Zarar vermek, bozmak", "Injure": "Yaralamak, incitmek", "Impair": "Zarar vermek, zayıflatmak", "Disrupt": "Bozmak, sekteye uğratmak, aksatmak", "Interrupt": "Yarıda kesmek, araya girmek", "Devastate": "Harap etmek, tahrip etmek", "Mess up": "Berbat etmek, darmadağın etmek", "Cause": "Yol açmak, sebep olmak", "Engender": "Neden olmak, meydana getirmek", "Lead to": "İle sonuçlanmak, -e yol açmak", "Trigger": "Neden olmak, başlatmak, harekete geçirmek", "Stimulate": "Teşvik etmek, uyarmak, canlandırmak", "Inspire": "İlham vermek, esinlendirmek", "Motivate": "Motive etmek, harekete geçirmek", "Induce": "Teşvik etmek, neden olmak", "Suppose": "Farz etmek, varsaymak, sanmak", "Assume": "Varsaymak, farz etmek; (sorumluluk) üstlenmek", "Imagine": "Düşlemek, düşünmek, hayal etmek", "Judge": "Yargılamak, hüküm vermek, değerlendirmek", "Assess": "Değerlendirmek, değerini biçmek", "Appreciate": "Takdir etmek, değer vermek; değerlendirmek", "Permit": "Müsaade etmek, imkân vermek", "Allow": "İzin vermek, olanak vermek", "Consent": "Razı olmak, kabul etmek, izin vermek", "Authorize": "Yetki vermek", "Agree": "Aynı fikirde olmak, hemfikir olmak", "Concur": "Hemfikir olmak, aynı görüşte olmak", "Come to terms with": "Uzlaşmak; kabullenmek", "Oppose": "Karşı çıkmak, karşı olmak", "Resist": "Direnmek, göğüs germek", "Reject": "Reddetmek, geri çevirmek", "Refuse": "Reddetmek, kabul etmemek", "Decline": "Reddetmek, geri çevirmek; azalmak", "Turn down": "Reddetmek, geri çevirmek", "Confront": "Yüzleşmek, karşı karşıya gelmek", "Discard": "Atmak, elden çıkarmak, kurtulmak", "Deny": "Reddetmek, inkâr etmek", "Explain": "Açıklamak, izah etmek", "Shed / throw / cast light on sth": "Aydınlatmak, ışık tutmak", "Enlighten": "Aydınlatmak, öğretmek, bilgi vermek", "Succeed (in)": "Başarmak, başarılı olmak", "Accomplish": "Başarmak, gerçekleştirmek", "Achieve": "Başarmak, elde etmek", "Complete": "Tamamlamak, eksiksiz bitirmek", "Count on / upon": "Güvenmek, bel bağlamak", "Rely on / upon": "Güvenmek, itimat etmek", "Depend on / upon": "Bağlı olmak, güvenmek", "Trust in": "Güvenmek", "Believe in": "-e inanmak, -e güvenmek", "Use": "Kullanmak", "Make use of": "Yararlanmak, faydalanmak", "Benefit from": "-den yararlanmak", "Exploit": "Sömürmek, istismar etmek; yararlanmak", "Rely on": "Güvenmek, itimat etmek", "Manage": "Yönetmek, çekip çevirmek", "Direct": "Yönetmek, yönlendirmek", "Supervise": "Denetlemek, yönetmek", "Administer": "Yönetmek, idare etmek, uygulamak", "Govern": "Hükmetmek, idare etmek", "Rule": "Yönetmek, egemenlik kurmak", "Reign": "Hüküm sürmek, saltanat sürmek", "Build": "İnşa etmek", "Construct": "İnşa etmek, dikmek", "Set up": "Kurmak", "Spend": "Harcamak, vakit geçirmek", "Consume": "Tüketmek, harcamak", "Waste": "İsraf etmek, boşa harcamak", "Deal with": "İlgilenmek, ele almak, üstesinden gelmek", "Cope with": "Başa çıkmak, çaresini bulmak", "Tackle": "Ele almak, üstesinden gelmek, mücadele etmek", "Handle": "Üstesinden gelmek, başa çıkmak", "Search (for)": "Araştırmak, aramak", "Explore": "Keşfetmek, araştırmak", "Recollect": "Hatırlamak, anımsamak", "Remember": "Hatırlamak, anımsamak", "Remind of / about": "Hatırlatmak; (remind of) andırmak", "Fund": "Finanse etmek, fon sağlamak", "Subsidize": "Mali destek vermek, sübvanse etmek", "Provide with / for": "Sağlamak, karşılamak, temin etmek", "Supply with": "Sağlamak", "Grant": "Vermek, bahşetmek, onaylamak", "Evolve": "Gelişmek, geliştirmek", "Cancel": "Geçersiz kılmak, iptal etmek", "Call off": "İptal etmek, durdurmak", "Withdraw": "Geri çekmek, geri almak, çekilmek", "Abolish": "Kaldırmak, feshetmek", "Invalidate": "Geçersiz kılmak, iptal etmek", "Nullify": "İptal etmek, hükümsüz kılmak", "Put an end to": "Bitirmek, son vermek, sona erdirmek", "Use up": "Tüketmek, harcamak", "Lessen": "Azalmak, azaltmak", "Diminish": "Azalmak, azaltmak, küçülmek", "Reduce": "Azaltmak, düşürmek", "Shrink": "Küçülmek, daralmak, azalmak", "Mitigate": "Hafifletmek, azaltmak", "Increase": "Artmak, çoğalmak", "Boost": "Artırmak, desteklemek, yükseltmek", "Exceed": "Aşmak, geçmek", "Surpass": "Aşmak, geçmek, geride bırakmak", "Overtake": "Geçmek, sollamak", "Go / be beyond": "Aşmak", "Go / be above": "Aşmak", "Pay attention to": "Dikkat etmek, dikkatini vermek", "Ignore": "Göz ardı etmek, aldırmamak", "Neglect": "İhmal etmek", "Disregard": "Aldırmamak, önemsememek", "Overlook": "Gözden kaçırmak, atlamak", "Alter": "Değiştirmek, değişiklik yapmak", "Shift": "Değiştirmek, yön değiştirmek", "Modify": "Değiştirmek, değişiklik yapmak", "Adjust": "Ayarlamak", "Evolve into": "-e dönüşmek, evrilmek", "Transform into": "Dönüştürmek", "Revolutionize": "Köklü değişiklik yapmak", "Turn into": "Dönüşmek, -e çevirmek", "Vanish": "Gözden kaybolmak, yok olmak", "Disappear": "Yok olmak, gözden kaybolmak", "Destroy": "İmha etmek, tahrip etmek", "Eradicate": "Kökünü kurutmak, yok etmek", "Look at": "Bakmak, görmek", "Stare at": "Dik dik bakmak, gözlerini dikmek", "Gaze at": "Uzun uzun bakmak, dalıp bakmak", "Glance at": "Göz atmak, göz gezdirmek", "Separate": "Ayrılmak, ayırmak", "Diverge": "Ayrılmak, farklılaşmak", "Differ": "Farklı olmak, aynı fikirde olmamak", "Identify": "Tanımlamak, kimliğini belirlemek", "Depict": "Çizmek, resmetmek, betimlemek", "Affect": "Etkilemek, etki etmek", "Impress": "Etkilemek, hayran bırakmak", "Appeal to": "İlgisini çekmek, hoşuna gitmek; başvurmak", "Influence": "Etkilemek", "Hold": "Düzenlemek (toplantı, etkinlik); tutmak", "Plan": "Planlamak", "Schedule": "Programlamak, zamanlamak", "Arrange": "Düzenlemek, ayarlamak", "Organize": "Organize etmek, düzenlemek", "Foresee": "Öngörmek", "Forecast": "Tahmin etmek (hava, ekonomi)", "Project": "Öngörmek, tahmin etmek (rakam)", "Predict": "Tahmin etmek", "Guess": "Tahmin etmek", "Foretell": "Önceden bildirmek, kehanette bulunmak", "Anticipate": "Beklemek, öngörüp hazırlanmak", "Estimate": "Tahmini hesaplamak", "Envisage": "Öngörmek, gözünde canlandırmak", "Claim": "İddia etmek", "Allege": "İddia etmek (kanıtsız)", "Maintain (that)": "İddia etmek", "Maintain": "Sürdürmek, korumak", "Put forward": "İleri sürmek, öne sürmek", "Speculate": "Spekülasyon yapmak, tahmin yürütmek", "Hypothesize": "Hipotez ileri sürmek", "Rumour": "Söylenti çıkarmak", "Gossip": "Dedikodu yapmak", "Promise": "Söz vermek", "Pledge": "Taahhüt etmek, söz vermek", "Spread (out)": "Yayılmak, yaymak", "Extend": "Uzanmak, genişlemek, uzatmak", "Prevail": "Hâkim olmak, yaygın olmak", "Expand": "Genişlemek", "Break": "Kırmak, parçalamak", "Tear apart": "Parçalara ayırmak, yırtmak", "Dismantle": "Sökmek, parçalarına ayırmak", "Fragment": "Parçalanmak", "Disintegrate": "Dağılmak, parçalanmak", "Divide": "Bölmek", "Split": "Bölmek, yarmak", "Unite": "Birleştirmek, birleşmek", "Merge": "Birleşmek, birleştirmek", "Tie": "Bağlamak", "Combine": "Birleştirmek", "Bring together": "Bir araya getirmek", "Match": "Eşleştirmek, uymak", "Worsen": "Kötüleşmek", "Get / make worse": "Kötüleşmek / kötüleştirmek", "Deteriorate": "Kötüleşmek, bozulmak", "Decay": "Çürümek, bozulmak", "Aggravate": "Ağırlaştırmak, kötüleştirmek", "Remove": "Kaldırmak", "Eliminate": "Ortadan kaldırmak, elemek", "Do away with": "Ortadan kaldırmak", "Get rid of": "Kurtulmak, başından atmak", "Dispose (of)": "Elden çıkarmak, atmak", "Miss": "Özlemek; kaçırmak", "Yearn for": "Hasretini çekmek", "Long for": "Özlemek, çok istemek", "Mix": "Karıştırmak", "Blend": "Harmanlamak, karıştırmak", "Stir": "Karıştırmak (kaşıkla)", "Confuse": "Karıştırmak, şaşırtmak", "Entangle": "Dolaştırmak, karıştırmak", "Wrap": "Sarmak", "Engulf": "Yutmak, kuşatmak", "Surround": "Çevrelemek, kuşatmak", "Overwhelm": "Bunaltmak, altında bırakmak", "Overcome": "Üstesinden gelmek, yenmek", "Get over": "Atlatmak, üstesinden gelmek", "Defeat": "Yenmek", "Overpower": "Alt etmek, boyun eğdirmek", "Subdue": "Bastırmak, boyun eğdirmek", "Suppress": "Bastırmak", "Conquer": "Fethetmek, yenmek", "March": "Yürümek, ilerlemek", "Advance": "İlerlemek", "Proceed": "İlerlemek, devam etmek", "Stay": "Kalmak", "Remain": "Kalmak", "Sustain": "Sürdürmek, ayakta tutmak", "Keep": "Korumak, tutmak", "Stand still": "Yerinde durmak", "Participate in": "Katılmak", "Get involved in / with": "Dahil olmak, karışmak", "Be engaged in": "Meşgul olmak, içinde olmak", "Take part in": "Katılmak", "Go in for": "Katılmak, hevesle uğraşmak", "Attend": "Katılmak, devam etmek", "Join": "Katılmak, birleşmek", "Unravel": "Çözmek, çözülmek", "Disclose": "İfşa etmek, açıklamak", "Unveil": "Açıklamak, perdesini kaldırmak", "Unearth": "Gün yüzüne çıkarmak", "Uncover": "Ortaya çıkarmak", "Unmask": "Maskesini düşürmek", "Conceal": "Gizlemek", "Hide": "Saklamak", "Disguise": "Kılık değiştirmek, gizlemek", "Mask": "Maskelemek, gizlemek", "Cover": "Örtmek, kapatmak", "Infer from": "-den çıkarım yapmak", "Conclude from": "-den sonuç çıkarmak", "Deduce from": "-den çıkarsamak", "Gather from": "-den anlamak, sonucuna varmak", "Collect": "Toplamak, biriktirmek", "Build up": "Biriktirmek, artırmak", "Accumulate": "Biriktirmek", "Store": "Depolamak", "Assemble": "Bir araya getirmek; monte etmek", "Gather": "Toplanmak, toplamak", "Come together": "Bir araya gelmek", "Devote sb/sth to": "Adamak", "Dedicate sb/sth to": "Adamak, ithaf etmek", "Commit sb / sth to": "Adamak, bağlamak", "Allocate": "Tahsis etmek", "Force": "Zorlamak", "Urge": "Israr etmek, teşvik etmek", "Compel": "Zorlamak, mecbur bırakmak", "Mandate": "Zorunlu kılmak", "Oblige": "Mecbur etmek", "Dictate": "Dikte etmek, dayatmak", "Command": "Emretmek", "Impose": "Dayatmak", "Deceive": "Aldatmak", "Trick": "Kandırmak", "Mislead": "Yanıltmak", "Betray": "İhanet etmek", "Cheat (on)": "Aldatmak, hile yapmak", "Accuse sb of": "Suçlamak", "Charge sb with": "Suçlamak, itham etmek", "Blame sb for": "Suçlamak, sorumlu tutmak", "Convict (of)": "Mahkûm etmek", "Sue sb for": "Dava etmek", "Prosecute": "Yargılamak, dava açmak", "Escape": "Kaçmak", "Flee": "Kaçmak", "Run away (from)": "Kaçmak", "Get away with": "Yaptığının cezasını çekmemek; sıyrılmak", "Adopt": "Benimsemek, evlat edinmek", "Accept": "Kabul etmek", "Embrace": "Kucaklamak, benimsemek", "Welcome": "Memnuniyetle karşılamak", "Evacuate": "Boşaltmak", "Withdraw from": "Çekilmek", "Retreat": "Geri çekilmek", "Desert": "Terk etmek", "Leave": "Ayrılmak, terk etmek", "Prepare for": "Hazırlanmak", "Train": "Antrenman yapmak, eğitim almak", "Practise": "Pratik yapmak", "Rehearse": "Prova yapmak", "Get ready": "Hazırlanmak", "Coincide": "Çakışmak, denk gelmek", "Overlap": "Üst üste binmek, kesişmek", "Run into": "Rastlamak, karşılaşmak", "Bump into": "Tesadüfen karşılaşmak", "Come across": "Rastlamak", "Encounter": "Karşılaşmak", "Walk": "Yürümek", "Get around": "Dolaşmak, gezmek", "Travel": "Seyahat etmek", "Wander": "Başıboş dolaşmak", "Roam": "Gezinmek", "Assure": "Güvence vermek", "Ensure": "Sağlamak, garanti altına almak", "Warrant": "Gerektirmek, garanti etmek", "Guarantee": "Garanti etmek", "Shorten": "Kısaltmak", "Cut": "Kesmek, kısaltmak", "Abbreviate": "Kısaltmak (kelime)", "Produce": "Üretmek", "Manufacture": "İmal etmek, üretmek", "Generate": "Üretmek, meydana getirmek", "Yield": "Ürün vermek, getiri sağlamak", "Tend to do": "Eğiliminde olmak", "Incline to do": "Meyletmek", "Be apt to do sth": "-e yatkın olmak", "Invent": "İcat etmek", "Devise": "Tasarlamak, bulmak", "Develop": "Geliştirmek", "Formulate": "Formüle etmek", "Create": "Yaratmak, oluşturmak", "Fabricate": "Uydurmak, imal etmek", "Make up": "Uydurmak, oluşturmak", "Form": "Oluşturmak, biçimlendirmek", "Suffer from": "-den muzdarip olmak", "Oppress": "Zulmetmek, ezmek", "Torture": "İşkence etmek", "Maltreat": "Kötü muamele etmek", "Account for": "Oluşturmak (oran); açıklamak, sebebi olmak", "Pose": "Oluşturmak (tehdit, sorun); (soru) sormak", "Constitute": "Oluşturmak, teşkil etmek", "Be marked by": "İle belirginleşmek, tipik özelliği olmak", "Be characterized by": "İle nitelendirilmek, özelliği olmak", "Feature": "Özelliği olmak, içermek; yer vermek", "Figure out": "Çözmek, anlamak, bulmak", "Work out": "Çözmek, hesaplamak; spor yapmak", "Take care of": "İlgilenmek, halletmek", "Settle": "Çözmek, halletmek; yerleşmek", "Come up with": "(Fikir, çözüm) bulmak, ortaya atmak", "Praise": "Övmek", "Acclaim": "Övmek, alkışlamak", "Applaud": "Alkışlamak, takdir etmek", "Compliment": "İltifat etmek, övmek", "Credit": "Takdir etmek, -e atfetmek", "Acknowledge": "Kabul etmek; takdir etmek", "Hail": "Övmek, selamlamak", "Investigate": "Soruşturmak, araştırmak", "Inspect": "Denetlemek, incelemek", "Examine": "İncelemek, muayene etmek", "Scrutinize": "Dikkatle incelemek", "Look into": "İncelemek, araştırmak", "Require": "Gerektirmek", "Necessitate": "Gerektirmek, zorunlu kılmak", "Entail": "Gerektirmek, beraberinde getirmek", "Involve": "Gerektirmek, içermek", "Bring forward": "Gündeme getirmek, öne sürmek; öne almak", "Bring up": "Gündeme getirmek; yetiştirmek", "Voice": "Dile getirmek", "Raise": "Gündeme getirmek; yükseltmek", "Put sth on the agenda": "Gündeme almak", "Predate": "Önce gelmek, daha eski olmak", "Precede": "Önce gelmek, öncesinde olmak", "Pave the way for": "Yolunu açmak, zemin hazırlamak", "Come before": "Önce gelmek", "Do": "Yapmak", "Conduct": "Yürütmek, yapmak (deney, araştırma)", "Carry out": "Yürütmek, gerçekleştirmek", "Perform": "Yapmak, icra etmek, sergilemek", "Execute": "Yürütmek, uygulamak; idam etmek", "Commit": "(Suç) işlemek", "Convey": "İletmek, aktarmak", "Transmit": "İletmek, aktarmak, bulaştırmak", "Pass on": "Aktarmak, iletmek", "Disseminate": "Yaymak", "Spread": "Yaymak, yayılmak", "Succeed": "Ardından gelmek, yerine geçmek", "Follow": "Takip etmek, ardından gelmek", "Associate (with/to)": "İlişkilendirmek", "Link (with/to)": "Bağlamak, ilişkilendirmek", "Relate (with/to)": "İlişkilendirmek", "Connect (with/to)": "Bağlamak, ilişkilendirmek", "Attribute (to)": "-e atfetmek, -e bağlamak", "Bond": "Bağlamak, bağ kurmak", "Refer to": "Atıfta bulunmak, değinmek", "Highlight": "Vurgulamak, altını çizmek", "Emphasize": "Vurgulamak", "Stress": "Vurgulamak", "Underline": "Altını çizmek", "Point out": "Belirtmek, işaret etmek", "Put / lay / place emphasis on": "-e vurgu yapmak", "Attach importance to": "-e önem vermek", "Assert": "İddia etmek, öne sürmek", "Enforce": "Uygulamak, yürürlüğe koymak", "Implement": "Uygulamak, hayata geçirmek", "Apply (to)": "Uygulamak; başvurmak", "Put into practice": "Uygulamaya koymak", "Put into effect": "Yürürlüğe koymak", "Enact": "Yasalaştırmak, yürürlüğe koymak", "Demand": "Talep etmek", "Ask for": "İstemek", "Request": "Rica etmek, talep etmek", "Wish": "Dilemek, istemek", "Desire": "Arzulamak", "Aspire": "Arzulamak, hedeflemek", "Crave": "Çok istemek, can atmak", "Attack": "Saldırmak", "Raid": "Baskın yapmak", "Assault": "Saldırmak", "Strike": "Vurmak, saldırmak", "Hit": "Vurmak", "Illustrate": "Örneklemek, göstermek", "Exemplify": "Örneklemek", "Cite": "Alıntı yapmak, örnek göstermek", "Mention": "Bahsetmek, değinmek", "Speak of": "-den söz etmek", "Protect": "Korumak", "Preserve": "Korumak, muhafaza etmek", "Conserve": "Korumak, muhafaza etmek", "Uphold": "Desteklemek, korumak", "Defend": "Savunmak", "Shield": "Korumak, siper olmak", "Shelter": "Barındırmak, korumak", "Guard": "Korumak, nöbet tutmak", "Safeguard": "Güvence altına almak, korumak", "Magnify": "Büyütmek", "Enlarge": "Büyütmek, genişletmek", "Broaden": "Genişletmek", "Widen": "Genişletmek", "Zoom": "Yakınlaştırmak", "Invade": "İşgal etmek", "Occupy": "İşgal etmek; meşgul etmek", "Annex": "İlhak etmek", "Seize": "Ele geçirmek, el koymak", "Capture": "Ele geçirmek, yakalamak", "Take hold of / take control of": "Ele geçirmek, kontrolü almak", "Fortify": "Takviye etmek, güçlendirmek", "Strengthen": "Güçlendirmek", "Reinforce": "Takviye etmek, pekiştirmek", "Toughen": "Sertleştirmek, güçlendirmek"}};
 
@@ -2190,8 +2581,8 @@ const tests=[],groups=[],items=[],usedIds=new Set();
       ctx=null;
       const [t,n,...rest]=line.slice(1).split(' ');
       cur={id:t+n,type:t,n:+n,groups:[],
-        name:t==='adj'?`Adjective Test ${n}`:t==='verb'?`Verb Test ${String(n).padStart(2,'0')}`:t==='ch'?`Chapter ${n} · ${rest.join(' ')}`:t==='sp'?`Special Selections ${n}`:`Bağlaçlar · ${rest.join(' ')}`,
-        short:(TAB[t]||t.toUpperCase())+' '+n,chip:t==='conj'?(rest[0]||n)[0]:n};
+        name:t==='adj'?`Adjective Test ${n}`:t==='verb'?`Verb Test ${String(n).padStart(2,'0')}`:t==='ch'?`Chapter ${n} · ${rest.join(' ')}`:t==='sp'?rest.join(' '):`Bağlaçlar · ${rest.join(' ')}`,
+        short:t==='sp'?rest.join(' '):(TAB[t]||t.toUpperCase())+' '+n,chip:t==='conj'?(rest[0]||n)[0]:t==='sp'?rest.join(' '):n};
       tests.push(cur); return;
     }
     const im=line.match(/^\[([\w-]+)\]/);
@@ -2199,7 +2590,7 @@ const tests=[],groups=[],items=[],usedIds=new Set();
     let tr=tr0,meta={};
     // Bağlaç grupları: @Kategori|Alt başlık satırı + yapı etiketi → "ZITLIK · Alt başlık · Yapı"
     if(ctx){const st=tr0.trim();tr=[ctx.cat.toLocaleUpperCase('tr'),ctx.sub,st].filter(Boolean).join(' · ');meta={cat:ctx.cat,sub:ctx.sub,struct:st,fam:ctx.cat+'|'+ctx.sub}}
-    const gid=im&&im[1].startsWith('conj1-')?im[1]:cur.id+'-'+(im?im[1]:'~'+tr);
+    const gid=im&&/^(conj1|sp\d+)-/.test(im[1])?im[1]:cur.id+'-'+(im?im[1]:'~'+tr);
     usedIds.add(gid);
     const g=Object.assign({id:gid,test:cur,tr,letter:cur.groups.length<26?String.fromCharCode(65+cur.groups.length):String(cur.groups.length+1),items:[]},meta);
     if(ctx)g.letter=String(cur.groups.filter(x=>x.cat===ctx.cat).length+1);
@@ -2219,6 +2610,10 @@ const norm=s=>s.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/\*/g,'').rep
 const byKey=new Map();
 items.forEach(it=>{it.k=norm(it.w);if(!byKey.has(it.k))byKey.set(it.k,new Set());byKey.get(it.k).add(it.g)});
 groups.forEach(g=>{g.tok=g.test.type==='conj'?new Set(g.fam?['~'+g.fam]:[]):new Set(g.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşüâî]+/).filter(x=>x.length>3))});
+// Elif'in seçkileri (sp2+): anlamı ya da kökü ortak olan gruplar birbirine yanlış şık olarak çıkmasın
+const elTok=new Map(),elStop=new Set('olma,etme,yapm,verm,alma,gelm,kişi,olan,edil,bira,daha,için'.split(','));
+const isEl=g=>/^sp([2-9]|\d\d)-/.test(g.id); // kimlik eklenme sırasını gösterir, alanı değil
+const elT=g=>{let t=elTok.get(g);if(!t){t=new Set((g.tr+' '+g.items.map(i=>i.m||'').join(' ')).toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(x=>x.length>1).map(x=>x.slice(0,4)).filter(x=>!elStop.has(x)));elTok.set(g,t)}return t};
 const relCache=new Map();
 function related(a,b){
   if(a===b) return true;
@@ -2227,6 +2622,7 @@ function related(a,b){
   let r=false;
   for(const t of a.tok) if(b.tok.has(t)){r=true;break}
   if(!r) r=a.items.some(i=>byKey.get(i.k).has(b));
+  if(!r&&(isEl(a)||isEl(b))&&a.test.type!=='conj'&&b.test.type!=='conj'){const B=elT(b);for(const t of elT(a)) if(B.has(t)){r=true;break}}
   relCache.set(ck,r); return r;
 }
 function wordRelatedToGroup(it,g){for(const og of byKey.get(it.k)) if(related(og,g)) return true; return false}
@@ -2309,6 +2705,7 @@ const isMobile=()=>window.matchMedia('(max-width:620px)').matches;
 let S=Object.assign({type:'adj',sel:null,mode:'list',weak:false,hideTr:false,hideEn:false,dir:'en',search:'',scopeOpen:!isMobile()},LS.get('ka_state',{}));
 if(!S.sel) S.sel=tests.filter(t=>t.type==='adj').map(t=>t.id);
 S.mode='list';S.search='';S.scopeOpen=!isMobile();
+if(!LS.get('ka_sparea',0)){if(S.sel.some(x=>/^sp\d/.test(x)))S.sel=[...new Set([...S.sel,...tests.filter(t=>t.type==='sp').map(t=>t.id)])];LS.set('ka_state',{...LS.get('ka_state',{}),sel:S.sel});LS.set('ka_sparea',1)}
 let sel=new Set(S.sel);
 let streak=0,best=0;
 function saveS(){S.sel=[...sel];LS.set('ka_state',{type:S.type,sel:S.sel,mode:S.mode,weak:S.weak,hideTr:S.hideTr,hideEn:S.hideEn,dir:S.dir,scopeOpen:S.scopeOpen})}
@@ -2608,7 +3005,7 @@ function drawScope(){
   if(S.scopeOpen){
     h+=`<div class="scopebody">`+types.map(t=>`<div class="chiprow"><span class="rowlab">${TAB[t]}</span>${
       tests.filter(x=>x.type===t).map(x=>{const pr=testProg(x);
-        return `<button class="tchip ${sel.has(x.id)?'on':''}" data-id="${x.id}" title="${x.name} · %${Math.round(pr*100)} öğrenildi">${x.chip||x.n}<i style="--p:${pr}"></i></button>`}).join('')
+        return `<button class="tchip ${x.type==='sp'?'tcname ':''}${sel.has(x.id)?'on':''}" data-id="${x.id}" title="${x.name} · %${Math.round(pr*100)} öğrenildi">${x.chip||x.n}<i style="--p:${pr}"></i></button>`}).join('')
     }</div>`).join('');
     h+=`<div class="hint">Dokunarak birden fazla testi birleştir · <b>basılı tut</b> veya çift tıkla = sadece o test</div>
     <div class="scopebar"><div class="scopeact" style="width:100%">
