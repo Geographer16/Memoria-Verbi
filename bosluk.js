@@ -757,10 +757,10 @@ const stats=()=>{const p=pool(),now=Date.now();let n=0,w=0,d=0;p.forEach(q=>{con
 function draw(){
   if(!R)newRound();
   const s=stats();
-  // Tek satır: konu menüsü (soru sayısı + başarı yüzdesi) ve seviye/seçim ayarlarını açan düğme
+  // Tek satır: konu menüsü (soru sayısı) ve seviye/seçim ayarlarını açan düğme
   const opts=[['Tüm konular',-1],...CATS.map((c,i)=>[cap(c),i])].map(([l,v])=>{
-    const n=Q.filter(q=>(v<0||q.c===v)&&(!st.lv||q.lv===st.lv)).length,acc=v<0?null:catAcc(v);
-    return `<option value="${v}"${st.cat===v?' selected':''}>${esc(l)} · ${n} soru${acc&&acc.a>=3?` · %${acc.p}`:''}</option>`}).join('');
+    const n=Q.filter(q=>(v<0||q.c===v)&&(!st.lv||q.lv===st.lv)).length;
+    return `<option value="${v}"${st.cat===v?' selected':''}>${esc(l)} · ${n} soru</option>`}).join('');
   const ex=[st.lv==='k'?'Kolay':st.lv==='z'?'Zor':'',st.m==='mix'?'Karışık':''].filter(Boolean).join(' · ');
   const seg=(key,list,cur)=>`<div class="bqseg">${list.map(([l,v])=>`<button data-${key}="${v}" class="${cur===v?'on':''}" aria-pressed="${cur===v}">${l}</button>`).join('')}</div>`;
   const filt=`<div class="bqf"><select data-sel="cat" aria-label="Konu">${opts}</select><button class="gear${fOpen||ex?' on':''}" data-a="filt" aria-expanded="${fOpen}" aria-label="Seviye ve soru seçimi ayarları">⚙${ex?' '+ex:''}</button></div>

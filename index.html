@@ -134,7 +134,8 @@ button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .gcard:hover{border-color:rgba(255,255,255,.18);transform:translateY(-2px)}
 .gcard header{display:flex;align-items:flex-start;gap:10px;margin-bottom:11px}
 .gl{flex:0 0 auto;width:28px;height:28px;border-radius:9px;display:grid;place-items:center;font-weight:800;font-size:13px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#140f24}
-.gl.sm{width:22px;height:22px;font-size:11px;border-radius:7px}
+.ekm{display:block;font:600 13px/1.35 var(--ui);color:var(--mute);letter-spacing:0;margin-top:5px}
+.gl.sm{width:auto;min-width:22px;padding:0 4px;height:22px;font-size:11px;border-radius:7px}
 .gcard h4{margin:3px 0 0;font-size:13.5px;font-weight:800;letter-spacing:.03em;line-height:1.35;flex:1}
 .gc{font-size:11px;color:var(--mute);font-weight:700;margin-top:5px}
 .wl{display:flex;flex-wrap:wrap;gap:6px}
@@ -2035,6 +2036,147 @@ const RAW = `
 [q11]NADİR|Rare=Nadir;Scarce=Kıt, az bulunur;Unusual=Alışılmadık;Atypical=Tipik olmayan;Uncommon=Nadir, yaygın olmayan;Infrequent=Seyrek
 [q11b]NADİR · OLAĞANÜSTÜ - EŞSİZ|Exceptional=İstisnai, olağanüstü;Unique=Eşsiz, benzersiz;Extraordinary=Olağanüstü
 [q11c]NADİR · NADİREN - NEREDEYSE HİÇBİRİ (ZARF)|Seldom=Nadiren;Hardly=Neredeyse hiç, pek ... değil;Barely*=Zar zor, neredeyse hiç
+#ch 7 Human & Society
+[a1]TOPLUM - HALK|Society=Toplum;Community=Topluluk, toplum;Public=Halk, kamu · ayrıca: herkese açık;Folk=Halk
+[a1b]UYGARLIK|Civilization=Uygarlık, medeniyet
+[a1c]ULUS|Nation=Ulus, millet
+[a2]KABİLE|Tribe=Kabile;Clan=Klan, kabile
+[a3]DEVLET - HÜKÜMET|The state=Devlet;Government=Hükümet
+[a4]KRALLIK - SALTANAT|Kingdom=Krallık;Monarchy=Monarşi, krallık;Realm=Krallık, diyar · ayrıca: alan, saha
+[a4b]KRALİYET AİLESİ|Royalty=Kraliyet ailesi, krallık · ayrıca: telif ücreti
+[a4c]NAİPLİK (SALTANAT VEKİLLİĞİ)|Regency=Naiplik, saltanat vekilliği
+[a5]ATA - CET|Ancestor=Ata, cet;Forefather=Ata, cet;Antecedent=Ata, öncül
+[a5b]SELEF - ÖNCEKİ (KİŞİ)|Predecessor=Selef, önceki kişi
+[a6]SOYUNDAN GELEN - TORUN|Descendant=Soyundan gelen, torun
+[a6b]HALEF - VARİS|Successor=Halef, sonradan gelen;Heir=Varis, mirasçı
+[a6c]TAKİPÇİ|Follower=Takipçi, sonradan gelen · ayrıca: taraftar
+[a7]İNSAN - İNSANOĞLU|Human=İnsan;Human being=İnsan;Man=İnsan, insanoğlu · ayrıca: adam, erkek
+[a8]ÇOCUKLAR|Kids=Çocuklar;Children=Çocuklar;Offspring=Çocuklar, yavru
+[a9]KARDEŞ|Sibling=Kardeş
+[a10]BİREY - KİŞİ|One=Kişi, insan;Individual=Birey;Person=Kişi;Soul=Kişi, can (not a soul: hiç kimse)
+[a10b]ŞAHSİYET - KİŞİ|Figure=Şahsiyet, tanınmış kişi · ayrıca: rakam, şekil;Character=Kişi, karakter · ayrıca: (roman, film) karakteri
+[a11]RUH|Spirit=Ruh · ayrıca: moral, alkollü içki (spirits);Soul=Ruh
+[a12]ARKADAŞ|Friend=Arkadaş;Buddy=Arkadaş, kanka;Mate=Arkadaş, eş · ayrıca: çiftleşmek;Fellow=Arkadaş, yoldaş · ayrıca: adam, akademi üyesi
+[a12b]İŞ ARKADAŞI - ORTAK|Associate=İş arkadaşı, ortak · ayrıca: ilişkilendirmek
+[a13]AKRAN|Peer=Akran, denk
+[a14]DOĞURMAK|Give birth to=Doğurmak;Bear a child=Çocuk doğurmak;Deliver=Doğurmak, doğum yaptırmak · ayrıca: teslim etmek, (konuşma) yapmak
+[a15]DOĞMAK|Be born=Doğmak
+[a16]BÜYÜMEK - OLGUNLAŞMAK|Mature=Olgunlaşmak, gelişmek · ayrıca: olgun;Grow up=Büyümek
+[a17]YETİŞTİRMEK - BÜYÜTMEK|Bring up=(Çocuk) yetiştirmek, büyütmek · ayrıca: (konu) açmak;Raise=(Çocuk) yetiştirmek, büyütmek · ayrıca: kaldırmak, artırmak, (para) toplamak, zam
+[a18]KALITIMSAL|Inherited=Kalıtımsal, miras kalan;Hereditary=Kalıtımsal
+[a18b]DOĞUŞTAN - DOĞASINDA OLAN|Innate=Doğuştan;Inborn=Doğuştan;Inherent=Doğasında olan;Natural=Doğal, doğuştan
+[a19]ÖZELLİK|Trait=Özellik (kişilik);Feature=Özellik · ayrıca: yer vermek, öne çıkarmak;Characteristic=Özellik, ayırt edici nitelik;Quality=Nitelik, özellik · ayrıca: kalite;Property=Özellik · ayrıca: mülk, mal;Attribute=Özellik, nitelik · ayrıca: -e atfetmek (attribute to)
+[a19b]TEKNİK ÖZELLİK - ŞARTNAME|Specification=Teknik özellik, şartname
+[a20]YAKIN - SAMİMİ|Close=Yakın · ayrıca: kapatmak;Intimate=Samimi, yakın
+[a20b]YAKINLIK - SAMİMİYET|Intimacy=Samimiyet, yakınlık;Closeness=Yakınlık
+[a21]AŞİNA - TANIDIK OLMAK|Be familiar with=-e aşina olmak;Be acquainted with=-i tanımak, -e aşina olmak
+[a22]AKRABALIK|Kinship=Akrabalık
+[a22b]İLİŞKİ|Relationship=İlişki;Association=İlişki, bağ · ayrıca: dernek, birlik
+[a22c]AŞİNALIK|Familiarity=Aşinalık, yakınlık
+[b1]İFADE - BEYAN|Statement=İfade, beyan;Expression=İfade · ayrıca: deyim, yüz ifadesi;Utterance=İfade, söz;Declaration=Beyan, bildiri
+[b2]VÜCUT DİLİ · JEST|Gesture=Jest, el kol hareketi
+[b2b]VÜCUT DİLİ · YÜZ İFADESİ|Facial expression=Yüz ifadesi, mimik
+[b3]AKSAN - ŞİVE|Accent=Aksan, şive · ayrıca: vurgu
+[b4]AĞIZ - LEHÇE|Dialect=Lehçe, ağız, şive
+[b5]DAVRANIŞ - EYLEM|Behaviour=Davranış;Action=Davranış, eylem · ayrıca: eylem, önlem
+[b5b]MUAMELE (DAVRANIŞ)|Treatment=Muamele, davranış · ayrıca: tedavi
+[b6]TUTUM - YAKLAŞIM|Attitude=Tutum, tavır;Manner=Tavır, tarz · ayrıca: biçim, görgü (manners);Approach=Yaklaşım · ayrıca: yaklaşmak
+[b7]BAKIŞ AÇISI|Perspective=Bakış açısı;Point of view=Bakış açısı;Stance=Tutum, duruş;Outlook=Bakış açısı, dünya görüşü · ayrıca: beklenti, gelecek görünümü
+[b7b]YÖN - TARAF|Aspect=Yön, açı;Side=Taraf, yön
+[b8]FİKİR - DÜŞÜNCE|Opinion=Fikir, görüş;View=Görüş, düşünce · ayrıca: manzara, görmek;Idea=Fikir;Notion=Fikir, kavram
+[b8b]DÜŞÜNME - DİKKATE ALMA|Consideration=Düşünme, dikkate alma · ayrıca: etken, göz önünde tutulan şey
+[b9]KAVRAM - ANLAYIŞ|Concept=Kavram;Conception=Kavram, anlayış · ayrıca: gebe kalma;Notion=Kavram, fikir
+[b10]İNANÇ|Belief=İnanç, görüş
+[b10b]İZLENİM|Impression=İzlenim
+[b10c]SEZGİ - HİS|Intuition=Sezgi;Sense=His, duyu, anlam · ayrıca: hissetmek
+[b11]SÖZLÜ|Oral=Sözlü, ağızla ilgili;Verbal=Sözlü, sözel;Spoken=Sözlü, konuşulan
+[b12]YAZILI|Written=Yazılı;Printed=Basılı;Inscribed=Yazılı, kazınmış
+[b13]ÖN YARGI|Prejudice=Ön yargı;Bias=Ön yargı, taraflılık
+[b13b]AYRIMCILIK|Discrimination=Ayrımcılık
+[b14]ÖN YARGILI - TARAFLI|Prejudiced=Ön yargılı;Biased against=-e karşı ön yargılı;Partial=Taraflı, yanlı · ayrıca: kısmi
+[b14b]ADALETSİZ - HAKSIZ|Unjust=Adaletsiz, haksız;Unfair=Adaletsiz, haksız
+[b15]ÖN YARGISIZ - TARAFSIZ|Unprejudiced=Ön yargısız;Unbiased against=-e karşı ön yargısız;Objective=Tarafsız, nesnel · ayrıca: amaç, hedef;Impartial=Tarafsız;Neutral=Tarafsız, nötr
+[b15b]ADİL|Fair=Adil · ayrıca: fuar, açık tenli, epey;Just=Adil, haklı · ayrıca: sadece, az önce
+[b16]AHLAK|Morality=Ahlak;Ethics=Etik, ahlak;Morals=Ahlak kuralları, ahlak
+[b16b]ERDEM|Virtue=Erdem
+[b17]GURUR|Pride=Gurur
+[b17b]GURURLU|Proud of=-den gurur duyan
+[b17c]KİBİR|Arrogance=Kibir
+[b17d]KİBİRLİ|Arrogant=Kibirli
+[b18]ENGELLİLİK - BOZUKLUK|Disability=Engellilik;Handicap=Engel, engellilik · ayrıca: dezavantaj;Impairment=Bozukluk, (işlev) kaybı
+[b18b]ENGEL - MÂNİ|Obstacle=Engel;Impediment=Engel, mâni
+[b19]ŞEFKAT - SEVGİ|Affection=Şefkat, sevgi;Tenderness=Şefkat, sevecenlik;Liking=Beğeni, sevgi;Love=Sevgi, aşk
+[b20]KÜSKÜNLÜK - GÜCENME|Resentment=Gücenme, içerleme
+[b20b]HOŞLANMAMA|Dislike=Hoşlanmama
+[b20c]KIZGINLIK - ÖFKE|Anger=Kızgınlık, öfke;Fury=Hiddet, öfke;Rage=Öfke, hiddet
+[b20d]SİNİRLENME (KIZGINLIK)|Annoyance=Sinirlenme, kızgınlık;Irritation=Sinirlenme, rahatsızlık
+[b21]PİŞMANLIK|Repentance=Pişmanlık, tövbe;Regret=Pişmanlık · ayrıca: pişman olmak;Remorse=Vicdan azabı, pişmanlık
+[b22]ZEKİ|Clever=Zeki;Smart=Zeki, akıllı · ayrıca: şık;Bright=Zeki, parlak · ayrıca: parlak, aydınlık;Ingenious=Zekice, yaratıcı
+[b22b]DÂHİ (ÇOK ZEKİ KİŞİ)|Genius=Dâhi, deha
+[b23]YETENEKLİ|Talented=Yetenekli;Gifted=Üstün yetenekli;Capable of=-ebilen, yetenekli
+[b23b]GELECEK VADEDEN (YETENEK)|Promising=Gelecek vadeden, umut verici · ayrıca: söz verme (promise)
+[b24]UTANÇ|Shame=Utanç · ayrıca: yazık (what a shame);Embarrassment=Utanma, mahcubiyet;Humiliation=Küçük düşme, aşağılanma
+[b25]UTANMIŞ|Ashamed=Utanmış;Embarrassed=Utanmış, mahcup;Humiliated=Küçük düşürülmüş
+[c1]İKAMET ETMEK - YAŞAMAK|Reside=İkamet etmek;Inhabit=-de yaşamak;Dwell=İkamet etmek, oturmak;Live=Yaşamak · ayrıca: canlı (sıfat)
+[c1b]YERLEŞMEK|Settle=Yerleşmek · ayrıca: çözüme bağlamak, (borç) ödemek
+[c1c]BARINDIRMAK - KONUK ETMEK|Accommodate=Barındırmak, konaklatmak · ayrıca: uyum sağlamak, (ihtiyacı) karşılamak
+[c2]İKAMET EDEN - YAŞAYAN|Resident=Sakin, ikamet eden;Inhabitant=Sakin, yaşayan;Dweller=Sakin, oturan
+[c2b]YERLEŞİMCİ|Settler=Yerleşimci
+[c3]EV - KONUT|Residence=Konut, ikametgâh;Dwelling=Konut, mesken;House=Ev
+[c3b]BARINAK|Shelter=Barınak, sığınak · ayrıca: korumak, barındırmak
+[c3c]YAŞAM ALANI|Habitat=Yaşam alanı, doğal ortam
+[c3d]YERLEŞİM YERİ|Settlement=Yerleşim yeri · ayrıca: anlaşma, uzlaşma
+[c4]EV SAHİBİ - MÜLK SAHİBİ|Landlord=Ev sahibi;Property owner=Mülk sahibi;Proprietor=Mal sahibi, işletme sahibi
+[c4b]KİRACI|Tenant=Kiracı
+[c5]BÖLGE|Area=Bölge, alan;Zone=Bölge, kuşak;District=Bölge, ilçe;Region=Bölge
+[c5b]İL - EYALET (BÖLGE)|Province=İl, eyalet · ayrıca: uzmanlık alanı
+[c5c]YER (BÖLGE)|Place=Yer · ayrıca: yerleştirmek
+[c5d]MAHALLE - SEMT (BÖLGE)|Neighbourhood=Mahalle, semt
+[c6]BANLİYÖ - ŞEHRİN DIŞI|Suburbs=Banliyö;Outskirts=Şehrin dış mahalleleri;Environs=Çevre, civar
+[c6b]GETTO - KENAR MAHALLE|Ghetto=Getto, kenar mahalle
+[c7]KENTSEL|Metropolitan=Büyükşehre ait, kentsel;Urban=Kentsel
+[c7b]ŞEHİR - KENT|City=Şehir, kent
+[c8]KIRSAL|Rural=Kırsal;Rustic=Kırsal, köye özgü
+[c8b]KIRSAL KESİM - KIRLIK|The country=Kırsal kesim, kırlık;Countryside=Kırsal kesim, kırlık
+[c8c]TARIMSAL (KIRSAL)|Agrarian=Tarımsal, tarıma dayalı
+[c9]YERLİ|Native=Yerli;Indigenous=Yerli;Local=Yerel, yerli
+[c9b]YABANCI|Alien=Yabancı · ayrıca: uzaylı;Stranger=Yabancı, tanınmayan kişi;Foreigner=Yabancı (uyruklu);Outsider=Yabancı, dışarıdan gelen
+[c10]EVLENMEK|Marry=Evlenmek;Get married to=... ile evlenmek
+[c10b]AYRILIK|Break-up=Ayrılık;Split-up=Ayrılık;Separation=Ayrılık, ayrılma
+[c10c]BOŞANMA (AYRILIK)|Divorce=Boşanma, boşanmak
+[c11]KÜRTAJ - ÇOCUK ALDIRMA|Abortion=Kürtaj;Ending pregnancy=Gebeliği sonlandırma
+[c11b]DÜŞÜK (GEBELİK)|Miscarriage=Düşük (gebeliğin kendiliğinden sona ermesi)
+[c12]KÖYLÜ|Peasant=Köylü;Villager=Köylü;Countryman=Köylü, taşralı · ayrıca: vatandaş, hemşehri
+[c13]GELENEK|Custom=Gelenek, âdet · ayrıca: özel yapım, gümrük (customs);Tradition=Gelenek;Convention=Gelenek, teamül · ayrıca: kongre, sözleşme
+[c13b]NORM - TOPLUMSAL KURAL (GELENEK)|Norm=Norm, toplumsal kural
+[c13c]ALIŞKANLIK (GELENEK)|Habit=Alışkanlık
+[c14]NÜFUS|Population=Nüfus
+[c14b]NÜFUS BİLİMİ|Demography=Nüfus bilimi, demografi
+[c15]ORTAK - TOPLU|Collective=Toplu, ortak;Communal=Ortak, topluluğa ait;Joint=Ortak, müşterek · ayrıca: eklem
+[c15b]KAMUSAL (ORTAK)|Public=Kamusal, halka açık
+[d1]MEZAR|Grave=Mezar · ayrıca: ciddi, vahim
+[d1b]MEZARLIK|Graveyard=Mezarlık;Cemetery=Mezarlık
+[d2]ZENGİNLİK - REFAH|Prosperity=Refah, zenginlik;Affluence=Bolluk, zenginlik;Wealth=Zenginlik, servet
+[d3]FAKİRLİK - SEFALET|Poverty=Fakirlik, yoksulluk;Misery=Sefalet
+[d4]DIŞLAMAK|Exclude=Dışlamak, hariç tutmak;Isolate=Yalıtmak, soyutlamak · ayrıca: ayrıştırmak
+[d4b]YABANCILAŞTIRMAK (DIŞLAMAK)|Alienate=Yabancılaştırmak, soğutmak;Estrange=Yabancılaştırmak, arasını açmak
+[d5]YALAN|Lie=Yalan
+[d5b]ALDATMACA - HİLE (YALAN)|Deception=Aldatma, aldatmaca;Cheating=Aldatma, hile;Trick=Hile, oyun · ayrıca: kandırmak, püf noktası
+[d6]YALAN SÖYLEMEK|Lie=Yalan söylemek · ayrıca: uzanmak, yer almak;Tell a lie=Yalan söylemek
+[d6b]ALDATMAK - KANDIRMAK|Deceive=Aldatmak, kandırmak;Cheat=Aldatmak, hile yapmak
+[d7]HAKARET ETMEK - GÜCENDİRMEK|Insult=Hakaret etmek;Offend=Gücendirmek, kırmak · ayrıca: suç işlemek
+[d7b]KÜÇÜK DÜŞÜRMEK - UTANDIRMAK|Humiliate=Küçük düşürmek, aşağılamak;Embarrass=Utandırmak, mahcup etmek
+[d8]KISKANMAK|Envy=Kıskanmak, gıpta etmek;Be jealous of=-i kıskanmak
+[d9]GÜDÜ - SAİK|Motive=Güdü, saik;Drive=Güdü, dürtü · ayrıca: sürmek, -e itmek
+[d9b]DÜRTÜ - İÇGÜDÜ|Instinct=İçgüdü;Impulse=Dürtü, ani istek;Drive=Dürtü, güdü
+[d9c]UYARICI - TETİKLEYİCİ (DÜRTÜ)|Stimulus=Uyarıcı, tetikleyici
+[d9d]SEBEP - NEDEN (TETİKLEYİCİ)|Cause=Sebep, neden · ayrıca: neden olmak, dava (uğruna savaşılan amaç)
+[d10]AMAÇ - HEDEF|Target=Hedef · ayrıca: hedef almak;Goal=Hedef, amaç;Objective=Hedef, amaç · ayrıca: tarafsız, nesnel;Aim=Amaç · ayrıca: amaçlamak, nişan almak;Purpose=Amaç;Intention=Niyet, amaç
+[d11]YALNIZLIK|Solitude=Yalnızlık, tek başınalık;Isolation=Yalıtılmışlık, yalnızlık;Loneliness=Yalnızlık
+[d12]REKABET|Competition=Rekabet, yarışma;Rivalry=Rekabet;Race=Yarış, rekabet · ayrıca: ırk
+[d13]HİCİV (ALAY)|Satire=Hiciv, taşlama
+[d13b]ALAY|Derision=Alay;Ridicule=Alay · ayrıca: alay etmek
+[d14]MECAZ - BENZETME|Metaphor=Mecaz, benzetme;Likening=Benzetme
 #sp 1 Sağlık & Beden
 [sp1-s48]PANZEHİR, ÇARE|Antidote=panzehir;Remedy=çare, derman;Cure=tedavi, çare
 [sp1-s58]BULAŞICI|Contagious=bulaşıcı (temasla);Infectious=bulaşıcı (enfeksiyon);Communicable=bulaşabilen
@@ -2592,7 +2734,7 @@ const tests=[],groups=[],items=[],usedIds=new Set();
     if(ctx){const st=tr0.trim();tr=[ctx.cat.toLocaleUpperCase('tr'),ctx.sub,st].filter(Boolean).join(' · ');meta={cat:ctx.cat,sub:ctx.sub,struct:st,fam:ctx.cat+'|'+ctx.sub}}
     const gid=im&&/^(conj1|sp\d+)-/.test(im[1])?im[1]:cur.id+'-'+(im?im[1]:'~'+tr);
     usedIds.add(gid);
-    const g=Object.assign({id:gid,test:cur,tr,letter:cur.groups.length<26?String.fromCharCode(65+cur.groups.length):String(cur.groups.length+1),items:[]},meta);
+    const g=Object.assign({id:gid,test:cur,tr,letter:String(cur.groups.length+1),items:[]},meta);
     if(ctx)g.letter=String(cur.groups.filter(x=>x.cat===ctx.cat).length+1);
     ws.split(';').forEach(raw=>{
       const m=raw.match(/^([^{]*)(?:\{(.*)\})?$/);
@@ -2612,8 +2754,8 @@ items.forEach(it=>{it.k=norm(it.w);if(!byKey.has(it.k))byKey.set(it.k,new Set())
 groups.forEach(g=>{g.tok=g.test.type==='conj'?new Set(g.fam?['~'+g.fam]:[]):new Set(g.tr.toLocaleLowerCase('tr').split(/[^a-zçğıöşüâî]+/).filter(x=>x.length>3))});
 // Elif'in seçkileri (sp2+): anlamı ya da kökü ortak olan gruplar birbirine yanlış şık olarak çıkmasın
 const elTok=new Map(),elStop=new Set('olma,etme,yapm,verm,alma,gelm,kişi,olan,edil,bira,daha,için'.split(','));
-const isEl=g=>/^sp([2-9]|\d\d)-/.test(g.id); // kimlik eklenme sırasını gösterir, alanı değil
-const elT=g=>{let t=elTok.get(g);if(!t){t=new Set((g.tr+' '+g.items.map(i=>i.m||'').join(' ')).toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(x=>x.length>1).map(x=>x.slice(0,4)).filter(x=>!elStop.has(x)));elTok.set(g,t)}return t};
+const isEl=g=>/^(sp([2-9]|\d\d)|ch7)-/.test(g.id); // kimlik eklenme sırasını gösterir, alanı değil
+const elT=g=>{let t=elTok.get(g);if(!t){t=new Set((g.tr+' '+g.items.map(i=>(i.m||'').split(' · ayrıca')[0]).join(' ')).toLocaleLowerCase('tr').split(/[^a-zçğıöşüâîû]+/).filter(x=>x.length>1).map(x=>x.slice(0,4)).filter(x=>!elStop.has(x)));elTok.set(g,t)}return t};
 const relCache=new Map();
 function related(a,b){
   if(a===b) return true;
@@ -3512,7 +3654,7 @@ function drawFlash(){
       <button class="speak" onclick="event.stopPropagation();speak('${esc(c.w).replace(/'/g,"\\'")}')">🔊</button><div class="fhint">Çevirmek için dokun<kbd>Space</kbd></div>`;
     back=`<div class="ftag">ANLAM</div>${fcountHTML(c)}
       <div class="bword">${esc(c.w)}</div>
-      ${c.m?`<div class="bigtr bm">${esc(c.m)}</div><div class="bgrp"><span class="gl sm">${c.g.letter}</span>${esc(c.g.tr)}</div>`:`<div class="bigtr">${esc(c.g.tr)}</div>`}
+      ${c.m?`<div class="bigtr bm">${esc(c.m).replace(/ · ayrıca: (.*)$/,'<small class="ekm">ayrıca: $1</small>')}</div><div class="bgrp"><span class="gl sm">${c.g.letter}</span>${esc(c.g.tr)}</div>`:`<div class="bigtr">${esc(c.g.tr)}</div>`}
       <div class="syns">${c.g.items.filter(x=>x!==c).map(x=>`<span>${esc(x.w)}</span>`).join('')}</div>
       ${othersOf(c).length?`<div class="fpoly"><div class="ph">Bu kelimenin diğer anlamları</div>${othersOf(c).map(o=>`<div class="fo"><span class="gl sm">${o.letter}</span><b>${esc(o.tr)}</b><em>${tlab(o)}</em></div>`).join('')}</div>`:''}
       ${c.note||c.ex?`<div class="note" style="margin-top:14px">${c.note?'📝 '+esc(c.note):''}${exHTML(c)}</div>`:''}`;
@@ -4284,7 +4426,7 @@ function drawProg(){
 function openProg(){drawProg();$('#progModal').hidden=false;document.body.style.overflow='hidden'}
 function closeProg(){qrStop();$('#progModal').hidden=true;document.body.style.overflow=''}
 const modalOpen=()=>!$('#progModal').hidden||!$('#setModal').hidden||!$('#eggModal').hidden;
-const EGGS=["Kelime candır","May'ler but'a, not'lar but'a!","So that - can","Allah'ını seven çalışsın arkadaşlar","Namaz dinin, bağlaç YDS'nin direğidir"];
+const EGGS=["Kelime candır","May'ler but'a, not'lar but'a!","So that - can","Way to - time to","Allah'ını seven çalışsın arkadaşlar","Namaz dinin, bağlaç YDS'nin direğidir"];
 const EGG_MIN=25,EGG_SPAN=35;
 const eggNextGap=()=>EGG_MIN+Math.floor(Math.random()*(EGG_SPAN+1));
 let EGG_ON=LS.get('ka_egg',true)!==false,eggSince=0,eggGap=eggNextGap(),eggBag=[],eggLast=-1;
