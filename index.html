@@ -4505,7 +4505,22 @@ IDB.get(PKEY).then(v=>{
   }
 }).catch(()=>{});
 askPersist();
-if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol))window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+/* Otomatik güncelleme: açılışta, uygulamaya geri dönünce ve internet gelince yeni sürüme bakar.
+   Yeni sürüm inince sayfa yalnız kullanıcı bir şeyin ortasında değilken yenilenir. */
+if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
+  const SW=navigator.serviceWorker;
+  let had=!!SW.controller,ready=false,reg=null,lastChk=Date.now(),touched=0;
+  ['pointerdown','keydown'].forEach(t=>window.addEventListener(t,()=>{touched=Date.now()},{capture:true,passive:true}));
+  const idle=()=>S.mode==='list'&&!S.search&&!modalOpen()&&!scopeSheet&&['pg-bosluk','pg-cumle'].every(id=>{const p=document.getElementById(id);return !p||p.hidden});
+  const apply=()=>{if(!ready||!idle()||Date.now()-touched<4000)return;ready=false;try{saveProg(true)}catch(e){}location.reload()};
+  const check=()=>{if(!reg||!navigator.onLine||Date.now()-lastChk<6e4)return;lastChk=Date.now();reg.update().catch(()=>{})};
+  SW.addEventListener('controllerchange',()=>{if(!had){had=true;return}ready=true;apply()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();apply()}});
+  window.addEventListener('pageshow',e=>{if(e.persisted)check()});
+  window.addEventListener('online',check);
+  setInterval(apply,5000);
+  window.addEventListener('load',()=>{SW.register('sw.js',{updateViaCache:'none'}).then(r=>{reg=r}).catch(()=>{})});
+}
 const GRAMMAR_ON=false;
 let curRoute=null,lessonReady=false;
 const ROUTES=['home','kelime','gramer','relative-clause'];
