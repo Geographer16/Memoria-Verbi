@@ -1,6 +1,6 @@
-const V='mv-v98';
+const V='mv-v100';
 const CORE=['./','index.html','cumle.js','bosluk.js','mvlib.js','manifest.json'];
-const OPTIONAL=['icon-192.png','icon-512.png','icon-maskable-512.png','basari1.mp3','basari2.mp3','basari3.mp3','basari4.mp3'];
+const OPTIONAL=['sozluk.js','icon-192.png','icon-512.png','icon-maskable-512.png','basari1.mp3','basari2.mp3','basari3.mp3','basari4.mp3'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 
 self.addEventListener('install',e=>{
