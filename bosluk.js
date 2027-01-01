@@ -628,6 +628,7 @@ function gloss(w){
   for(const k of ks){if(EL[k])return EL[k]}
   return '';
 }
+window.mvGloss=gloss;
 const esc0=s=>s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const wrap=txt=>esc0(txt).replace(/&\w+;|\p{L}+(?:['-]\p{L}+)*/gu,w=>w[0]!=='&'&&gloss(w)?`<span class="w${R&&R.tip===w?' on':''}${R&&R.i<R.q.length&&R.q[R.i].y&&R.q[R.i].y.wk.includes(w.toLowerCase())?' wk':''}" data-w="${w}" role="button" tabindex="0">${w}</span>`:w);
 const hash=t=>{let h=5381;for(let i=0;i<t.length;i++)h=((h<<5)+h+t.charCodeAt(i))|0;return (h>>>0).toString(36)};
@@ -638,6 +639,8 @@ const css=document.createElement('style');
 css.textContent=`#pg-bosluk{position:fixed;inset:0;z-index:1000;overflow:auto;background:var(--bg);padding:calc(22px + env(safe-area-inset-top,0px)) max(16px,calc(50% - 360px)) 60px}
 #pg-bosluk[hidden]{display:none}
 @media(max-width:620px){body.study .bqentry{display:none}}
+.hm2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:10px}
+.bqentry .hm2 button{width:100%;margin:0;min-height:46px;padding:11px 6px;white-space:nowrap}
 .bq button{font:600 14px var(--ui);color:var(--text);background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:11px 15px;cursor:pointer}
 .bq button:focus-visible{outline:2px solid var(--a1);outline-offset:2px}
 .bq .r{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap;align-items:center}
@@ -800,7 +803,7 @@ function pickAns(k){
   const now=Date.now(),r=st.r[c.q.id]||{c:0,w:0,s:0,l:0};
   if(ok){r.c++;r.s=Math.min(STEP.length-1,(r.l?0:r.s)+1);r.l=0;r.d=now+STEP[r.s]*DAY}
   else{r.w++;r.s=0;r.l=1;r.d=now}
-  r.t=now;st.r[c.q.id]=r;save();
+  r.t=now;st.r[c.q.id]=r;save();tick();
   draw();
 }
 function go(i){if(!R||R.empty)return;R.i=Math.max(0,Math.min(R.q.length-1,i));R.tip=null;draw();page.scrollTo(0,0)}
@@ -835,6 +838,20 @@ window.addEventListener('keydown',e=>{
   else if(e.key==='ArrowRight'&&!e.target.closest?.('input,textarea'))next();
   else if(e.key==='ArrowLeft'&&!e.target.closest?.('input,textarea'))prev();
 },true);
+// Çözülen soru günlük hedefe sayılır
+const tick=()=>{if(typeof dailyTick==='function'){dailyTick();drawStats()}};
+// Aktarma kodu: [doğru, yanlış, kutu, son yanlış mı, tekrar dk, tarih dk]; hangi cihazda daha çok çözüldüyse o kayıt kalır
+const IDS=new Set(Q.map(q=>q.id)),num=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v)||0));
+window.mvBosluk={
+  data(){const o={};for(const k in st.r){const r=st.r[k];if(r&&IDS.has(k))o[k]=[r.c||0,r.w||0,r.s||0,r.l?1:0,Math.round((r.d||0)/6e4),Math.round((r.t||0)/6e4)]}return o},
+  merge(o){
+    if(!o||typeof o!=='object')return;
+    for(const k in o){const a=o[k];if(!IDS.has(k)||!Array.isArray(a))continue;
+      const n={c:num(a[0],9999),w:num(a[1],9999),s:num(a[2],STEP.length-1),l:a[3]?1:0,d:num(a[4],1e9)*6e4,t:num(a[5],1e9)*6e4},r=st.r[k];
+      if(!r||n.c+n.w>r.c+r.w||(n.c+n.w===r.c+r.w&&n.t>(r.t||0)+6e4))st.r[k]=n}
+    save();R=null;if(!page.hidden)draw();
+  }
+};
 let overflow='';
 function panel(on){
   if(on===!page.hidden)return;
@@ -842,11 +859,14 @@ function panel(on){
   else document.body.style.overflow=overflow;
   page.hidden=!on;
 }
-window.addEventListener('popstate',e=>panel(!!e.state?.bosluk));
+if(!window.navOpen)window.addEventListener('popstate',e=>panel(!!e.state?.bosluk));
 const entry=document.createElement('div');entry.className='bq bqentry';
-entry.innerHTML='<button style="width:100%;margin-bottom:10px">✍️ Soru Çöz</button><button style="width:100%;margin-bottom:10px">🌸 Elif\'in Seçkileri</button>';
+// İkişerli düzen: Cümle Çevirisi | Soru Çöz / Okuma & Cloze | Elif'in Seçkileri
+entry.innerHTML='<div class="hm2"><button class="sqb">✍️ Soru Çöz</button><button class="okb">📖 Okuma & Cloze</button><button class="elb">🌸 Elif\'in Seçkileri</button></div>';
+const cqe=document.querySelector('.cqentry');if(cqe)entry.firstChild.prepend(cqe);
 const openQ=()=>{if(window.navOpen)navOpen('bosluk',()=>panel(false));else history.pushState({bosluk:1},'');panel(true)};
-entry.children[0].onclick=()=>{if(st.cat===ELIF){st.cat=-1;save();R=null}openQ()};
-entry.children[1].onclick=()=>{if(st.cat!==ELIF||st.lv){st.cat=ELIF;st.lv='';save();R=null}openQ()};
+entry.querySelector('.sqb').onclick=()=>{if(st.cat===ELIF){st.cat=-1;save();R=null}openQ()};
+entry.querySelector('.okb').onclick=()=>window.mvOkuma&&mvOkuma.open();
+entry.querySelector('.elb').onclick=()=>{if(st.cat!==ELIF||st.lv){st.cat=ELIF;st.lv='';save();R=null}openQ()};
 document.getElementById('fbar').before(entry);
 })();

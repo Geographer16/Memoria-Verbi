@@ -311,6 +311,7 @@ function grade(ok){
   if(ok){r.b=Math.min(STEP.length-1,r.b+1);r.d=Date.now()+STEP[r.b]*DAY}
   else{r.b=0;r.d=Date.now()}
   st.r[id]=r;
+  if(typeof dailyTick==='function'){dailyTick();drawStats()} // günlük hedefe sayılır
   move(pick());
 }
 function say(){const t=S[cur][0];try{typeof speak==='function'?speak(t):(speechSynthesis.cancel(),speechSynthesis.speak(Object.assign(new SpeechSynthesisUtterance(t),{lang:'en-US'})))}catch(e){}}
@@ -337,6 +338,18 @@ window.addEventListener('keydown',e=>{
   else if(e.key==='ArrowRight'&&!e.target.closest?.('input,textarea'))move(step(1));
   else if(e.target.matches?.('.w')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();act(e.target)}
 },true);
+// Aktarma kodu: [kutu, tekrar dk]; daha ileri kutudaki kayıt kalır
+const num=(v,m)=>Math.max(0,Math.min(m,Math.floor(+v)||0)),IDS=new Set(ID);
+window.mvCumle={
+  data(){const o={};for(const k in st.r){const r=st.r[k];if(r&&IDS.has(k))o[k]=[r.b||0,Math.round((r.d||0)/6e4)]}return o},
+  merge(o){
+    if(!o||typeof o!=='object')return;
+    for(const k in o){const a=o[k];if(!IDS.has(k)||!Array.isArray(a))continue;
+      const n={b:num(a[0],STEP.length-1),d:num(a[1],1e9)*6e4},r=st.r[k];
+      if(!r||n.b>r.b||(n.b===r.b&&n.d>r.d))st.r[k]=n}
+    save();if(!page.hidden)draw();
+  }
+};
 let overflow='';
 function panel(on){
   if(on===!page.hidden)return;
@@ -346,7 +359,7 @@ function panel(on){
 }
 window.addEventListener('popstate',e=>panel(!!e.state?.cumle));
 const entry=document.createElement('div');entry.className='cq cqentry';
-entry.innerHTML='<button style="width:100%;margin-bottom:10px">💬 Cümle Çevirisi</button>';
+entry.innerHTML='<button>💬 Cümle Çevirisi</button>';
 entry.firstChild.onclick=()=>{if(window.navOpen)navOpen('cumle',()=>panel(false));else history.pushState({cumle:1},'');panel(true)};
 document.getElementById('fbar').before(entry);
 })();

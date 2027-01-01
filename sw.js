@@ -1,5 +1,5 @@
-const V='mv-v104';
-const CORE=['./','index.html','cumle.js','bosluk.js','mvlib.js','manifest.json'];
+const V='mv-v112';
+const CORE=['./','index.html','cumle.js','bosluk.js','okuma.js','takvim.js','mvlib.js','manifest.json'];
 const OPTIONAL=['sozluk.js','icon-192.png','icon-512.png','icon-maskable-512.png','basari1.mp3','basari2.mp3','basari3.mp3','basari4.mp3'];
 const FONT_HOSTS=['fonts.googleapis.com','fonts.gstatic.com'];
 
@@ -18,7 +18,7 @@ self.addEventListener('activate',e=>{
 // V artırılmadan dosya yüklenirse diye, açılıştan bir süre sonra sayfa dosyaları sessizce yoklanır (değişmemişse indirilmez).
 let checked=0;
 const refresh=()=>new Promise(r=>setTimeout(r,8000)).then(()=>
-  Promise.all(['index.html','cumle.js','bosluk.js','sozluk.js'].map(u=>fetch(u,{cache:'no-cache'}).then(res=>{if(!res.ok)throw 0;return [u,res]})))
+  Promise.all(['index.html','cumle.js','bosluk.js','okuma.js','takvim.js','sozluk.js'].map(u=>fetch(u,{cache:'no-cache'}).then(res=>{if(!res.ok)throw 0;return [u,res]})))
 ).then(l=>caches.has(V).then(h=>h&&caches.open(V).then(c=>Promise.all(l.map(([u,res])=>c.put(u,res)))))).catch(()=>{});
 
 self.addEventListener('fetch',e=>{

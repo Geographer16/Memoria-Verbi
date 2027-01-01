@@ -571,7 +571,7 @@ kbd{font-family:var(--ui);font-size:10px;padding:2px 5px;border-radius:5px;backg
 .racebtn{display:block;margin:0 0 10px auto;font:700 13px var(--ui);color:var(--text);background:var(--panel2);border:1px solid var(--a1);border-radius:99px;padding:9px 15px;cursor:pointer}
 </style>
 </head>
-<body class="adj">
+<body class="mix">
 <div class="wrap page" id="pg-home" hidden>
   <div class="hhead">
     <div class="logo xl">M</div>
@@ -2638,7 +2638,7 @@ const RAW = `
 [sp1-s147]BESLENME|Diet=beslenme düzeni;Nutrition=besin alımı
 [sp1-s148]SAĞLIK, İYİLİK HALİ|Health=sağlık;Well-being=esenlik;Welfare=refah
 [sp1-s157]DOZ|Dose=doz;Dosage=dozaj
-[sp2-e5]BAĞIMLILIK (MADDE)|Addiction=bağımlılık
+[sp2-e5]BAĞIMLILIK (MADDE)|Addiction=bağımlılık;Dependency=bağımlılık
 [sp2-e6]ALKOL BAĞIMLILIĞI|Alcoholism=alkolizm
 [sp2-e7]BAĞIMLI KİŞİ|Addict=bağımlı (kişi)
 [sp2-e13]ALERJİK|Allergic=alerjik
@@ -2694,6 +2694,19 @@ const RAW = `
 [sp6-e399]YÜZÜ KIZARMIŞ|Flushed=yüzü kızarmış
 [sp6-e400]YAPIŞKAN|Viscid=yapışkan, ağdalı;Clammy=yapış yapış, soğuk ve nemli
 [sp6-e401]KİMYAGER, ECZACI|Chemist=kimyager, eczacı
+[sp7-e788]ET (VÜCUT)|Flesh=et, etli kısım
+[sp7-e789]BAĞIRSAK|Bowel=bağırsak;Colon=kalın bağırsak, iki nokta (noktalama)
+[sp7-e790]BÖBREK|Kidney=böbrek
+[sp7-e791]KARACİĞER|Liver=karaciğer
+[sp7-e792]KALP VE DAMAR İLE İLGİLİ|Cardiovascular=kalp ve damarla ilgili, kardiyovasküler
+[sp7-e793]METABOLİK|Metabolic=metabolik, metabolizmaya ait
+[sp7-e794]SİNDİRİMLE İLGİLİ|Digestive=sindirimle ilgili
+[sp7-e795]SALGILAMAK|Secrete=salgılamak
+[sp7-e796]UZUN ÖMÜR|Longevity=uzun ömür
+[sp7-e797]HAREKETSİZ (YAŞAM)|Sedentary=hareketsiz, yerleşik
+[sp7-e798]HASTALIĞI ATLATMAK|Pull through=(hastalığı) atlatmak, iyileşmek
+[sp7-e799]SAĞ, CANLI|Alive=canlı, hayatta
+[sp7-e800]IZDIRAP|Suffering=ızdırap, acı çekme
 #sp 2 Duygu & Kişilik
 [sp1-s10]KARARLILIK|Determination;Resolve;Persistence;Willpower;Tenacity
 [sp1-s22]TAKINTI|Obsession;Fixation;Preoccupation;Mania
@@ -2715,7 +2728,7 @@ const RAW = `
 [sp1-s91]EMPATİ|Empathy=empati;Compassion=şefkat
 [sp1-s92]ŞÜPHECİ|Skeptical=şüpheci;Doubtful=kuşkulu;Suspicious=kuşkucu
 [sp1-s93]CAHİL, HABERSİZ|Ignorant=habersiz, cahil;Unaware=farkında olmayan;Uninformed=bilgisiz
-[sp1-s105]KASVETLİ|Dismal=kasvetli;Gloomy=iç karartıcı;Bleak=umutsuz
+[sp1-s105]KASVETLİ|Dismal=kasvetli;Gloomy=iç karartıcı;Bleak=umutsuz;Dreary=kasvetli, sıkıcı
 [sp1-s107]AHLAKİ|Moral=ahlaki;Ethical=etik
 [sp1-s108]DUYGUSAL|Emotional=duygusal;Sentimental=içli, hassas
 [sp1-s126]ELEŞTİRMEK|Criticize=eleştirmek;Condemn=kınamak;Denounce=açıkça suçlamak
@@ -2794,7 +2807,7 @@ const RAW = `
 [sp6-e449]GÜVENSİZLİK|Distrust=güvensizlik, güvenmemek;Mistrust=güvensizlik
 [sp6-e450]ŞÜPHE, KUŞKU|Doubt=şüphe, kuşku;Suspicion=şüphe, zan
 [sp6-e451]İSTEKSİZLİK|Unwillingness=isteksizlik
-[sp6-e452]YALNIZ|Lonely=yalnız, kimsesiz, ıssız
+[sp6-e452]YALNIZ|Lonely=yalnız, kimsesiz, ıssız;Solitary=yalnız, tek başına
 [sp6-e453]KARŞILIKSIZ (SEVGİ)|Unrequited=karşılıksız, karşılık görmeyen
 [sp6-e454]AYARTMAK|Tempt=ayartmak, baştan çıkarmak
 [sp6-e455]BÜYÜLEMEK|Captivate=büyülemek, cezbetmek
@@ -2810,12 +2823,44 @@ const RAW = `
 [sp6-e465]COŞKUYLA, HARARETLE|Enthusiastically=coşkuyla, hevesle;Vehemently=şiddetle, hararetle
 [sp6-e466]AZARLAMAK|Scold=azarlamak;Reprimand=azarlamak, kınamak;Reprove=azarlamak, paylamak
 [sp6-e467]GÖZDEN DÜŞMÜŞ|Disgraced=gözden düşmüş, itibarını yitirmiş
+[sp7-e801]KORKUTMAK|Frighten=korkutmak, ürkütmek
+[sp7-e802]GÖZ KORKUTUCU|Daunting=göz korkutucu, yıldırıcı
+[sp7-e803]ENDİŞE VERİCİ|Worrying=endişe verici
+[sp7-e804]GERGİN (İLİŞKİ)|Strained=gergin, zoraki
+[sp7-e805]RAHATSIZ ETMEK, SİNİRLENDİRMEK|Annoy=sinirlendirmek, rahatsız etmek
+[sp7-e806]RUH HÂLİ DEĞİŞİMİ|Mood swing=ruh hâlinin ani değişmesi
+[sp7-e807]SABIR|Patience=sabır
+[sp7-e808]DİRENÇ, DAYANIKLILIK|Resilience=dayanıklılık, toparlanma gücü
+[sp7-e809]TEREDDÜT|Hesitation=tereddüt, duraksama
+[sp7-e810]DİKKATSİZLİK|Inattention=dikkatsizlik;Distraction=dikkat dağılması, dikkat dağıtan şey
+[sp7-e811]ŞAŞKINLIK|Perplexity=şaşkınlık, kafa karışıklığı
+[sp7-e812]FARKINDALIK|Awareness=farkındalık, bilinç
+[sp7-e813]KÜÇÜMSEMEK, TEPEDEN BAKMAK|Look down on=küçümsemek, tepeden bakmak
+[sp7-e814]ONUR KIRICI|Degrading=onur kırıcı, aşağılayıcı
+[sp7-e815]AŞAĞILIK, ALÇAKÇA|Despicable=aşağılık, alçakça
+[sp7-e816]AHLAKSIZ|Immoral=ahlaksız, ahlaka aykırı
+[sp7-e817]HOŞGÖRÜLÜ, YUMUŞAK|Lenient=yumuşak, hoşgörülü
+[sp7-e818]KATI, OTORİTER|Strict=katı, otoriter
+[sp7-e819]TİTİZ, SIKI|Rigorous=titiz, sıkı
+[sp7-e820]HOŞ, KEYİFLİ|Pleasant=hoş, keyifli
+[sp7-e821]ÇEKİCİ OLMAYAN|Unappealing=çekici olmayan
+[sp7-e822]GÖZ ALICI, İLGİ ÇEKİCİ|Eye-catching=göz alıcı;Engaging=ilgi çekici, hoş
+[sp7-e823]DÜŞKÜN, -E BAYILAN|Fond of=-e düşkün, -i seven
+[sp7-e824]EKSANTRİK, TUHAF|Eccentric=eksantrik, tuhaf
+[sp7-e825]DUYARLI, KARŞILIK VEREN|Responsive=duyarlı, karşılık veren
+[sp7-e826]GİRİŞKEN, ÖNLEYİCİ|Proactive=proaktif, önceden harekete geçen
+[sp7-e827]İLERİ GÖRÜŞLÜ|Visionary=vizyoner, ileri görüşlü
+[sp7-e828]YETENEK|Flair=yetenek, hüner;Capability=yetenek, kapasite
+[sp7-e829]YETENEKLİ, BAŞARILI|Accomplished=yetenekli, başarılı, usta
+[sp7-e830]MIRILDANMA|Muttering=mırıldanma, homurdanma
+[sp7-e831]DÜŞÜNCELİ BİR ŞEKİLDE|Thoughtfully=düşünceli bir şekilde, nazikçe
+[sp7-e832]DUYGUYU BASTIRMAK|Repress=(duygu) bastırmak
 #sp 3 Toplum, Hukuk & Siyaset
 [sp1-s94]SUÇLU|Guilty=suçlu;Culpable=kabahatli
 [sp1-s95]BERAAT ETTİRMEK|Acquit=beraat ettirmek;Exonerate=aklamak;Absolve=temize çıkarmak
 [sp1-s96]KARAR, HÜKÜM|Verdict=hüküm;Ruling=mahkeme kararı;Judgement=yargı
 [sp1-s97]CEZA|Punishment=ceza;Penalty=yaptırım
-[sp1-s99]BAHANE, MAZERET|Excuse=mazeret;Pretext=bahane;Justification=gerekçe
+[sp1-s99]BAHANE, MAZERET|Excuse=mazeret;Pretext=bahane;Justification=gerekçe;Pretence=bahane, yalandan yapma
 [sp1-s100]MAHKEME|Court=mahkeme;Tribunal=yargı kurulu
 [sp1-s101]YASA|Law=yasa;Legislation=mevzuat;Statute=kanun
 [sp1-s102]KURTULUŞ|Liberation=kurtuluş;Emancipation=azat, özgürleşme
@@ -2869,7 +2914,7 @@ const RAW = `
 [sp4-e278]KORUMA|Protection=koruma, güvence
 [sp4-e279]PROTESTO|Protest=protesto (etmek)
 [sp4-e288]İSYAN, AYAKLANMA|Rebellion=isyan, ayaklanma
-[sp5-e292]REFORMCU|Reformist=reformcu
+[sp5-e292]REFORMCU|Reformist=reformcu;Progressive=ilerici, yenilikçi
 [sp5-e293]DÜZENLEMEK, DENETLEMEK|Regulate=düzenlemek, denetlemek
 [sp5-e297]SORUMLULUK|Responsibility=sorumluluk
 [sp5-e300]SOYGUN|Robbery=soygun, hırsızlık
@@ -2929,7 +2974,7 @@ const RAW = `
 [sp6-e506]OY VERMEK|Vote=oy vermek, oy
 [sp6-e507]BASIN TOPLANTISI|Press conference=basın toplantısı
 [sp6-e508]DİLEKÇE|Petition=dilekçe, dilekçe vermek
-[sp6-e509]GİZLİ|Confidential=gizli, mahrem
+[sp6-e509]GİZLİ|Confidential=gizli, mahrem;Secret=gizli, sır
 [sp6-e510]ÖZEL, KİŞİYE AİT|Private=özel, kişiye ait
 [sp6-e511]MÜLTECİ|Refugee=mülteci
 [sp6-e512]IRK AYRIMCILIĞI|Racial discrimination=ırk ayrımcılığı
@@ -2947,6 +2992,49 @@ const RAW = `
 [sp6-e524]KURBAN, MAĞDUR|Victim=kurban, mağdur
 [sp6-e525]GÖNÜLLÜ OLARAK|Voluntarily=gönüllü olarak
 [sp6-e526]BOYUN EĞMEK|Yield to=boyun eğmek, teslim olmak
+[sp7-e833]GENÇLİK|Youth=gençlik, genç
+[sp7-e834]YAŞLI|Elderly=yaşlı
+[sp7-e835]TUTUKLAMAK|Arrest=tutuklamak
+[sp7-e836]SUÇLU, SUÇ İŞLEYEN|Offender=suçlu, suç işleyen
+[sp7-e837]HIRSIZ, KAÇAKÇI|Thief=hırsız;Smuggler=kaçakçı
+[sp7-e838]SOYMAK (EV)|Burglarize=(ev, dükkân) soymak
+[sp7-e839]YASA DIŞI DAVRANIŞ|Wrongdoing=yasa dışı ya da kötü davranış
+[sp7-e840]SUÇLAMA, İTHAM|Accusation=suçlama, itham
+[sp7-e841]DAVA, VAKA|Case=dava, vaka, durum
+[sp7-e842]CEZA ERTELEME|Reprieve=cezasını ertelemek, geçici rahatlama
+[sp7-e843]GÖRGÜ TANIĞI, SEYİRCİ|Bystander=olayı gören kişi, seyirci kalan
+[sp7-e844]YASA DEĞİŞİKLİĞİ|Amendment=yasa değişikliği, düzeltme
+[sp7-e845]DÜZENLEYİCİ|Regulatory=düzenleyici, denetleyici
+[sp7-e846]ADLİ|Forensic=adli
+[sp7-e847]VASİYETNAME|Testament=vasiyetname, kanıt
+[sp7-e848]HAKSIZ, GEREKÇESİZ|Unjustifiable=haklı çıkarılamaz, gerekçesiz
+[sp7-e849]İZİN VERİLEBİLİR|Permissible=izin verilebilir
+[sp7-e850]AYRIMCILIK YAPMAK|Discriminate=ayrımcılık yapmak, ayırt etmek
+[sp7-e851]EŞİTSİZLİK|Inequality=eşitsizlik
+[sp7-e852]KUTUPLAŞTIRMAK|Polarize=kutuplaştırmak
+[sp7-e853]ÖN YARGIYLA HÜKÜM VERMEK|Prejudge=peşin hüküm vermek
+[sp7-e854]PROTESTO, TEPKİ|Outcry=protesto, yoğun tepki
+[sp7-e855]SEÇİM|Election=seçim
+[sp7-e856]MECLİS|Parliament=meclis, parlamento
+[sp7-e857]YETKİLİLER|Authorities=yetkililer, yetkili makamlar
+[sp7-e858]BAŞKANLIK ETMEK|Preside=başkanlık etmek;Preside over=-e başkanlık etmek
+[sp7-e859]KONSOLOSLUK|Consulate=konsolosluk
+[sp7-e860]İLTİCA|Asylum=iltica, sığınma
+[sp7-e861]SÖMÜRGECİLİK|Colonialism=sömürgecilik
+[sp7-e862]DOLAYLI YÖNETİM|Indirect rule=dolaylı yönetim
+[sp7-e863]HÂKİMİYET, NÜFUZ|Ascendency=hâkimiyet, nüfuz;Superiority=üstünlük
+[sp7-e864]EZİCİ ÇOĞUNLUK|Overwhelming majority=ezici çoğunluk;Plurality=çoğulluk, göreli çoğunluk
+[sp7-e865]KÜRESELLEŞME|Globalization=küreselleşme
+[sp7-e866]KENTLEŞME|Urbanization=kentleşme
+[sp7-e867]MÜDAHALE|Intervention=müdahale
+[sp7-e868]GÖREV GÜCÜ|Task force=görev gücü
+[sp7-e869]TAM TEYAKKUZ|Full alert=tam teyakkuz, alarm durumu
+[sp7-e870]TOP (SİLAH)|Cannon=top (silah)
+[sp7-e871]FİLO|Fleet=filo, donanma
+[sp7-e872]SAVUNMAYA YÖNELİK|Defensive=savunmaya yönelik, savunmacı
+[sp7-e873]YETİMHANE|Orphanage=yetimhane
+[sp7-e874]OKULU YARIDA BIRAKAN|Dropout=okulu bırakan kişi, toplumdan kopan kişi
+[sp7-e875]İKNA|Persuasion=ikna etme
 #sp 4 Ekonomi & İş
 [sp1-s89]DEĞER|Value=değer;Worth=değer, kıymet, -e değer
 [sp1-s110]KRİZ, DURGUNLUK|Crisis=kriz;Recession=ekonomik durgunluk;Slump=ani düşüş
@@ -2990,7 +3078,7 @@ const RAW = `
 [sp4-e277]ÜRETİCİ|Producer=üretici
 [sp5-e318]KAYNAK, REZERV|Reserve=rezerv, yedek
 [sp5-e319]UZMANLAŞMAK|Specialize=uzmanlaşmak
-[sp5-e340]GÖREV|Task=görev
+[sp5-e340]GÖREV|Task=görev;Chores=ev işleri, günlük işler
 [sp5-e341]TELEKOMÜNİKASYON|Telecommunication=telekomünikasyon
 [sp5-e354]TÜCCAR|Trader=tüccar;Dealer=satıcı, tacir, bayi
 [sp5-e366]İŞSİZLİK|Unemployment=işsizlik
@@ -3015,7 +3103,7 @@ const RAW = `
 [sp6-e544]SORUMLU, GÖREVLİ|In charge=sorumlu, görevli
 [sp6-e545]KIDEMSİZ, AST|Junior=ast, kıdemsiz, yaşça küçük
 [sp6-e546]MESLEK, İŞGAL|Occupation=meslek, işgal
-[sp6-e547]ORTAK, EŞ|Partner=ortak, eş
+[sp6-e547]ORTAK, EŞ|Partner=ortak, eş;Spouse=eş (karı ya da koca)
 [sp6-e548]KİŞİ BAŞINA|Per head=kişi başına
 [sp6-e549]PRİM|Premium=prim, sigorta primi, üstün kaliteli
 [sp6-e550]TERFİ, TANITIM|Promotion=terfi, tanıtım
@@ -3028,6 +3116,22 @@ const RAW = `
 [sp6-e557]TEDARİKÇİ|Supplier=tedarikçi
 [sp6-e558]VERGİ|Tax=vergi
 [sp6-e559]TİCARİ İŞLEM|Transaction=işlem, alışveriş
+[sp7-e876]İŞ GÜCÜ, EMEK|Labour=iş gücü, emek
+[sp7-e877]DIŞ KAYNAK KULLANMAK|Outsource=dış kaynak kullanmak
+[sp7-e878]YENİ BECERİ KAZANDIRMAK|Reskill=yeni beceriler kazandırmak
+[sp7-e879]İŞ AKIŞI|Workflow=iş akışı
+[sp7-e880]OTOMASYON|Automation=otomasyon, makineleşme
+[sp7-e881]VERİMLİ HÂLE GETİRMEK|Streamline=(süreci) sadeleştirmek, verimli hâle getirmek
+[sp7-e882]STRATEJİK|Strategic=stratejik
+[sp7-e883]İŞLETİMSEL|Operational=operasyonel, kullanıma hazır
+[sp7-e884]REKABETÇİ|Competitive=rekabetçi
+[sp7-e885]KORUMACI (TİCARET)|Protectionist=korumacı
+[sp7-e886]TEK KULLANIMLIK ÜRÜNLER|Disposable goods=tek kullanımlık ürünler
+[sp7-e887]HİZMET|Service=hizmet
+[sp7-e888]YÖNETİM KURULU, PANO|Board=yönetim kurulu, pano
+[sp7-e889]ÖNERİ, TEKLİF|Proposal=öneri, teklif
+[sp7-e890]GİRİŞİM, İNİSİYATİF|Initiative=girişim, inisiyatif
+[sp7-e891]ÇIKAR ÇATIŞMASI|Conflict of interests=çıkar çatışması
 #sp 5 Doğa & Çevre
 [sp1-s119]VERİMLİLİK (TOPRAK)|Fertility=verimlilik;Productivity=üretkenlik
 [sp1-s152]FOSİL, KALINTI|Fossil=fosil;Remains=kalıntılar
@@ -3040,7 +3144,7 @@ const RAW = `
 [sp2-e75]KOZALAKLI AĞAÇ|Conifer=kozalaklı ağaç
 [sp2-e76]ÇEVRE KORUYUCU|Conservationist=çevre koruyucu
 [sp2-e79]KİRLETMEK|Contaminate=kirletmek;Pollute=kirletmek
-[sp3-e106]FELAKET|Disaster=felaket
+[sp3-e106]FELAKET|Disaster=felaket;Calamity=felaket
 [sp3-e148]TÜY (KUŞ)|Feather=(kuş) tüyü
 [sp3-e151]YÜZGEÇ|Fin=yüzgeç
 [sp3-e155]FİYORT|Fjord=fiyort
@@ -3099,6 +3203,23 @@ const RAW = `
 [sp6-e584]ŞİŞMEK, KABARMAK|Swell=şişmek, kabarmak
 [sp6-e585]AKINTIYA KARŞI|Upstream=akıntıya karşı, akıntının ters yönünde
 [sp6-e586]SOLMAK|Wither=solmak, kurumak
+[sp7-e892]OTÇUL|Herbivore=otçul hayvan
+[sp7-e893]SALYANGOZ|Snail=salyangoz
+[sp7-e894]KERTENKELE|Lizard=kertenkele
+[sp7-e895]KELEBEK|Butterfly=kelebek
+[sp7-e896]KANGURU|Kangaroo=kanguru
+[sp7-e897]YUVA (KUŞ)|Nest=yuva
+[sp7-e898]İN, MAĞARA|Den=in, mağara
+[sp7-e899]FINDIK|Hazel=fındık ağacı, ela
+[sp7-e900]VAHA|Oasis=vaha
+[sp7-e901]ÇAKMAK TAŞI|Flint=çakmak taşı
+[sp7-e902]PATLAYICI|Explosive=patlayıcı
+[sp7-e903]SÜRDÜRÜLEBİLİR|Sustainable=sürdürülebilir
+[sp7-e904]UYKUDA, ETKİN OLMAYAN|Dormant=uykuda, etkin olmayan
+[sp7-e905]DOYMUŞ|Saturated=doymuş, doygun
+[sp7-e906]PASLANMAZ|Stainless=paslanmaz, lekesiz
+[sp7-e907]BUDAMA|Pruning=budama
+[sp7-e908]ÇEVRE, ETRAF|Surroundings=çevre, etraf
 #sp 6 Bilim & Eğitim
 [sp1-s17]ATIF, REFERANS|Reference;Citation;Mention;Allusion
 [sp1-s25]YORUMLAMA|Interpretation;Explanation;Understanding;Analysis
@@ -3153,7 +3274,7 @@ const RAW = `
 [sp5-e345]TEORİ, KURAM|Theory=teori, kuram
 [sp5-e346]TEZ|Thesis=tez
 [sp5-e357]ÇEVİRİ|Translation=çeviri
-[sp6-e587]DOĞRU, HATASIZ|Accurate=doğru, kesin, hatasız
+[sp6-e587]DOĞRU, HATASIZ|Accurate=doğru, kesin, hatasız;Exact=kesin, tam
 [sp6-e588]HATALI|Inaccurate=yanlış, hatalı;Imprecise=kesin olmayan, özensiz
 [sp6-e589]İLERİ DÜZEY|Advanced=ileri, gelişmiş
 [sp6-e590]SAV, TARTIŞMA|Argument=sav, iddia, tartışma
@@ -3187,6 +3308,37 @@ const RAW = `
 [sp6-e618]ÖZETLEMEK|Sum up=özetlemek
 [sp6-e619]EŞ ANLAMLI SÖZCÜK|Synonym=eş anlamlı sözcük
 [sp6-e620]SÖZ DİZİMSEL|Syntactic=söz dizimsel
+[sp7-e909]SÖYLEM|Discourse=söylem, söylev
+[sp7-e910]MANTIK|Logic=mantık
+[sp7-e911]MANTIKLI BİR ŞEKİLDE|Logically=mantıklı bir şekilde, mantıken
+[sp7-e912]TUTARLILIK|Coherence=tutarlılık, uyum
+[sp7-e913]ANLAMA, KAVRAMA|Comprehension=anlama, kavrama
+[sp7-e914]İÇİNE NÜFUZ EDEREK ANLAMAK|Fathom=idrak etmek, derinliğini ölçmek, kulaç
+[sp7-e915]DÜŞÜNÜP TAŞINMAK|Contemplate=üzerinde düşünmek, tasarlamak
+[sp7-e916]YORUMLAMAK|Interpret=yorumlamak, sözlü çeviri yapmak
+[sp7-e917]ARAŞTIRMA, SORGU|Inquiry=araştırma, soruşturma
+[sp7-e918]HESAPLAMA, TAHMİN|Calculation=hesaplama;Estimation=tahmin, hesap
+[sp7-e919]KESİNLİK, HASSASİYET|Precision=kesinlik, hassasiyet
+[sp7-e920]İPUCU|Clue=ipucu
+[sp7-e921]GEREKÇE|Grounds=gerekçe, dayanak
+[sp7-e922]BİLGİLİ|Knowledgeable=bilgili;Well-informed=bilgili, iyi haberdar
+[sp7-e923]ÇOK YÖNLÜ|Well-rounded=çok yönlü, dengeli
+[sp7-e924]MÜFREDAT|Syllabus=müfredat, ders programı (çoğulu: syllabi)
+[sp7-e925]TELAFFUZ|Pronunciation=telaffuz
+[sp7-e926]TONLAMA|Intonation=tonlama
+[sp7-e927]SÖZ ÖBEĞİ|Phrase=sözcük grubu, deyiş
+[sp7-e928]SÖZCÜKSEL|Lexical=sözcüksel
+[sp7-e929]NOKTA (NOKTALAMA)|Full stop=nokta
+[sp7-e930]KISALTMA|Abbreviation=kısaltma
+[sp7-e931]YEREL DİL|Vernacular=yerel dil, anadil
+[sp7-e932]ORTAK DİL|Lingua franca=ortak iletişim dili
+[sp7-e933]VURGULAMAK, ALTINI ÇİZMEK|Underscore=vurgulamak, altını çizmek
+[sp7-e934]BÜTÜNCÜL|Holistic=bütüncül, bütünsel
+[sp7-e935]DEVRE (ELEKTRONİK)|Circuitry=devreler, devre sistemi
+[sp7-e936]KARIŞIM|Amalgam=karışım, alaşım
+[sp7-e937]GÖSTERGE, BELİRTİ|Manifestation=belirti, gösterge
+[sp7-e938]KARŞITLIK, ZITLIK|Contrast=zıtlık, karşıtlık
+[sp7-e939]ÖRNEK|Instance=örnek
 #sp 7 Kültür & Günlük Hayat
 [sp1-s83]GÜNLÜK|Daily=günlük;Everyday=gündelik
 [sp1-s144]EFSANE|Legend=efsane;Myth=mit
@@ -3246,7 +3398,7 @@ const RAW = `
 [sp5-e301]AŞK HİKÂYESİ|Romance=aşk hikâyesi, romantizm
 [sp5-e303]RUTİN|Routine=rutin, günlük düzen
 [sp5-e309]HEYKELTIRAŞ|Sculptor=heykeltıraş
-[sp5-e322]LEKE|Stain=leke
+[sp5-e322]LEKE|Stain=leke;Stigma=damga, leke
 [sp5-e339]KALKIŞ|Take-off=kalkış
 [sp5-e351]MEZAR|Tomb=mezar
 [sp5-e353]TURNUVA|Tournament=turnuva
@@ -3308,6 +3460,49 @@ const RAW = `
 [sp6-e670]KULE|Tower=kule
 [sp6-e671]TEKERLEK|Wheel=tekerlek
 [sp6-e672]KAMÇI|Whip=kamçı, kamçılamak
+[sp7-e940]KİTLE İLETİŞİM ARAÇLARI|Mass media=kitle iletişim araçları
+[sp7-e941]MAGAZİN GAZETESİ|Tabloid=magazin gazetesi
+[sp7-e942]SANSASYONCULUK|Sensationalism=sansasyonculuk
+[sp7-e943]OKUR KİTLESİ|Readership=okur kitlesi
+[sp7-e944]GÜNCEL OLAYLAR|Current affairs=güncel olaylar
+[sp7-e945]TATİL|Vacation=tatil
+[sp7-e946]HAFTA SONU|Weekend=hafta sonu
+[sp7-e947]KONAKLAMA|Accommodation=konaklama, kalacak yer
+[sp7-e948]YOLA ÇIKMAK|Set out=yola çıkmak, başlamak;Start off=yola koyulmak, başlamak
+[sp7-e949]UĞURLAMAK|Send off=uğurlamak, göndermek
+[sp7-e950]İNMEK (ARAÇTAN)|Get off=(otobüs, tren, uçaktan) inmek
+[sp7-e951]YERLEŞMEK, DURULMAK|Settle down=yerleşmek, sakinleşmek
+[sp7-e952]YAYA|Pedestrian=yaya
+[sp7-e953]KAVŞAK, GEÇİŞ|Crossing=geçiş, geçit, kavşak
+[sp7-e954]ADIMINA DİKKAT ET|Mind your step=adımına dikkat et
+[sp7-e955]YIL DÖNÜMÜ|Anniversary=yıl dönümü
+[sp7-e956]ANMAK (TÖRENLE)|Commemorate=anmak, kutlamak
+[sp7-e957]SAYGI GÖSTERİSİ|Homage=saygı, hürmet
+[sp7-e958]İNANÇ, İTİKAT|Creed=inanç, itikat
+[sp7-e959]PİSKOPOS|Bishop=piskopos
+[sp7-e960]KİLİSE|Church=kilise
+[sp7-e961]FİRAVUN|Pharaoh=firavun
+[sp7-e962]KADEH|Goblet=kadeh
+[sp7-e963]ÇERÇEVE|Frame=çerçeve
+[sp7-e964]KASA, MUHAFAZA|Casing=muhafaza, kasa, dış kaplama
+[sp7-e965]ASTAR|Lining=astar, iç kaplama
+[sp7-e966]İP, HALAT|Rope=halat, ip
+[sp7-e967]HORTUM|Hose=hortum
+[sp7-e968]CEP|Pocket=cep
+[sp7-e969]SIRA, DİZİ|Row=sıra, dizi
+[sp7-e970]DUBLÖR|Stuntman=dublör
+[sp7-e971]TEHLİKELİ GÖSTERİ|Stunt=akrobatik gösteri, dublörlük
+[sp7-e972]BİLMECE|Riddle=bilmece, gizem
+[sp7-e973]SÜSLÜ|Fancy=süslü, gösterişli;Emblazoned=(arma, yazı ile) süslenmiş
+[sp7-e974]SADELİK, YALINLIK|Starkness=yalınlık, çıplaklık
+[sp7-e975]ÖZGÜNLÜK, GERÇEKLİK|Authenticity=özgünlük, gerçeklik
+[sp7-e976]DIŞ GÖRÜNÜŞ|Appearance=dış görünüş, ortaya çıkış
+[sp7-e977]GÖZ GEZDİRMEK (SAYFALARA)|Flick through=sayfalarına göz gezdirmek
+[sp7-e978]BENZEMEK (AİLEDEN BİRİNE)|Take after=(ailesinden birine) benzemek
+[sp7-e979]NİŞAN, BAĞLILIK|Engagement=nişan, katılım, bağlılık
+[sp7-e980]YENİDEN BİR ARAYA GELMEK|Reunite=yeniden bir araya gelmek
+[sp7-e981]OLARAK ADLANDIRILAN|Dubbed=... olarak adlandırılan, dublajlı
+[sp7-e982]BOŞ HAYAL|Pie in the sky=boş vaat, olmayacak hayal
 #sp 8 Genel Kelimeler
 [sp1-s1]İSTEKSİZCE|Reluctantly;Unwillingly;Halfheartedly;Hesitantly
 [sp1-s4]AŞIRI BİR ŞEKİLDE|Extremely;Excessively;Exceedingly;Exceptionally
@@ -3333,7 +3528,7 @@ const RAW = `
 [sp1-s75]ÇARPICI BİÇİMDE|Dramatically=çarpıcı biçimde;Drastically=köklü biçimde;Strikingly=göze çarpacak şekilde
 [sp1-s76]ZIT, KARŞIT|Opposite=zıt;Contrary=aksi;Reverse=ters
 [sp1-s77]BÜYÜK ÖLÇÜDE|Largely=büyük ölçüde;Greatly=fazlasıyla;Mostly=çoğunlukla
-[sp1-s78]GENELLİKLE|Generally=genellikle;Usually=çoğunlukla;Typically=tipik olarak
+[sp1-s78]GENELLİKLE|Generally=genellikle;Usually=çoğunlukla;Typically=tipik olarak;Commonly=genellikle, yaygın olarak
 [sp1-s79]DEĞİŞMEZ BİÇİMDE|Invariably=daima;Consistently=istikrarlı biçimde
 [sp1-s80]SÜREKLİ|Constantly=sürekli;Continually=durmadan;Perpetually=aralıksız
 [sp1-s81]MUHTEMELEN|Probably=muhtemelen;Presumably=tahminen
@@ -3341,7 +3536,7 @@ const RAW = `
 [sp1-s84]FAYDA|Benefit=fayda;Advantage=avantaj;Merit=değer, üstünlük
 [sp1-s85]DEZAVANTAJ|Drawback=sakınca;Disadvantage=dezavantaj;Downside=olumsuz yan
 [sp1-s86]KAZANÇ, KAZANMAK|Gain=kazanç, kazanmak;Acquire=edinmek;Obtain=elde etmek
-[sp1-s87]DÖNÜM NOKTASI|Milestone=dönüm noktası, kilometre taşı;Turning point=dönüm noktası
+[sp1-s87]DÖNÜM NOKTASI|Milestone=dönüm noktası, kilometre taşı;Turning point=dönüm noktası;Landmark=dönüm noktası, simge yapı
 [sp1-s88]BÜYÜME|Growth=büyüme;Expansion=genişleme
 [sp1-s98]HAK ETMEK|Deserve=hak etmek;Merit=layık olmak
 [sp1-s104]KÜÇÜMSENMİŞ|Underrated=değeri bilinmemiş;Undervalued=değeri az biçilmiş
@@ -3354,7 +3549,7 @@ const RAW = `
 [sp1-s125]BENZEMEK|Resemble=benzemek;Look like=gibi görünmek
 [sp1-s128]BAĞLANTI|Connection=bağlantı;Link=bağ;Association=ilişki
 [sp1-s134]AMAÇ, HEDEF|Goal=hedef;Aim=amaç;Objective=amaç, hedef
-[sp1-s139]RİSK|Risk=risk;Hazard=tehlike;Peril=büyük tehlike
+[sp1-s139]RİSK|Risk=risk;Hazard=tehlike;Peril=büyük tehlike;Jeopardy=tehlike
 [sp1-s145]ÖZ, CEVHER|Quintessence=en saf öz;Essence=öz;Epitome=en iyi örnek
 [sp1-s151]SESSİZLİK|Silence=sessizlik;Stillness=durgunluk
 [sp2-e1]BOL MİKTARDA BULUNMAK|Abound=bol miktarda bulunmak
@@ -3440,7 +3635,7 @@ const RAW = `
 [sp6-e673]AZALMAK, HAFİFLEMEK|Abate=azalmak, hafiflemek;Dwindle=giderek azalmak
 [sp6-e674]ANİDEN|Abruptly=aniden, ters bir biçimde
 [sp6-e675]MUTLAK|Absolute=mutlak, tam, kesin
-[sp6-e676]TAMAMEN|Utterly=tamamen
+[sp6-e676]TAMAMEN|Utterly=tamamen;Absolutely=kesinlikle, tamamen
 [sp6-e677]KAZARA|Accidentally=kazara, yanlışlıkla
 [sp6-e678]KASITSIZ|Inadvertent=kasıtsız, istemeden yapılan;Involuntary=istemsiz, istem dışı
 [sp6-e679]VURGULAMAK|Accentuate=vurgulamak
@@ -3450,7 +3645,7 @@ const RAW = `
 [sp6-e683]AYARLANABİLİR|Adjustable=ayarlanabilir
 [sp6-e684]TAKDİRE DEĞER|Admirable=takdire değer;Commendable=övgüye değer
 [sp6-e685]MESELE|Affair=mesele, olay, ilişki
-[sp6-e686]DERHÂL|At once=derhâl, aynı anda
+[sp6-e686]DERHÂL|At once=derhâl, aynı anda;Instantly=anında, hemen
 [sp6-e687]BAŞARI, ELDE ETME|Attainment=başarı, elde etme
 [sp6-e688]İLERİ GERİ|Back and forth=ileri geri
 [sp6-e689]ARKA PLAN, GEÇMİŞ|Background=arka plan, geçmiş
@@ -3469,11 +3664,11 @@ const RAW = `
 [sp6-e702]YAPICI|Constructive=yapıcı
 [sp6-e703]KOLAYLIK, UYGUNLUK|Convenience=kolaylık, uygunluk
 [sp6-e704]EĞRİ, ÇARPIK|Crooked=eğri, çarpık, hilekâr
-[sp6-e705]DERİNDEN|Deeply=derinden, son derece
+[sp6-e705]DERİNDEN|Deeply=derinden, son derece;Profoundly=derinden
 [sp6-e706]SAPTIRMAK|Divert=başka yöne çevirmek, saptırmak
 [sp6-e707]YANLIŞ YÖNLENDİRMEK|Misdirect=yanlış yönlendirmek
 [sp6-e708]KENAR|Edge=kenar, üstünlük;Rim=kenar, çember
-[sp6-e709]YAPILABİLİR|Feasible=yapılabilir, mümkün
+[sp6-e709]YAPILABİLİR|Feasible=yapılabilir, mümkün;Viable=uygulanabilir, yaşayabilir
 [sp6-e710]GÜÇSÜZ|Feeble=zayıf, güçsüz
 [sp6-e711]ZAYIFLIK, ZAAF|Weakness=zayıflık, zaaf
 [sp6-e712]KUSURSUZ|Flawless=kusursuz
@@ -3552,6 +3747,211 @@ const RAW = `
 [sp6-e785]YAPMAYA DEĞER|Worthwhile=yapmaya değer
 [sp6-e786]VURUP YOK ETMEK|Zap=ani darbeyle yok etmek
 [sp6-e787]DÖŞEMEK, SERMEK|Lay=döşemek, sermek, (yumurta) bırakmak
+[sp7-e983]NEFES KESİCİ|Breathtaking=nefes kesici
+[sp7-e984]HIZLI, GECİKMESİZ|Prompt=hızlı, gecikmesiz
+[sp7-e985]DERİN ETKİ|Profound effect=derin etki
+[sp7-e986]SIRADAN|Ordinary=sıradan, olağan
+[sp7-e987]ELVERİŞSİZ|Unfavorable=elverişsiz, olumsuz
+[sp7-e988]OLUMLU BİÇİMDE|Favorably=olumlu biçimde
+[sp7-e989]GENİŞ YELPAZE|Wide range=geniş yelpaze, geniş aralık
+[sp7-e990]HER YERDE BULUNAN|Ubiquitous=her yerde bulunan
+[sp7-e991]ETKİLEŞİM|Interaction=etkileşim
+[sp7-e992]ETKİ, DARBE|Impact=etki, çarpma;Brunt=(saldırının, darbenin) asıl ağırlığı
+[sp7-e993]YANSITMAK|Reflect=yansıtmak, derinlemesine düşünmek
+[sp7-e994]ÇARPITMAK|Distort=çarpıtmak, bozmak
+[sp7-e995]YENİDEN ŞEKİLLENDİRMEK|Reshape=yeniden şekillendirmek
+[sp7-e996]UZLAŞTIRMAK, BAĞDAŞTIRMAK|Reconcile=uzlaştırmak, bağdaştırmak
+[sp7-e997]DENGE KURMAK|Strike a balance=denge kurmak, orta yol bulmak
+[sp7-e998]BESLEMEK, YETİŞTİRMEK|Nurture=yetiştirmek, beslemek, geliştirmek
+[sp7-e999]ÖNCELİK VERMEK|Prioritize=öncelik vermek
+[sp7-e1000]DANIŞMAK|Consult=danışmak, başvurmak
+[sp7-e1001]ÇAĞIRMAK (RESMÎ)|Summon=çağırmak, celp etmek
+[sp7-e1002]ENGEL, GÜÇLÜK|Hurdle=engel, güçlük
+[sp7-e1003]SORUN, DERT|Trouble=sorun, dert
+[sp7-e1004]AŞILMAZ|Insurmountable=aşılmaz, üstesinden gelinemez
+[sp7-e1005]YÜK, SORUMLULUK|Burden=yük, sorumluluk
+[sp7-e1006]İTİCİ GÜÇ|Impetus=itici güç, ivme
+[sp7-e1007]OLAY, HADİSE|Incident=olay, hadise
+[sp7-e1008]GELİŞ, ORTAYA ÇIKIŞ|Advent=geliş, ortaya çıkış
+[sp7-e1009]GÖZDEN KAYBOLMA|Disappearance=ortadan kaybolma
+[sp7-e1010]KAÇINILMAZLIK|Inevitability=kaçınılmazlık
+[sp7-e1011]KAÇINMA|Avoidance=kaçınma, sakınma
+[sp7-e1012]EŞSİZLİK|Uniqueness=eşsizlik, benzersizlik
+[sp7-e1013]KIRILGANLIK|Fragility=kırılganlık
+[sp7-e1014]MAHRUMİYET, YOKSUNLUK|Deprivation=yoksunluk, mahrumiyet
+[sp7-e1015]ÇEKİCİLİK, İSTENİRLİK|Desirability=arzu edilirlik
+[sp7-e1016]ZORUNLULUK, GEREKSİNİM|Necessity=gereklilik, zorunlu ihtiyaç
+[sp7-e1017]UYUM (KURALA)|Accordance=uyum (in accordance with: -e uygun olarak)
+[sp7-e1018]AYARLAMA|Adjustment=ayarlama, uyum sağlama
+[sp7-e1019]DEVAM, SÜREKLİLİK|Continuation=devam, süreklilik
+[sp7-e1020]BAŞLANGIÇ EVRESİ|Infancy=başlangıç evresi, bebeklik
+[sp7-e1021]BİRLEŞME NOKTASI|Confluence=birleşme noktası, kavuşma
+[sp7-e1022]TAKİP|Chasing=takip, kovalama
+[sp7-e1023]YAYGINLIK, NÜFUZ ETME|Pervasiveness=yaygınlık;Pervasion=yayılma, nüfuz etme
+[sp7-e1024]ÇIKIŞ YOLU, SATIŞ NOKTASI|Outlet=çıkış, satış noktası, priz
+[sp7-e1025]KENAR BOŞLUĞU, FARK|Margin=kenar boşluğu, fark, pay
+[sp7-e1026]KOŞUL, DURUM|Condition=koşul, durum
+[sp7-e1027]İDEAL|Ideal=ideal, en uygun
+[sp7-e1028]RESMÎ|Formal=resmî
+[sp7-e1029]AKTİF|Active=aktif, etkin
+[sp7-e1030]ANLAŞILMASI ZOR, ELE GEÇMEZ|Elusive=ele geçmez, anlaşılması zor
+[sp7-e1031]GÖZE BATAN, BARİZ|Glaring=göze batan, bariz
+[sp7-e1032]SİVRİ|Pointed=sivri, iğneleyici
+[sp7-e1033]YÜKSEK, YÜKSELTİLMİŞ|Elevated=yüksek, yükseltilmiş
+[sp7-e1034]TIKA BASA DOLU|Packed=tıka basa dolu, paketlenmiş
+[sp7-e1035]YAKLAŞAN|Upcoming=yaklaşan, önümüzdeki
+[sp7-e1036]PLANLANMIŞ|Slated=planlanmış (slated for)
+[sp7-e1037]VAR OLMAYAN|Nonexistent=var olmayan
+[sp7-e1038]EKSİK, KAYIP|Missing=eksik, kayıp
+[sp7-e1039]ZORUNLU, YÜKÜMLÜ|Obliged=zorunlu, yükümlü
+[sp7-e1040]-DEN OLUŞAN|Comprised of=-den oluşan
+[sp7-e1041]EĞİLİMİNDE OLMAK, MEYİLLİ|Be disposed to=-e eğilimli olmak
+[sp7-e1042]AÇIĞA VURMAK, ÇIPLAK|Bare=çıplak, açığa vurmak
+[sp7-e1043]AÇIKÇA GÖSTERMEK|Manifest=açıkça göstermek, açık, belli
+[sp7-e1044]BOŞA HARCAMAK, DAĞITMAK|Dissipate=dağılmak, boşa harcamak
+[sp7-e1045]ÇABA SARF ETMEK|Exert=(güç, çaba) sarf etmek
+[sp7-e1046]YENİDEN DOLDURMAK|Replenish=yeniden doldurmak, tazelemek
+[sp7-e1047]GERİ ALMAK, ERİŞMEK|Retrieve=geri almak, (bilgiye) erişmek
+[sp7-e1048]KISITLAMAK, ENGELLEMEK|Constrain=kısıtlamak, engellemek
+[sp7-e1049]DURAKLAMAK|Pause=duraklamak, duraklama
+[sp7-e1050]DERİNLEŞMEK|Deepen=derinleşmek, derinleştirmek
+[sp7-e1051]YAYILMAK|Spread out=yayılmak, dağılmak
+[sp7-e1052]BOZULMAK (ARIZA)|Break down=bozulmak, çökmek
+[sp7-e1053]ZORLA GİRMEK|Break into=zorla girmek
+[sp7-e1054]SÖNDÜRMEK|Put out=söndürmek
+[sp7-e1055]BASTIRMAK, YERE KOYMAK|Put down=bastırmak, yere koymak, aşağılamak
+[sp7-e1056]AYAK UYDURMAK|Keep up=ayak uydurmak, sürdürmek
+[sp7-e1057]SONUNDA ... OLMAK|End up with=sonunda -e sahip olmak, ile sonuçlanmak
+[sp7-e1058]TELAFİ ETMEK|Make up for=telafi etmek
+[sp7-e1059]KARŞI GELMEK|Go against=karşı gelmek, aykırı olmak
+[sp7-e1060]ÖTESİNE GEÇMEK|Go beyond=ötesine geçmek;Go above=üstüne çıkmak
+[sp7-e1061]VAR OLMAK, ORTAYA ÇIKMAK|Come into being=var olmak, ortaya çıkmak;Come into existence=var olmak, ortaya çıkmak
+[sp7-e1062]HESABA KATMAK|Take into account=hesaba katmak;Take into consideration=göz önünde bulundurmak
+[sp7-e1063]BEL BAĞLAMAK, GÜVENMEK|Count upon=bel bağlamak, güvenmek;Depend upon=-e bağlı olmak, güvenmek
+[sp7-e1064]-E DAYANMAK|Rest upon=-e dayanmak
+[sp7-e1065]DURUMA GÖRE DEĞİŞİR|It depends=duruma göre değişir
+[sp7-e1066]HEDEFE ULAŞMAK|Attain the goal=hedefe ulaşmak
+[sp7-e1067]ZAMANLA|Over time=zamanla;Gradually=giderek, yavaş yavaş
+[sp7-e1068]AYNI ANDA|Simultaneously=aynı anda, eş zamanlı olarak
+[sp7-e1069]SON ZAMANLARDA|Recently=son zamanlarda
+[sp7-e1070]İSTİKRARLI BİÇİMDE|Steadily=istikrarlı biçimde, sürekli
+[sp7-e1071]YANLIŞLIKLA, İSTEMEDEN|Inadvertently=istemeden, farkında olmadan
+[sp7-e1072]YANLIŞ OLARAK|Falsely=yanlış yere, asılsız olarak
+[sp7-e1073]GENİŞ ÖLÇÜDE|Widely=geniş ölçüde, yaygın olarak
+[sp7-e1074]SEYREK BİÇİMDE|Sparsely=seyrek biçimde
+[sp7-e1075]BİRAZ|Slightly=biraz, hafifçe;Somewhat=biraz, bir ölçüde
+[sp7-e1076]OLDUKÇA|Quite=oldukça, epeyce;Fairly=oldukça, adil bir şekilde
+[sp7-e1077]DERİNLEMESİNE|Thoroughly=baştan sona, derinlemesine
+[sp7-e1078]YETERSİZ BİR ŞEKİLDE|Inadequately=yetersiz bir şekilde
+[sp7-e1079]AÇIKÇA, KANITLANABİLİR BİÇİMDE|Demonstrably=kanıtlanabilir biçimde, açıkça
+[sp7-e1080]İNKÂR EDİLEMEZ BİÇİMDE|Undeniably=inkâr edilemez biçimde
+[sp7-e1081]GENEL OLARAK|Overall=genel olarak, toplam
+[sp7-e1082]NEREDEYSE HİÇ|Hardly any=neredeyse hiç
+[sp7-e1083]BİRÇOK KEZ|Several times=birçok kez
+[sp7-e1084]BİRTAKIM|A set of=birtakım, bir dizi
+[sp7-e1085]DAHA AZ|Less=daha az
+[sp7-e1086]DAHA KÖTÜ|Worse=daha kötü
+[sp7-e1087]EN BAŞTAN, SIFIRDAN|From scratch=sıfırdan, en baştan
+[sp7-e1088]İLERİDE|Ahead=ileride, önde
+[sp7-e1089]ARASINDA (ÇOKLU)|Among=(ikiden çok şeyin) arasında
+[sp7-e1090]KARŞI, AYKIRI|Against=karşı, aykırı
+[sp7-e1091]İÇİNE|Into=içine, -e doğru
+[sp7-e1092]ÜZERİNDE, SONA ERMİŞ|Over=üzerinde, sona ermiş
+[sp7-e1093]LEHİNE|In favor of=lehine, -den yana
+[sp7-e1094]PEŞİNDE, ARAYIŞINDA|In pursuit of=peşinde, arayışında
+[sp7-e1095]-E İLİŞKİN|As regards=-e ilişkin, konusunda
+[sp7-e1096]-DİĞİ KADARIYLA|As far as=-diği kadarıyla, -e kadar
+[sp7-e1097]TEMEL OLARAK|As a basis=temel olarak
+[sp7-e1098]-MEK KOŞULUYLA|On the condition that=-mek koşuluyla
+[sp7-e1099]-MESİ DIŞINDA|Except that=-mesi dışında
+[sp7-e1100]-İP -MEDİĞİ|Whether=-ip -mediği, ister ... ister
+[sp7-e1101]KEŞKE|If only=keşke
+[sp7-e1102]NE KADAR SÜRE|How long=ne kadar süre, ne zamandır
+[sp7-e1103]KANUNEN|By law=kanunen, yasa gereği
+[sp7-e1104]KIYASLA|By comparison=kıyasla
+[sp7-e1105]HIZLA, ÇARÇABUK|By leaps and bounds=çok hızlı, hızla
+[sp7-e1106]AÇIK ARAYLA|By far=açık arayla, kat kat
+[sp7-e1107]KIL PAYI|By a hair's breadth=kıl payı
+[sp7-e1108]İÇGÜDÜSEL OLARAK|By instinct=içgüdüsel olarak
+[sp7-e1109]HİÇBİR ŞEKİLDE|By no means=hiçbir şekilde, asla
+#sp 9 Düzensiz Fiiller
+[sp7-e1110]OLMAK|Be=olmak (was/were - been);Become=olmak, hâline gelmek (became - become)
+[sp7-e1111]SAHİP OLMAK|Have=sahip olmak (had - had)
+[sp7-e1112]SÖYLEMEK, KONUŞMAK|Say=söylemek (said - said);Speak=konuşmak (spoke - spoken)
+[sp7-e1113]DUYMAK|Hear=duymak (heard - heard)
+[sp7-e1114]OKUMAK|Read=okumak (read - read)
+[sp7-e1115]YAZMAK|Write=yazmak (wrote - written)
+[sp7-e1116]HECELEMEK|Spell=hecelemek (spelt/spelled - spelt/spelled)
+[sp7-e1117]ÖĞRETMEK|Teach=öğretmek (taught - taught)
+[sp7-e1118]BİLMEK|Know=bilmek (knew - known)
+[sp7-e1119]UNUTMAK|Forget=unutmak (forgot - forgotten)
+[sp7-e1120]AFFETMEK|Forgive=affetmek (forgave - forgiven)
+[sp7-e1121]SEÇMEK|Choose=seçmek (chose - chosen)
+[sp7-e1122]YANILMAK|Mistake=yanılmak, karıştırmak (mistook - mistaken)
+[sp7-e1123]KAYBETMEK|Lose=kaybetmek (lost - lost);Mislay=nereye koyduğunu unutmak (mislaid - mislaid)
+[sp7-e1124]KAZANMAK (YARIŞ)|Win=kazanmak (won - won)
+[sp7-e1125]İDDİAYA GİRMEK|Bet=iddiaya girmek (bet - bet)
+[sp7-e1126]TEKLİF VERMEK|Bid=(fiyat) teklif etmek (bid - bid)
+[sp7-e1127]ÇALMAK (HIRSIZLIK)|Steal=çalmak (stole - stolen)
+[sp7-e1128]YAKALAMAK|Catch=yakalamak (caught - caught)
+[sp7-e1129]KURTARMAK (-DEN)|Rid=kurtarmak, arındırmak (rid - rid)
+[sp7-e1130]TERK ETMEK|Forsake=terk etmek (forsook - forsaken)
+[sp7-e1131]GÖNDERMEK|Send=göndermek (sent - sent)
+[sp7-e1132]GETİRMEK|Bring=getirmek (brought - brought)
+[sp7-e1133]ALMAK, GÖTÜRMEK|Take=almak, götürmek (took - taken)
+[sp7-e1134]VERMEK|Give=vermek (gave - given)
+[sp7-e1135]ÖDEMEK|Pay=ödemek (paid - paid)
+[sp7-e1136]YAPMAK|Make=yapmak (made - made)
+[sp7-e1137]KOYMAK, KURMAK|Put=koymak (put - put);Set=kurmak, koymak (set - set)
+[sp7-e1138]GİTMEK|Go=gitmek (went - gone)
+[sp7-e1139]GELMEK|Come=gelmek (came - come)
+[sp7-e1140]TANIŞMAK, BULUŞMAK|Meet=tanışmak, buluşmak (met - met)
+[sp7-e1141]YOL GÖSTERMEK, YÖNETMEK|Lead=yol göstermek, yönetmek (led - led)
+[sp7-e1142]ÇİZMEK, ÇEKMEK|Draw=çizmek, çekmek (drew - drawn)
+[sp7-e1143]FIRLATMAK, ATMAK|Throw=atmak, fırlatmak (threw - thrown);Fling=fırlatmak (flung - flung);Cast=atmak, dökmek (cast - cast)
+[sp7-e1144]DÖKMEK, AKITMAK|Shed=dökmek, akıtmak (shed - shed);Spill=dökmek, saçmak (spilt/spilled - spilt/spilled)
+[sp7-e1145]YAPIŞMAK, TUTUNMAK|Stick=yapışmak, saplamak (stuck - stuck);Cling=sıkıca tutunmak (clung - clung)
+[sp7-e1146]BAĞLAMAK|Bind=bağlamak (bound - bound);String=ipe dizmek, germek (strung - strung)
+[sp7-e1147]DOKUMAK, ÖRMEK|Weave=dokumak, örmek (wove - woven)
+[sp7-e1148]GİYMEK|Wear=giymek (wore - worn)
+[sp7-e1149]UYMAK (BEDEN)|Fit=uymak, sığmak (fit/fitted - fit/fitted)
+[sp7-e1150]UYANMAK|Wake=uyanmak (woke - woken)
+[sp7-e1151]RÜYA GÖRMEK|Dream=rüya görmek, hayal kurmak (dreamt/dreamed - dreamt/dreamed)
+[sp7-e1152]OTURMAK|Sit=oturmak (sat - sat)
+[sp7-e1153]YASLANMAK, EĞİLMEK|Lean=yaslanmak (leant/leaned - leant/leaned);Bend=eğilmek, bükmek (bent - bent)
+[sp7-e1154]DİZ ÇÖKMEK|Kneel=diz çökmek (knelt - knelt)
+[sp7-e1155]SALLAMAK, SALLANMAK|Shake=sallamak (shook - shaken);Swing=sallanmak (swung - swung)
+[sp7-e1156]DÖNDÜRMEK|Spin=dönmek, döndürmek (spun - spun)
+[sp7-e1157]KAYMAK|Slide=kaymak (slid - slid)
+[sp7-e1158]SÜRÜNMEK, SOKULMAK|Creep=sürünmek, sessizce ilerlemek (crept - crept);Sneak=gizlice sokulmak (snuck/sneaked - snuck/sneaked)
+[sp7-e1159]BİNMEK|Ride=binmek, sürmek (rode - ridden)
+[sp7-e1160]UÇMAK|Fly=uçmak (flew - flown)
+[sp7-e1161]YÜZMEK|Swim=yüzmek (swam - swum)
+[sp7-e1162]ŞARKI SÖYLEMEK|Sing=şarkı söylemek (sang - sung)
+[sp7-e1163]AĞLAMAK|Weep=ağlamak (wept - wept)
+[sp7-e1164]KÜFRETMEK, YEMİN ETMEK|Swear=yemin etmek, küfretmek (swore - sworn)
+[sp7-e1165]ÇABALAMAK|Strive=çabalamak (strove - striven)
+[sp7-e1166]İTMEK, SAPLAMAK|Thrust=itmek, saplamak (thrust - thrust)
+[sp7-e1167]YEMEK|Eat=yemek (ate - eaten)
+[sp7-e1168]İÇMEK|Drink=içmek (drank - drunk)
+[sp7-e1169]BESLEMEK|Feed=beslemek (fed - fed)
+[sp7-e1170]ISIRMAK|Bite=ısırmak (bit - bitten)
+[sp7-e1171]SOKMAK (ARI)|Sting=(arı) sokmak (stung - stung)
+[sp7-e1172]TÜKÜRMEK|Spit=tükürmek (spat - spat)
+[sp7-e1173]KANAMAK|Bleed=kanamak (bled - bled)
+[sp7-e1174]İNCİTMEK, ACITMAK|Hurt=incitmek, acıtmak (hurt - hurt)
+[sp7-e1175]KOKLAMAK, KOKMAK|Smell=koklamak, kokmak (smelt/smelled - smelt/smelled)
+[sp7-e1176]KÖTÜ KOKMAK|Stink=kötü kokmak (stank - stunk)
+[sp7-e1177]YAKMAK, YANMAK|Burn=yanmak, yakmak (burnt/burned - burnt/burned);Light=yakmak, aydınlatmak (lit - lit)
+[sp7-e1178]PARLAMAK|Shine=parlamak (shone - shone)
+[sp7-e1179]PATLAMAK|Burst=patlamak (burst - burst)
+[sp7-e1180]ESMEK, ÜFLEMEK|Blow=esmek, üflemek (blew - blown)
+[sp7-e1181]SÜPÜRMEK|Sweep=süpürmek (swept - swept)
+[sp7-e1182]KAZMAK|Dig=kazmak (dug - dug)
+[sp7-e1183]ÖĞÜTMEK|Grind=öğütmek (ground - ground)
+[sp7-e1184]YARMAK, KESMEK|Slit=yarmak, kesmek (slit - slit)
+[sp7-e1185]KAPATMAK|Shut=kapatmak (shut - shut)
+[sp7-e1186]YAYIN YAPMAK|Broadcast=yayın yapmak (broadcast - broadcast)
 `;
 const TRM={"adj": {"Important": "Önemli", "Critical": "Kritik, çok önemli", "Vital": "Hayati", "Crucial": "Çok önemli, kritik", "Paramount": "En önemli, üstün", "Necessary": "Gerekli", "Essential": "Gerekli, temel, elzem", "Fundamental": "Temel, esas", "Required": "Gerekli", "Basic": "Temel", "Primary": "Birincil, temel", "Strange": "Tuhaf", "Odd": "Acayip", "Weird": "Garip", "Bizarre": "Tuhaf", "Peculiar": "Garip", "Huge": "Dev, iri, kocaman", "Vast": "Engin, muazzam", "Immense": "Devasa", "Giant": "Devasa", "Gigantic": "Çok büyük, ihtişamlı", "Mighty": "Ulu, dev", "Compulsory": "Zorunlu", "Mandatory": "Zorunlu", "Obligatory": "Zorunlu", "Enforced": "Zorunlu, zorla uygulanan", "Imperative": "Zorunlu, elzem", "Sudden": "Ani", "Abrupt": "Ani", "Immediate": "Hemen, anında; yakın", "Steady": "İstikrarlı", "Stable": "İstikrarlı", "Consistent": "Tutarlı", "Fixed": "Sabit", "Persistent": "Israrlı, kalıcı, sürekli", "Abundant": "Bol", "Numerous": "Çok sayıda", "Plenty": "Çok", "Ample": "Bol, yeterli", "Considerable": "Kayda değer", "Substantial": "Hatırı sayılır", "Brilliant": "Zeki", "Fascinating": "Büyüleyici, çok ilginç", "Impressive": "Etkileyici", "Picturesque": "Pitoresk, resim gibi güzel", "Remarkable": "Kayda değer, dikkate değer", "Striking": "Çarpıcı", "Charming": "Büyüleyici, çekici", "Alluring": "Çekici, cezbedici", "Hazardous": "Tehlikeli", "Harmful": "Zararlı", "Detrimental": "Zararlı", "Malignant": "Kötü huylu, zararlı", "Benign": "Zararsız, iyi huylu", "Gentle": "Nazik, yumuşak", "Helpful": "Yararlı", "Innocent": "Masum", "Talented": "Yetenekli", "Gifted": "Yetenekli", "Versatile": "Çok yönlü", "Competent": "Yetkin, ehil", "Famous for": "Ünlü, iyi bilinen", "Illustrious": "Şanlı, ünlü", "Eminent": "Seçkin, ünlü", "Distinct": "Belirgin, farklı, ayrı", "Lucrative": "Kârlı, kazançlı", "Profitable": "Kârlı, kazançlı", "Gainful": "Kârlı, kazançlı", "Fruitful": "Verimli, yararlı", "Thriving": "Gelişen, büyüyen, serpilen", "Flourishing": "Gelişen, büyüyen, serpilen", "Little": "Çok az", "Few": "Çok az", "Tiny": "Çok küçük", "Meagre": "Az, yetersiz, kıt", "Negligible": "İhmal edilebilir, önemsiz", "Insignificant": "Önemsiz", "Invaluable": "Paha biçilmez, çok değerli", "Precious": "Kıymetli", "Priceless": "Paha biçilemez", "Prosperous": "Zengin", "Wealthy": "Zengin", "Rich": "Zengin", "Affluent": "Zengin", "Instant": "Anlık, anında", "Quick": "Hızlı", "Rapid": "Hızlı", "Fast": "Hızlı", "Swift": "Hızlı, tez canlı", "Prompt": "Hızlı, dakik, anında", "Various": "Çeşitli", "Varied": "Çeşitli", "Diverse": "Çeşitli, farklı", "Divergent": "Farklı, ayrı", "Miscellaneous": "Çeşitli", "Separate": "Ayrı, farklı", "Different": "Farklı", "Novel": "Yeni, yenilikçi", "Innovative": "Yenilikçi", "New": "Yeni", "Fresh": "Yeni, taze", "Latest": "En son", "Adverse": "Olumsuz, ters", "Destructive": "Yıkıcı", "Profound (impact)": "Derin, çok büyük", "Neutral": "Tarafsız", "Impartial": "Tarafsız", "Indifferent to": "Kayıtsız, ilgisiz", "Careful": "Dikkatli", "Cautious": "Dikkatli, temkinli", "Meticulous": "Titiz, dikkatli", "Temporary": "Geçici", "Momentary": "Anlık, kısa süreli", "Brief": "Kısa", "Clear": "Açık", "Apparent": "Belli, bariz", "Evident": "Açık, belli", "Hostile": "Düşmanca, elverişsiz", "Aggressive": "Saldırgan, agresif", "Antagonistic": "Düşmanca, karşıt", "Belligerent": "Saldırgan, agresif", "Inhospitable": "Yaşama elverişsiz", "Random": "Rastgele", "Accidental": "Kazara, tesadüfen", "Arbitrary": "Keyfi, gelişigüzel", "Broke": "Parasız", "Humble": "Mütevazı", "Moderate": "Ilımlı, orta", "Modest": "Mütevazı", "Real": "Gerçek", "Genuine": "Gerçek", "Authentic": "Gerçek, orijinal", "Original": "Orijinal, özgün; ilk", "Dangerous": "Tehlikeli", "Reasonable": "Makul, mantıklı", "Logical": "Mantıklı", "Acceptable": "Kabul edilebilir", "Plausible": "Akla yatkın, makul", "Practical": "Pratik, uygulanabilir", "Sound": "Sağlam, mantıklı", "Vague": "Belirsiz", "Ambiguous": "Belirsiz, muğlak", "Unclear": "Açık olmayan", "Obscure": "Belirsiz, anlaşılmaz", "Implicit": "Örtük, üstü kapalı", "Fertile": "Verimli, bereketli, doğurgan", "Productive": "Verimli, üretken", "Legitimate": "Yasal, meşru", "Applicable": "Uygulanabilir, geçerli", "Solid": "Katı, sağlam; (kanıt) geçerli", "Invalid": "Geçersiz", "Fragile": "Kırılgan", "Vulnerable to": "Savunmasız, zayıf", "Prone to": "Eğilimli, yatkın", "Susceptible to": "-e açık, hassas", "Delicate": "Hassas, narin", "Keen on sth / to do sth": "İstekli, hevesli", "Open to sth": "Bir şeye açık", "Bad": "Kötü", "Bitter": "Acı, üzücü, sert", "Unfavourable": "Olumsuz, elverişsiz", "Scarce": "Kıt", "Rare": "Nadir", "Short of": "-den yoksun, eksik", "Lack of": "Eksikliği, yokluğu", "Inadequate": "Yetersiz", "Absent": "Yok, bulunmayan", "Obsolete": "Modası geçmiş, kullanılmayan", "Out-of-date": "Tarihi geçmiş", "Overdue": "Gecikmiş", "Old": "Eski", "Firm": "Sağlam, katı, kararlı", "Rigid": "Katı", "Appropriate": "Uygun", "Suitable": "Uygun", "Convenient": "Uygun, elverişli", "Proper": "Uygun", "Infertile": "Verimsiz, kısır", "Barren": "Çorak, verimsiz", "Useless": "Faydasız", "Futile": "Nafile, boşuna", "Distinctive": "Ayırt edici, kendine özgü", "Eternal": "Ebedi", "Permanent": "Kalıcı", "Premier": "Önde gelen, birinci", "Invincible": "Yenilmez", "Unbeatable": "Yenilmez", "Disappointing": "Hayal kırıklığı yaratan", "Frustrating": "Sinir bozucu, hayal kırıklığı yaratan", "Variable": "Değişken, dalgalanan", "Volatile": "Değişken, uçucu, istikrarsız", "Fluctuating": "Değişken, dalgalanan", "Unstable": "İstikrarsız", "Wicked": "Fena, kötü", "Disgusting": "İğrenç", "Evil": "Kötü, şeytani", "Intelligent": "Zeki", "Clever": "Zeki", "Smart": "Zeki, akıllı", "Ingenious": "Dâhiyane, yaratıcı", "Wise": "Bilge, akıllıca", "Appealing": "Çekici, cazip", "Promising": "Umut vaat eden", "Hopeful": "Ümit veren", "Ridiculous": "Saçma", "Absurd": "Absürt", "Straightforward": "Basit, açık, dolaysız", "Pure": "Saf", "Commercial": "Ticari", "Beneficial": "Yararlı, faydalı", "Useful": "Yararlı", "Inclined to do": "Eğilimli, yatkın", "Unavoidable": "Kaçınılmaz", "Certain": "Emin, kesin", "Decisive": "Kararlı, belirleyici", "Doubtful": "Kuşkulu, şüpheli", "Identical (to)": "Aynı, eş", "Same (as)": "Aynı", "Matching": "Uyumlu", "Uniform": "Tek tip, aynı", "Akin (to)": "Yakın, benzer", "Alike": "Benzer", "Corresponding": "Karşılık gelen, denk", "Resembling": "Benzer", "Similar (to)": "Benzer", "Probable": "Muhtemel", "Likely (to)": "Muhtemel", "Possible": "Mümkün", "Shining": "Işıltılı", "Luminous": "Işıltılı", "Lively": "Canlı, hareketli", "Vibrant": "Canlı, hareketli", "Visible": "Görünür", "Vivid": "Canlı, dikkat çeken", "Compatible with": "Uyumlu", "In line with": "Uygun, uyumlu", "In harmony with": "Uygun, uyumlu", "In alignment with": "Uygun, uyumlu", "Incompatible with": "Uyumsuz", "At odds with": "Uyumsuz", "Existing": "Mevcut", "Existent": "Mevcut", "Accessible": "Erişilebilir", "Present": "Mevcut, şu anki", "Open": "Açık, erişilebilir", "Vacant": "Boş", "Overwhelming (majority)": "Ezici, karşı konulmaz", "Durable": "Dayanıklı", "Enduring": "Kalıcı, dayanıklı", "Lasting": "Uzun süreli", "Obstructive": "Engelleyici", "Hindering": "Engelleyici", "Increasing": "Artan", "Growing": "Büyüyen, artan", "Ascending": "Artan, yükselen", "Mounting": "Artan, biriken", "Soaring": "Artan", "Decreasing": "Azalan", "Lessening": "Azalan", "Descending": "Azalan", "Unlikely to": "Olası olmayan", "Noteworthy": "Kayda değer, dikkate değer", "Angry": "Sinirli", "Even": "Eşit, denk", "Equal": "Eşit, denk", "Relevant": "Alakalı", "Related": "Bağlantılı", "Linked with": "Bağlantılı", "Associated with": "İlişkili, bağlantılı", "As to": "İlişkili, -e dair", "Pertaining to": "-e dair, ilişkili", "Irrelevant": "Alakasız", "Legal": "Yasal", "Mortal": "Ölümlü", "Immortal": "Ölümsüz", "Disappointed": "Hayal kırıklığına uğramış", "Frustrated": "Hayal kırıklığına uğramış, bıkkın", "Annoyed": "Rahatsız, kızgın", "Controversial": "Tartışmalı", "Confusing": "Kafa karıştırıcı", "Extravagant": "Savurgan", "Insane": "Çılgın, deli", "Crazy": "Çılgın, deli", "Persistent (in)": "Israrlı, kalıcı, sürekli", "Determined (to)": "Kararlı", "Alien": "Yabancı, uzaylı", "Foreign(er)": "Yabancı", "Optimistic": "İyimser", "Pessimistic": "Kötümser", "Rebellious": "İsyankar", "Disobedient": "İtaat etmeyen", "Defiant": "Meydan okuyan, asi", "Cruel": "Zalim", "Brutal": "Zalim", "Bankrupt": "İflas etmiş", "Puzzling": "Şaşırtıcı, kafa karıştırıcı", "Perplexing": "Şaşırtıcı, kafa karıştırıcı", "Misleading": "Yanıltıcı", "On the brink of": "Eşiğinde", "On the verge of": "Eşiğinde", "On the edge of": "Eşiğinde", "Be about to V1": "Olmak üzere", "Gradual": "Yavaş, kademeli", "Slow": "Yavaş", "Determined": "Kararlı", "Thoughtless": "Düşüncesiz", "Reckless": "Pervasız, umursamaz", "Fake": "Sahte", "Forged": "Sahte", "Counterfeit": "Sahte", "Malfunctioning": "Bozuk", "Broken": "Bozuk", "Embarrassing": "Utandırıcı, mahcup edici", "Shameful": "Utanç verici", "Humiliating": "Küçük düşürücü, aşağılayıcı", "Corrupt": "Yozlaşmış, rüşvetçi", "Formidable": "Korkutucu, zorlu, çetin", "Frightening": "Korkutucu", "Alarming": "Endişe verici, kaygı verici", "Blameless": "Suçsuz, masum", "Conscious": "Bilinçli, farkında", "Contradictory": "Çelişkili, çelişen", "Contrary to": "Zıt, karşıt", "Opposing": "Zıt, karşıt", "Conscious (of)": "Bilinçli, farkında", "Thrilling": "Heyecan verici", "Up-to-date": "Güncel", "Harsh": "Sert, ağır, zorlu"}, "verb": {"Reside": "İkamet etmek, yaşamak", "Undergo": "Geçirmek, maruz kalmak, katlanmak", "Experience": "Yaşamak, deneyimlemek, maruz kalmak", "Face": "Yüz yüze gelmek, karşı karşıya kalmak", "Be exposed to": "Maruz kalmak", "Put up with": "Katlanmak, tahammül etmek", "Bear": "Katlanmak, taşımak, sineye çekmek", "Endure": "Dayanmak, katlanmak; sürmek", "Survive": "Sağ kalmak, hayatta kalmak", "Start (off)": "Başlamak, koyulmak, yola çıkmak", "Begin": "Başlamak, başlatmak", "Initiate": "Başlatmak", "Commence": "Başlamak, başlatmak", "Break out": "Patlak vermek", "Originate from": "Kaynaklanmak, ortaya çıkmak", "Derive from": "Türemek, -den elde etmek, kaynaklanmak", "Result from": "-den kaynaklanmak", "Stem from": "-den kaynaklanmak, ileri gelmek", "Suggest": "Önermek, teklif etmek, iddia etmek", "Propose": "Önermek, teklif etmek", "Recommend": "Tavsiye etmek", "Offer": "Teklif etmek, sunmak", "Reveal": "Açığa çıkarmak, ortaya koymak", "Suggest (that)": "Önermek, teklif etmek, iddia etmek", "Think": "Düşünmek, sanmak", "Consider": "Düşünmek, göz önünde bulundurmak, hesaba katmak", "Regard": "Saymak, olarak görmek, önemsemek", "Feel": "Hissetmek, sezmek", "Stop (from)": "Durmak, son vermek", "Cease": "Durmak, sona ermek", "Quit": "Bırakmak, vazgeçmek", "Halt": "Durmak, durdurmak", "Give up": "Vazgeçmek, bırakmak", "Abandon": "Terk etmek, bırakmak", "Terminate": "Son vermek, sona ermek", "Understand": "Anlamak, kavramak", "Comprehend": "Anlamak, kavramak, algılamak", "Realize": "Fark etmek, anlamak; gerçekleştirmek", "Recognize": "Tanımak, fark etmek, kabul etmek", "Conclude": "Sonuca varmak, bitirmek, sonuçlandırmak", "Discover": "Keşfetmek, ortaya çıkarmak", "Find out": "Öğrenmek, bulup çıkarmak", "Sort out": "Çözmek, halletmek, düzenlemek", "Emerge": "Ortaya çıkmak, gün ışığına çıkmak", "Arise": "Ortaya çıkmak, kaynaklanmak", "Originate": "Kaynaklanmak, ortaya çıkmak", "Appear": "Görünmek, belirmek, gibi görünmek", "Establish": "Kurmak, tesis etmek", "Enable": "Olanak sağlamak, imkân vermek", "Empower": "Güçlendirmek, yetki vermek", "Facilitate": "Kolaylaştırmak, rahatlatmak", "Ruin": "Mahvetmek, bozmak", "Harm": "Zarar vermek", "Damage": "Zarar vermek, bozmak", "Injure": "Yaralamak, incitmek", "Impair": "Zarar vermek, zayıflatmak", "Disrupt": "Bozmak, sekteye uğratmak, aksatmak", "Interrupt": "Yarıda kesmek, araya girmek", "Devastate": "Harap etmek, tahrip etmek", "Mess up": "Berbat etmek, darmadağın etmek", "Cause": "Yol açmak, sebep olmak", "Engender": "Neden olmak, meydana getirmek", "Lead to": "İle sonuçlanmak, -e yol açmak", "Trigger": "Neden olmak, başlatmak, harekete geçirmek", "Stimulate": "Teşvik etmek, uyarmak, canlandırmak", "Inspire": "İlham vermek, esinlendirmek", "Motivate": "Motive etmek, harekete geçirmek", "Induce": "Teşvik etmek, neden olmak", "Suppose": "Farz etmek, varsaymak, sanmak", "Assume": "Varsaymak, farz etmek; (sorumluluk) üstlenmek", "Imagine": "Düşlemek, düşünmek, hayal etmek", "Judge": "Yargılamak, hüküm vermek, değerlendirmek", "Assess": "Değerlendirmek, değerini biçmek", "Appreciate": "Takdir etmek, değer vermek; değerlendirmek", "Permit": "Müsaade etmek, imkân vermek", "Allow": "İzin vermek, olanak vermek", "Consent": "Razı olmak, kabul etmek, izin vermek", "Authorize": "Yetki vermek", "Agree": "Aynı fikirde olmak, hemfikir olmak", "Concur": "Hemfikir olmak, aynı görüşte olmak", "Come to terms with": "Uzlaşmak; kabullenmek", "Oppose": "Karşı çıkmak, karşı olmak", "Resist": "Direnmek, göğüs germek", "Reject": "Reddetmek, geri çevirmek", "Refuse": "Reddetmek, kabul etmemek", "Decline": "Reddetmek, geri çevirmek; azalmak", "Turn down": "Reddetmek, geri çevirmek", "Confront": "Yüzleşmek, karşı karşıya gelmek", "Discard": "Atmak, elden çıkarmak, kurtulmak", "Deny": "Reddetmek, inkâr etmek", "Explain": "Açıklamak, izah etmek", "Shed / throw / cast light on sth": "Aydınlatmak, ışık tutmak", "Enlighten": "Aydınlatmak, öğretmek, bilgi vermek", "Succeed (in)": "Başarmak, başarılı olmak", "Accomplish": "Başarmak, gerçekleştirmek", "Achieve": "Başarmak, elde etmek", "Complete": "Tamamlamak, eksiksiz bitirmek", "Count on / upon": "Güvenmek, bel bağlamak", "Rely on / upon": "Güvenmek, itimat etmek", "Depend on / upon": "Bağlı olmak, güvenmek", "Trust in": "Güvenmek", "Believe in": "-e inanmak, -e güvenmek", "Use": "Kullanmak", "Make use of": "Yararlanmak, faydalanmak", "Benefit from": "-den yararlanmak", "Exploit": "Sömürmek, istismar etmek; yararlanmak", "Rely on": "Güvenmek, itimat etmek", "Manage": "Yönetmek, çekip çevirmek", "Direct": "Yönetmek, yönlendirmek", "Supervise": "Denetlemek, yönetmek", "Administer": "Yönetmek, idare etmek, uygulamak", "Govern": "Hükmetmek, idare etmek", "Rule": "Yönetmek, egemenlik kurmak", "Reign": "Hüküm sürmek, saltanat sürmek", "Build": "İnşa etmek", "Construct": "İnşa etmek, dikmek", "Set up": "Kurmak", "Spend": "Harcamak, vakit geçirmek", "Consume": "Tüketmek, harcamak", "Waste": "İsraf etmek, boşa harcamak", "Deal with": "İlgilenmek, ele almak, üstesinden gelmek", "Cope with": "Başa çıkmak, çaresini bulmak", "Tackle": "Ele almak, üstesinden gelmek, mücadele etmek", "Handle": "Üstesinden gelmek, başa çıkmak", "Search (for)": "Araştırmak, aramak", "Explore": "Keşfetmek, araştırmak", "Recollect": "Hatırlamak, anımsamak", "Remember": "Hatırlamak, anımsamak", "Remind of / about": "Hatırlatmak; (remind of) andırmak", "Fund": "Finanse etmek, fon sağlamak", "Subsidize": "Mali destek vermek, sübvanse etmek", "Provide with / for": "Sağlamak, karşılamak, temin etmek", "Supply with": "Sağlamak", "Grant": "Vermek, bahşetmek, onaylamak", "Evolve": "Gelişmek, geliştirmek", "Cancel": "Geçersiz kılmak, iptal etmek", "Call off": "İptal etmek, durdurmak", "Withdraw": "Geri çekmek, geri almak, çekilmek", "Abolish": "Kaldırmak, feshetmek", "Invalidate": "Geçersiz kılmak, iptal etmek", "Nullify": "İptal etmek, hükümsüz kılmak", "Put an end to": "Bitirmek, son vermek, sona erdirmek", "Use up": "Tüketmek, harcamak", "Lessen": "Azalmak, azaltmak", "Diminish": "Azalmak, azaltmak, küçülmek", "Reduce": "Azaltmak, düşürmek", "Shrink": "Küçülmek, daralmak, azalmak", "Mitigate": "Hafifletmek, azaltmak", "Increase": "Artmak, çoğalmak", "Boost": "Artırmak, desteklemek, yükseltmek", "Exceed": "Aşmak, geçmek", "Surpass": "Aşmak, geçmek, geride bırakmak", "Overtake": "Geçmek, sollamak", "Go / be beyond": "Aşmak", "Go / be above": "Aşmak", "Pay attention to": "Dikkat etmek, dikkatini vermek", "Ignore": "Göz ardı etmek, aldırmamak", "Neglect": "İhmal etmek", "Disregard": "Aldırmamak, önemsememek", "Overlook": "Gözden kaçırmak, atlamak", "Alter": "Değiştirmek, değişiklik yapmak", "Shift": "Değiştirmek, yön değiştirmek", "Modify": "Değiştirmek, değişiklik yapmak", "Adjust": "Ayarlamak", "Evolve into": "-e dönüşmek, evrilmek", "Transform into": "Dönüştürmek", "Revolutionize": "Köklü değişiklik yapmak", "Turn into": "Dönüşmek, -e çevirmek", "Vanish": "Gözden kaybolmak, yok olmak", "Disappear": "Yok olmak, gözden kaybolmak", "Destroy": "İmha etmek, tahrip etmek", "Eradicate": "Kökünü kurutmak, yok etmek", "Look at": "Bakmak, görmek", "Stare at": "Dik dik bakmak, gözlerini dikmek", "Gaze at": "Uzun uzun bakmak, dalıp bakmak", "Glance at": "Göz atmak, göz gezdirmek", "Separate": "Ayrılmak, ayırmak", "Diverge": "Ayrılmak, farklılaşmak", "Differ": "Farklı olmak, aynı fikirde olmamak", "Identify": "Tanımlamak, kimliğini belirlemek", "Depict": "Çizmek, resmetmek, betimlemek", "Affect": "Etkilemek, etki etmek", "Impress": "Etkilemek, hayran bırakmak", "Appeal to": "İlgisini çekmek, hoşuna gitmek; başvurmak", "Influence": "Etkilemek", "Hold": "Düzenlemek (toplantı, etkinlik); tutmak", "Plan": "Planlamak", "Schedule": "Programlamak, zamanlamak", "Arrange": "Düzenlemek, ayarlamak", "Organize": "Organize etmek, düzenlemek", "Foresee": "Öngörmek", "Forecast": "Tahmin etmek (hava, ekonomi)", "Project": "Öngörmek, tahmin etmek (rakam)", "Predict": "Tahmin etmek", "Guess": "Tahmin etmek", "Foretell": "Önceden bildirmek, kehanette bulunmak", "Anticipate": "Beklemek, öngörüp hazırlanmak", "Estimate": "Tahmini hesaplamak", "Envisage": "Öngörmek, gözünde canlandırmak", "Claim": "İddia etmek", "Allege": "İddia etmek (kanıtsız)", "Maintain (that)": "İddia etmek", "Maintain": "Sürdürmek, korumak", "Put forward": "İleri sürmek, öne sürmek", "Speculate": "Spekülasyon yapmak, tahmin yürütmek", "Hypothesize": "Hipotez ileri sürmek", "Rumour": "Söylenti çıkarmak", "Gossip": "Dedikodu yapmak", "Promise": "Söz vermek", "Pledge": "Taahhüt etmek, söz vermek", "Spread (out)": "Yayılmak, yaymak", "Extend": "Uzanmak, genişlemek, uzatmak", "Prevail": "Hâkim olmak, yaygın olmak", "Expand": "Genişlemek", "Break": "Kırmak, parçalamak", "Tear apart": "Parçalara ayırmak, yırtmak", "Dismantle": "Sökmek, parçalarına ayırmak", "Fragment": "Parçalanmak", "Disintegrate": "Dağılmak, parçalanmak", "Divide": "Bölmek", "Split": "Bölmek, yarmak", "Unite": "Birleştirmek, birleşmek", "Merge": "Birleşmek, birleştirmek", "Tie": "Bağlamak", "Combine": "Birleştirmek", "Bring together": "Bir araya getirmek", "Match": "Eşleştirmek, uymak", "Worsen": "Kötüleşmek", "Get / make worse": "Kötüleşmek / kötüleştirmek", "Deteriorate": "Kötüleşmek, bozulmak", "Decay": "Çürümek, bozulmak", "Aggravate": "Ağırlaştırmak, kötüleştirmek", "Remove": "Kaldırmak", "Eliminate": "Ortadan kaldırmak, elemek", "Do away with": "Ortadan kaldırmak", "Get rid of": "Kurtulmak, başından atmak", "Dispose (of)": "Elden çıkarmak, atmak", "Miss": "Özlemek; kaçırmak", "Yearn for": "Hasretini çekmek", "Long for": "Özlemek, çok istemek", "Mix": "Karıştırmak", "Blend": "Harmanlamak, karıştırmak", "Stir": "Karıştırmak (kaşıkla)", "Confuse": "Karıştırmak, şaşırtmak", "Entangle": "Dolaştırmak, karıştırmak", "Wrap": "Sarmak", "Engulf": "Yutmak, kuşatmak", "Surround": "Çevrelemek, kuşatmak", "Overwhelm": "Bunaltmak, altında bırakmak", "Overcome": "Üstesinden gelmek, yenmek", "Get over": "Atlatmak, üstesinden gelmek", "Defeat": "Yenmek", "Overpower": "Alt etmek, boyun eğdirmek", "Subdue": "Bastırmak, boyun eğdirmek", "Suppress": "Bastırmak", "Conquer": "Fethetmek, yenmek", "March": "Yürümek, ilerlemek", "Advance": "İlerlemek", "Proceed": "İlerlemek, devam etmek", "Stay": "Kalmak", "Remain": "Kalmak", "Sustain": "Sürdürmek, ayakta tutmak", "Keep": "Korumak, tutmak", "Stand still": "Yerinde durmak", "Participate in": "Katılmak", "Get involved in / with": "Dahil olmak, karışmak", "Be engaged in": "Meşgul olmak, içinde olmak", "Take part in": "Katılmak", "Go in for": "Katılmak, hevesle uğraşmak", "Attend": "Katılmak, devam etmek", "Join": "Katılmak, birleşmek", "Unravel": "Çözmek, çözülmek", "Disclose": "İfşa etmek, açıklamak", "Unveil": "Açıklamak, perdesini kaldırmak", "Unearth": "Gün yüzüne çıkarmak", "Uncover": "Ortaya çıkarmak", "Unmask": "Maskesini düşürmek", "Conceal": "Gizlemek", "Hide": "Saklamak", "Disguise": "Kılık değiştirmek, gizlemek", "Mask": "Maskelemek, gizlemek", "Cover": "Örtmek, kapatmak", "Infer from": "-den çıkarım yapmak", "Conclude from": "-den sonuç çıkarmak", "Deduce from": "-den çıkarsamak", "Gather from": "-den anlamak, sonucuna varmak", "Collect": "Toplamak, biriktirmek", "Build up": "Biriktirmek, artırmak", "Accumulate": "Biriktirmek", "Store": "Depolamak", "Assemble": "Bir araya getirmek; monte etmek", "Gather": "Toplanmak, toplamak", "Come together": "Bir araya gelmek", "Devote sb/sth to": "Adamak", "Dedicate sb/sth to": "Adamak, ithaf etmek", "Commit sb / sth to": "Adamak, bağlamak", "Allocate": "Tahsis etmek", "Force": "Zorlamak", "Urge": "Israr etmek, teşvik etmek", "Compel": "Zorlamak, mecbur bırakmak", "Mandate": "Zorunlu kılmak", "Oblige": "Mecbur etmek", "Dictate": "Dikte etmek, dayatmak", "Command": "Emretmek", "Impose": "Dayatmak", "Deceive": "Aldatmak", "Trick": "Kandırmak", "Mislead": "Yanıltmak", "Betray": "İhanet etmek", "Cheat (on)": "Aldatmak, hile yapmak", "Accuse sb of": "Suçlamak", "Charge sb with": "Suçlamak, itham etmek", "Blame sb for": "Suçlamak, sorumlu tutmak", "Convict (of)": "Mahkûm etmek", "Sue sb for": "Dava etmek", "Prosecute": "Yargılamak, dava açmak", "Escape": "Kaçmak", "Flee": "Kaçmak", "Run away (from)": "Kaçmak", "Get away with": "Yaptığının cezasını çekmemek; sıyrılmak", "Adopt": "Benimsemek, evlat edinmek", "Accept": "Kabul etmek", "Embrace": "Kucaklamak, benimsemek", "Welcome": "Memnuniyetle karşılamak", "Evacuate": "Boşaltmak", "Withdraw from": "Çekilmek", "Retreat": "Geri çekilmek", "Desert": "Terk etmek", "Leave": "Ayrılmak, terk etmek", "Prepare for": "Hazırlanmak", "Train": "Antrenman yapmak, eğitim almak", "Practise": "Pratik yapmak", "Rehearse": "Prova yapmak", "Get ready": "Hazırlanmak", "Coincide": "Çakışmak, denk gelmek", "Overlap": "Üst üste binmek, kesişmek", "Run into": "Rastlamak, karşılaşmak", "Bump into": "Tesadüfen karşılaşmak", "Come across": "Rastlamak", "Encounter": "Karşılaşmak", "Walk": "Yürümek", "Get around": "Dolaşmak, gezmek", "Travel": "Seyahat etmek", "Wander": "Başıboş dolaşmak", "Roam": "Gezinmek", "Assure": "Güvence vermek", "Ensure": "Sağlamak, garanti altına almak", "Warrant": "Gerektirmek, garanti etmek", "Guarantee": "Garanti etmek", "Shorten": "Kısaltmak", "Cut": "Kesmek, kısaltmak", "Abbreviate": "Kısaltmak (kelime)", "Produce": "Üretmek", "Manufacture": "İmal etmek, üretmek", "Generate": "Üretmek, meydana getirmek", "Yield": "Ürün vermek, getiri sağlamak", "Tend to do": "Eğiliminde olmak", "Incline to do": "Meyletmek", "Be apt to do sth": "-e yatkın olmak", "Invent": "İcat etmek", "Devise": "Tasarlamak, bulmak", "Develop": "Geliştirmek", "Formulate": "Formüle etmek", "Create": "Yaratmak, oluşturmak", "Fabricate": "Uydurmak, imal etmek", "Make up": "Uydurmak, oluşturmak", "Form": "Oluşturmak, biçimlendirmek", "Suffer from": "-den muzdarip olmak", "Oppress": "Zulmetmek, ezmek", "Torture": "İşkence etmek", "Maltreat": "Kötü muamele etmek", "Account for": "Oluşturmak (oran); açıklamak, sebebi olmak", "Pose": "Oluşturmak (tehdit, sorun); (soru) sormak", "Constitute": "Oluşturmak, teşkil etmek", "Be marked by": "İle belirginleşmek, tipik özelliği olmak", "Be characterized by": "İle nitelendirilmek, özelliği olmak", "Feature": "Özelliği olmak, içermek; yer vermek", "Figure out": "Çözmek, anlamak, bulmak", "Work out": "Çözmek, hesaplamak; spor yapmak", "Take care of": "İlgilenmek, halletmek", "Settle": "Çözmek, halletmek; yerleşmek", "Come up with": "(Fikir, çözüm) bulmak, ortaya atmak", "Praise": "Övmek", "Acclaim": "Övmek, alkışlamak", "Applaud": "Alkışlamak, takdir etmek", "Compliment": "İltifat etmek, övmek", "Credit": "Takdir etmek, -e atfetmek", "Acknowledge": "Kabul etmek; takdir etmek", "Hail": "Övmek, selamlamak", "Investigate": "Soruşturmak, araştırmak", "Inspect": "Denetlemek, incelemek", "Examine": "İncelemek, muayene etmek", "Scrutinize": "Dikkatle incelemek", "Look into": "İncelemek, araştırmak", "Require": "Gerektirmek", "Necessitate": "Gerektirmek, zorunlu kılmak", "Entail": "Gerektirmek, beraberinde getirmek", "Involve": "Gerektirmek, içermek", "Bring forward": "Gündeme getirmek, öne sürmek; öne almak", "Bring up": "Gündeme getirmek; yetiştirmek", "Voice": "Dile getirmek", "Raise": "Gündeme getirmek; yükseltmek", "Put sth on the agenda": "Gündeme almak", "Predate": "Önce gelmek, daha eski olmak", "Precede": "Önce gelmek, öncesinde olmak", "Pave the way for": "Yolunu açmak, zemin hazırlamak", "Come before": "Önce gelmek", "Do": "Yapmak", "Conduct": "Yürütmek, yapmak (deney, araştırma)", "Carry out": "Yürütmek, gerçekleştirmek", "Perform": "Yapmak, icra etmek, sergilemek", "Execute": "Yürütmek, uygulamak; idam etmek", "Commit": "(Suç) işlemek", "Convey": "İletmek, aktarmak", "Transmit": "İletmek, aktarmak, bulaştırmak", "Pass on": "Aktarmak, iletmek", "Disseminate": "Yaymak", "Spread": "Yaymak, yayılmak", "Succeed": "Ardından gelmek, yerine geçmek", "Follow": "Takip etmek, ardından gelmek", "Associate (with/to)": "İlişkilendirmek", "Link (with/to)": "Bağlamak, ilişkilendirmek", "Relate (with/to)": "İlişkilendirmek", "Connect (with/to)": "Bağlamak, ilişkilendirmek", "Attribute (to)": "-e atfetmek, -e bağlamak", "Bond": "Bağlamak, bağ kurmak", "Refer to": "Atıfta bulunmak, değinmek", "Highlight": "Vurgulamak, altını çizmek", "Emphasize": "Vurgulamak", "Stress": "Vurgulamak", "Underline": "Altını çizmek", "Point out": "Belirtmek, işaret etmek", "Put / lay / place emphasis on": "-e vurgu yapmak", "Attach importance to": "-e önem vermek", "Assert": "İddia etmek, öne sürmek", "Enforce": "Uygulamak, yürürlüğe koymak", "Implement": "Uygulamak, hayata geçirmek", "Apply (to)": "Uygulamak; başvurmak", "Put into practice": "Uygulamaya koymak", "Put into effect": "Yürürlüğe koymak", "Enact": "Yasalaştırmak, yürürlüğe koymak", "Demand": "Talep etmek", "Ask for": "İstemek", "Request": "Rica etmek, talep etmek", "Wish": "Dilemek, istemek", "Desire": "Arzulamak", "Aspire": "Arzulamak, hedeflemek", "Crave": "Çok istemek, can atmak", "Attack": "Saldırmak", "Raid": "Baskın yapmak", "Assault": "Saldırmak", "Strike": "Vurmak, saldırmak", "Hit": "Vurmak", "Illustrate": "Örneklemek, göstermek", "Exemplify": "Örneklemek", "Cite": "Alıntı yapmak, örnek göstermek", "Mention": "Bahsetmek, değinmek", "Speak of": "-den söz etmek", "Protect": "Korumak", "Preserve": "Korumak, muhafaza etmek", "Conserve": "Korumak, muhafaza etmek", "Uphold": "Desteklemek, korumak", "Defend": "Savunmak", "Shield": "Korumak, siper olmak", "Shelter": "Barındırmak, korumak", "Guard": "Korumak, nöbet tutmak", "Safeguard": "Güvence altına almak, korumak", "Magnify": "Büyütmek", "Enlarge": "Büyütmek, genişletmek", "Broaden": "Genişletmek", "Widen": "Genişletmek", "Zoom": "Yakınlaştırmak", "Invade": "İşgal etmek", "Occupy": "İşgal etmek; meşgul etmek", "Annex": "İlhak etmek", "Seize": "Ele geçirmek, el koymak", "Capture": "Ele geçirmek, yakalamak", "Take hold of / take control of": "Ele geçirmek, kontrolü almak", "Fortify": "Takviye etmek, güçlendirmek", "Strengthen": "Güçlendirmek", "Reinforce": "Takviye etmek, pekiştirmek", "Toughen": "Sertleştirmek, güçlendirmek"}};
 
@@ -3652,6 +4052,7 @@ function cleanProg(src){
     if(x.fk)e.fk=n(x.fk);
     if(x.fu)e.fu=n(x.fu);
     if(x.r!==undefined)e.r=Math.min(10,n(x.r));
+    if(n(x.b)>0&&n(x.d)>0){e.b=Math.min(3,n(x.b));e.d=n(x.d)}
     o[k]=e;
   });
   return o;
@@ -3692,8 +4093,9 @@ function askPersist(){
   try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
 }
 const isMobile=()=>window.matchMedia('(max-width:620px)').matches;
-let S=Object.assign({type:'adj',sel:null,mode:'list',weak:false,hideTr:false,hideEn:false,dir:'en',search:'',scopeOpen:!isMobile()},LS.get('ka_state',{}));
-if(!S.sel) S.sel=tests.filter(t=>t.type==='adj').map(t=>t.id);
+let S=Object.assign({type:'mix',sel:null,mode:'list',weak:false,hideTr:false,hideEn:false,dir:'en',search:'',scopeOpen:!isMobile()},LS.get('ka_state',{}));
+// Varsayılan liste Toplu; eski kullanıcılar da bir kez Toplu'ya alınır, sonraki seçimleri hatırlanır
+if(!S.sel||!LS.get('ka_mixdef',0)){S.type='mix';S.sel=tests.map(t=>t.id);LS.set('ka_state',{...LS.get('ka_state',{}),type:S.type,sel:S.sel});LS.set('ka_mixdef',1)}
 S.mode='list';S.search='';S.scopeOpen=!isMobile();
 if(!LS.get('ka_sparea',0)){if(S.sel.some(x=>/^sp\d/.test(x)))S.sel=[...new Set([...S.sel,...tests.filter(t=>t.type==='sp').map(t=>t.id)])];LS.set('ka_state',{...LS.get('ka_state',{}),sel:S.sel});LS.set('ka_sparea',1)}
 let sel=new Set(S.sel);
@@ -3707,6 +4109,22 @@ const lvlIt=it=>learnedIt(it)?2:mast(it)>=1?1:0;
 const unres=p=>p?(p.r!==undefined?p.r:Math.max(0,(p.w||0)-(p.c||0))):0;
 const isWeak=it=>{const p=P[it.key];return unres(p)>0&&p.s<LEARN};
 let RETRY=false;
+// ---- Yanlışların aralıklı tekrarı: yanlış kelime 1 gün sonra, bilinince 3, sonra 7 gün sonra yeniden sorulur, 3. kez bilinince biter ----
+// Kayıtta b: kaçıncı tekrar (1-3), d: tekrar günü (yerel gün numarası). Günü gelmeden verilen doğru cevap sırayı ilerletmez.
+const RV=[0,1,3,7];
+const dayNum=()=>{const d=new Date();return Math.floor((d.getTime()-d.getTimezoneOffset()*6e4)/864e5)};
+const isDue=it=>{const p=P[it.key];return !!p&&p.b>0&&p.d<=dayNum()};
+function review(it,ok){
+  const p=P[it.key];if(!p)return;
+  if(!ok){p.b=1;p.d=dayNum()+RV[1]}
+  else if(isDue(it)){if(p.b>=3){delete p.b;delete p.d}else{p.b++;p.d=dayNum()+RV[p.b]}}
+}
+// Bir kez: daha önce yanlış yapılıp toparlanmamış kelimeler bugünden başlayarak tekrar sırasına girer
+// Hepsi aynı güne yığılmasın diye en çok yanlış yapılandan başlayarak günde 30 kelimeye bölünür
+if(!LS.get('ka_rv',0)){
+  items.filter(i=>isWeak(i)&&!P[i.key].b).sort((a,b)=>unres(P[b.key])-unres(P[a.key])).forEach((i,n)=>{P[i.key].b=1;P[i.key].d=dayNum()+Math.floor(n/30);dirty=true});
+  saveProg();LS.set('ka_rv',1);
+}
 function rec(it,ok,soft,card){
   const p=P[it.key]||(P[it.key]={c:0,w:0,s:0});
   const r=unres(p);
@@ -3720,6 +4138,7 @@ function rec(it,ok,soft,card){
     }
   }
   else{p.w++;p.r=Math.min(10,r+1);p.s=Math.max(0,p.s-(soft?1:2))}
+  if(!soft||(card&&S.dir==='en'))review(it,ok);
   autoPin(it,ok);
 }
 // ---- Günlük hedef: bugün cevaplanan soru sayısı ----
@@ -3800,11 +4219,14 @@ const attOf=i=>{const p=P[i.key];return p?(p.c||0)+(p.w||0):0};
 const wOf=(i,pin)=>{const p=P[i.key],sc=p?p.s:0,a=attOf(i);return (MAXS+1-sc)+(unres(p)>0?3:0)+(pin?0:120/((1+a)*(1+a)))};
 function wpick(arr,pinMode){
   if(!arr.length) return null;
-  pinMode=pinMode||!!FORCE;
+  pinMode=pinMode||!!FORCE;const all=arr;
   // 10/10 olan kelime tekrar sorulmaz (hepsi 10/10 ise kapsam boş kalmasın diye hepsi kalır)
   if(!pinMode){const live=arr.filter(i=>mast(i)<MAXS);if(live.length){if(new Set(live.map(i=>i.k)).size>=8||Math.random()<0.5)arr=live}}
   // Hiç sorulmamış kelime varsa önce onlar: her kelime en az 1 kez gösterilsin
-  if(!pinMode){const unseen=arr.filter(i=>attOf(i)===0);if(unseen.length)arr=unseen}
+  // Tekrar günü gelmiş kelime varsa soruların yarısı onlardan gelir
+  const due=pinMode||Math.random()<.5?[]:all.filter(isDue);
+  if(due.length)arr=due;
+  else if(!pinMode){const unseen=arr.filter(i=>attOf(i)===0);if(unseen.length)arr=unseen}
   // Son sorulan kelimeler ve gruplar tekrar gelmesin; seçilen kapsam küçükse kural kendiliğinden gevşer
   const dk=new Set(arr.map(i=>i.k)).size,dg=new Set(arr.map(i=>i.g)).size;
   const nK=Math.min(12,Math.floor(dk/3)),nG=Math.min(3,Math.floor(dg/4));
@@ -3987,7 +4409,7 @@ function drawScope(){
   const {gs,its}=scope();
   const types=S.type==='mix'?['adj','verb','conj','ch','sp']:[S.type];
   const learned=its.filter(i=>learnedIt(i)).length;
-  let h=`<div class="seg">${[['adj','Adjectives',tests.filter(x=>x.type==='adj').length+' test'],['verb','Verbs',tests.filter(x=>x.type==='verb').length+' test'],['conj','Bağlaçlar',tests.filter(x=>x.type==='conj').length+' test'],['ch','Chapters',tests.filter(x=>x.type==='ch').length+' test'],['sp','Special',tests.filter(x=>x.type==='sp').length+' test'],['mix','Toplu','Hepsi']].map(([t,l,s])=>
+  let h=`<div class="seg">${[['mix','Toplu','Hepsi'],['adj','Adjectives',tests.filter(x=>x.type==='adj').length+' test'],['verb','Verbs',tests.filter(x=>x.type==='verb').length+' test'],['conj','Bağlaçlar',tests.filter(x=>x.type==='conj').length+' test'],['ch','Chapters',tests.filter(x=>x.type==='ch').length+' test'],['sp','Special',tests.filter(x=>x.type==='sp').length+' test']].map(([t,l,s])=>
     `<button class="${S.type===t?'on':''}" onclick="setType('${t}')"><b>${l}</b><small>${s}</small></button>`).join('')}</div>`;
   h+=`<button class="scopetoggle" onclick="S.scopeOpen=!S.scopeOpen;saveS();drawScope()">
       <span><b>${sel.size}</b> test · <b>${gs.length}</b> grup · <b>${its.length}</b> kelime${S.weak?' <b style="color:var(--warn)">(zayıf)</b>':''} · <b style="color:var(--ok)">${learned}</b> öğrenildi</span>
@@ -4474,7 +4896,10 @@ function orderDeck(list){
   const w=c=>its(c).reduce((a,i)=>a+wOf(i,false),0)/its(c).length;
   const unseen=shuffle(list.filter(c=>att(c)===0));
   const rest=list.filter(c=>att(c)>0).map(c=>({c,k:-Math.log(Math.random()||1e-9)/w(c)})).sort((a,b)=>a.k-b.k).map(x=>x.c);
-  return unseen.concat(rest);
+  // Tekrar günü gelen kartlar yeni kartların arasına birer birer dağıtılır
+  const due=shuffle(list.filter(c=>!c.items&&isDue(c))),ds=new Set(due),out=[],rs=unseen.concat(rest.filter(c=>!ds.has(c)));
+  while(due.length||rs.length){if(due.length)out.push(due.pop());if(rs.length)out.push(rs.shift())}
+  return out;
 }
 function newDeck(list){
   const {gs,its}=scope();
@@ -4784,7 +5209,12 @@ function newQuiz(kind,pool,retry,n){
   Q.cur=gen();
 }
 const qSig=q=>q.it.key+'|'+q.opts.map(o=>o.label).sort().join('~');
-const lastQ=()=>Q.i+1>=Q.N||(Q.retry&&Q.need.size===0);
+const lastQ=()=>Q.i+1>=Q.N||(Q.retry&&Q.need.size===0)||(Q.rv&&Q.ans!=null&&!Q.pool.some(isDue));
+// Yalnız tekrar turu: seçili testlerden bağımsız, günü gelen bütün kelimeler
+function startReview(){
+  const d=items.filter(isDue);if(!d.length){toast('Bugün tekrar edilecek kelime yok');return}
+  setMode('meaning');newQuiz('meaning',shuffle(d),false,Math.min(30,d.length));Q.rv=true;drawQuiz();toView();
+}
 function retryMissed(){
   const base=Q.retry?Q.missed.filter(m=>Q.need.has(m.key)):Q.missed;
   if(!base.length)return;
@@ -4809,7 +5239,7 @@ function gen(){
   }
   return last;
 }
-function poolRaw(){if(FORCE)return FORCE;const {its}=scope();if(Q.pool&&Q.pool.length){if(Q.retry){const n=Q.pool.filter(i=>Q.need.has(i.key));if(n.length)return n}return Q.pool}return its}
+function poolRaw(){if(FORCE)return FORCE;const {its}=scope();if(Q.pool&&Q.pool.length){if(Q.retry||Q.rv){const n=Q.pool.filter(i=>Q.rv?isDue(i):Q.need.has(i.key));if(n.length)return n}return Q.pool}return its}
 // Takılma koruması: son 8 soru en fazla 2 kelimeden geldiyse ve havuzda yeterince kelime varsa, o kelimeler kısa süre dışarıda bırakılır
 const loopSeen=()=>{const l=Q.last||[];return l.length>=8&&new Set(l).size<=2};
 function poolNow(){const p=poolRaw();if(FORCE||Q.retry)return p;const l=Q.last||[];if(l.length<8||new Set(p.map(i=>i.k)).size<8)return p;const c={};l.forEach(k=>c[k]=(c[k]||0)+1);const alt=p.filter(i=>(c[i.k]||0)<2);return alt.length>=3&&alt.length<p.length?alt:p}
@@ -4913,7 +5343,7 @@ function genConj(it){
       return exHTML(t)+cjMini(t.g,[t])+(others.length?`<div class="qsub" style="text-align:left">Bu bağlaç başka gruplarda da geçiyor:</div>`+[...new Set(others.map(x=>x.g))].map(g=>cjMini(g,others.filter(x=>x.g===g))).join(''):'');
     },
     conf(o){return this.s1.ok?{a:it.w,b:o.label,c:this.tgt.m}:{a:it.w,b:this.s1.label,c:this.cat}},
-    rec(ok){rec(this.it,ok);if(ok&&this.orig&&this.orig!==this.it)rec(this.orig,ok,true)}};
+    rec(ok){rec(this.it,ok);if(this.orig&&this.orig!==this.it){if(ok)rec(this.orig,ok,true);review(this.orig,ok)}}};
   return q;
 }
 function genMeaning(){
@@ -4963,7 +5393,7 @@ function genOdd(){
     sub:'Üç kelime eş anlamlı, biri farklı',
     opts:shuffle([...three.map(x=>({label:x.w,ok:false,it:x})),{label:odd.w,ok:true,it:odd}]),
     explain:()=>groupMini(g,three.map(x=>x.w))+groupMini(og,[odd.w]),
-    rec:(ok)=>{three.forEach(x=>rec(x,ok,true));rec(odd,ok,true)}};
+    rec:(ok)=>{three.forEach(x=>rec(x,ok,true));rec(odd,ok,true);review(it,ok)}};
 }
 // %100 başarı sesleri: basari1.mp3 … basari4.mp3, index.html ile aynı klasörde. Rastgele biri çalar, aynısı üst üste gelmez.
 // Olmayan / bozuk dosya atlanır. Önce doğrudan bağlanır (file:// ile de çalar); sunucuda ayrıca belleğe alınır (çevrimdışı + iOS).
@@ -5008,13 +5438,14 @@ function drawQuiz(){
   if(a!=null&&!q.write){const ok=q.two?(q.s1.ok&&q.opts[a].ok):q.opts[a].ok;
     ex=`<div class="explain"><div class="verdict ${ok?'ok':'no'}">${ok?'✓ Doğru!':q.two?cjVerdict(q,a):'✗ Doğru cevap: '+esc(q.opts.find(o=>o.ok).label)}</div>
       <button class="big primary" id="nextBtn" onclick="nextQ()">${lastQ()?'Sonuçları gör':'Sonraki soru'} →<kbd>Enter</kbd></button>${q.explain(q.opts[a])}</div>`}
+  if(q._due===undefined)q._due=isDue(q.it);
   if(!q._r){q._r=1;(Q.last=Q.last||[]).push(q.it.k);if(Q.last.length>8)Q.last.shift()}
   $('#view').innerHTML=`<div class="stage">
     ${k==='meaning'&&!Q.retry?`<button class="racebtn" onclick="${Q.race?'stopRace()':'startRace()'}">${Q.race?'Yarışmadan çık':'🏁 Yarışma · 100 soru'}</button>`:''}
     <div class="meta"><span>${Q.retry?`Tekrar · Soru <b>${Q.i+1}</b> · kalan <b>${Q.need.size}</b> kelime`:`${Q.race?'🏁 Yarışma':QTITLE[k]} · Soru <b>${Q.i+1}</b> / ${Q.N}`}</span><span>Puan <b>${Q.score}</b></span></div>
     <div class="bar"><i style="width:${Q.retry?(Q.need0-Q.need.size)/Q.need0*100:(Q.i+(a!=null?1:0))/Q.N*100}%"></i></div>
     ${loopInfo()}
-    <div class="qcard${q.write?' yzq':''}"><div class="ftag">${isPin(q.it)?'⭐ ':''}${q.it.g.test.short}</div>${q.prompt}${q.write?'':`<div class="qsub">${q.sub}</div>`}${q.two?cjSteps(q,a):''}</div>
+    <div class="qcard${q.write?' yzq':''}"><div class="ftag">${isPin(q.it)?'⭐ ':''}${q.it.g.test.short}${q._due?' · <span style="color:var(--warn)">↻ Tekrar</span>':''}</div>${q.prompt}${q.write?'':`<div class="qsub">${q.sub}</div>`}${q.two?cjSteps(q,a):''}</div>
     ${q.write?yzHTML(q,a):`<div class="opts ${q.two&&q.step===1?'two':''}">${opts}</div>${ex}`}</div>`;
 }
 function answer(i){
@@ -5087,7 +5518,7 @@ function yzMine(){
 }
 function yzFocus(){const i=$('#yzIn');if(i&&!modalOpen())i.focus()}
 window.addEventListener('pagehide',yzCommit);
-function nextQ(){yzCommit();const last=Q.cur?[Q.cur.it]:[];Q.i++;Q.ans=null;if(Q.retry&&!Q.need.size)Q.N=Q.i;if(Q.i<Q.N)Q.cur=gen();drawQuiz();drawScope();toView();wordEgg(last)||eggTick();yzFocus()}
+function nextQ(){yzCommit();const last=Q.cur?[Q.cur.it]:[];Q.i++;Q.ans=null;if(Q.retry&&!Q.need.size||Q.rv&&!Q.pool.some(isDue))Q.N=Q.i;if(Q.i<Q.N)Q.cur=gen();drawQuiz();drawScope();toView();wordEgg(last)||eggTick();yzFocus()}
 
 let B=null;const BN=10;
 function viewBuild(){if(!B||B.sig!==sigOf()) newBuild();drawBuild()}
@@ -5238,8 +5669,8 @@ const b64e=u=>{let t='';for(let i=0;i<u.length;i+=8192)t+=String.fromCharCode.ap
 const b64d=s=>{s=s.replace(/-/g,'+').replace(/_/g,'/');while(s.length%4)s+='=';return Uint8Array.from(atob(s),c=>c.charCodeAt(0))};
 function progData(){
   const Pc={};
-  Object.keys(P).forEach(k=>{const x=P[k];Pc[k]=[x.c||0,x.w||0,x.s||0,x.t||0,x.fk||0,x.fu||0,x.r===undefined?-1:x.r]});
-  return {app:'memoria-verbi',v:5,t:Date.now(),P:Pc,pins:{keys:[...PINS],lvl:PLVL}};
+  Object.keys(P).forEach(k=>{const x=P[k];Pc[k]=[x.c||0,x.w||0,x.s||0,x.t||0,x.fk||0,x.fu||0,x.r===undefined?-1:x.r,...(x.b?[x.b,x.d]:[])]});
+  return {app:'memoria-verbi',v:5,t:Date.now(),P:Pc,pins:{keys:[...PINS],lvl:PLVL},...(window.mvOkuma?{ok:mvOkuma.data()}:{}),...(window.mvBosluk?{bq:mvBosluk.data()}:{}),...(window.mvCumle?{cq:mvCumle.data()}:{}),...(window.mvTakvim?{tk:mvTakvim.data()}:{})};
 }
 async function packBytes(){
   const raw=new TextEncoder().encode(JSON.stringify(progData()));
@@ -5257,11 +5688,12 @@ function finishUnpack(d){
       if(a[4])e.fk=a[4];
       if(a[5])e.fu=a[5];
       if(a[6]>=0)e.r=a[6];
+      if(a[7]>0&&a[8]>0){e.b=a[7];e.d=a[8]}
       o[k]=e});
     src=o;
   }else if(d.v===2)src=fromLabelKeys(src);
   const pk=d.pins&&Array.isArray(d.pins.keys)?[...new Set(d.pins.keys.map(k=>{k=String(k);return byKey.has(k)?k:k.replace(/ı/g,'i')}))].filter(k=>byKey.has(k)):[];
-  return {P:cleanProg(src),pins:pk,lvl:d.pins&&PIN_LV[d.pins.lvl]?d.pins.lvl:null};
+  return {P:cleanProg(src),pins:pk,lvl:d.pins&&PIN_LV[d.pins.lvl]?d.pins.lvl:null,ok:d.ok,bq:d.bq,cq:d.cq,tk:d.tk};
 }
 async function parseBytes(bytes){
   if(bytes[0]===0x1f&&bytes[1]===0x8b)bytes=await gunz(bytes);
@@ -5284,6 +5716,10 @@ function applyProg(u){
   const before=Object.keys(P).length;
   P=mergeProg(P,u.P);dirty=true;saveProg(true);
   if(u.pins.length){if(!PINS.size&&u.lvl)PLVL=u.lvl;u.pins.forEach(k=>PINS.add(k));savePins()}
+  if(u.ok&&window.mvOkuma)mvOkuma.merge(u.ok);
+  if(u.bq&&window.mvBosluk)mvBosluk.merge(u.bq);
+  if(u.cq&&window.mvCumle)mvCumle.merge(u.cq);
+  if(u.tk&&window.mvTakvim)mvTakvim.merge(u.tk);
   const added=Object.keys(P).length-before;
   render();drawProg();
   toast(added>0?`İlerleme eklendi · ${added} yeni kelime kaydı`:'İlerleme birleştirildi')
@@ -5446,7 +5882,7 @@ function drawProg(){
     <div class="psec"><h3>En çok karıştırdıkların</h3>${confList()}</div>
     <details class="ptransfer" ontoggle="if(this.open)fillTransfer()">
       <summary>İlerlemeyi başka yere aktar</summary>
-      <p class="pnote">İlerlemeni ve "sık sorulsun" kelimelerini başka bir tarayıcıya ya da uygulamaya taşımak için burada kodu kopyala, diğer yerde bu bölümü açıp kodu yapıştır. Gelen ilerleme bu cihazdaki ilerlemenin üstüne eklenir: yalnızca diğerinde olan ya da orada daha çok çalışılmış kelimeler güncellenir, hiçbir şey silinmez. QR için de aynısı geçerli.</p>
+      <p class="pnote">Kelime, Soru Çöz, Cümle Çevirisi ve Okuma & Cloze ilerlemeni ve "sık sorulsun" kelimelerini başka bir tarayıcıya ya da uygulamaya taşımak için burada kodu kopyala, diğer yerde bu bölümü açıp kodu yapıştır. Gelen ilerleme bu cihazdaki ilerlemenin üstüne eklenir: yalnızca diğerinde olan ya da orada daha çok çalışılmış kelimeler güncellenir, hiçbir şey silinmez. QR için de aynısı geçerli.</p>
       <textarea id="progOut" class="ptext" rows="2" readonly onclick="this.select()"></textarea>
       <div class="prow"><button class="mini" onclick="copyProg()">Kodu kopyala</button></div>
       <div class="prow"><button class="mini" onclick="openQrSend()">📱 QR ile gönder</button><button class="mini" onclick="openQrScan()">📷 QR ile al</button></div>
@@ -5542,7 +5978,7 @@ if('serviceWorker' in navigator&&/^https?:$/.test(location.protocol)){
   const SW=navigator.serviceWorker;
   let had=!!SW.controller,ready=false,reg=null,lastChk=Date.now(),touched=0;
   ['pointerdown','keydown'].forEach(t=>window.addEventListener(t,()=>{touched=Date.now()},{capture:true,passive:true}));
-  const idle=()=>!document.getElementById('mtx')&&S.mode==='list'&&!S.search&&!modalOpen()&&!scopeSheet&&['pg-bosluk','pg-cumle'].every(id=>{const p=document.getElementById(id);return !p||p.hidden});
+  const idle=()=>!document.getElementById('mtx')&&S.mode==='list'&&!S.search&&!modalOpen()&&!scopeSheet&&['pg-bosluk','pg-cumle','pg-okuma','pg-takvim','pg-basvur'].every(id=>{const p=document.getElementById(id);return !p||p.hidden});
   const apply=()=>{if(!ready||!idle()||Date.now()-touched<4000)return;ready=false;try{saveProg(true)}catch(e){}location.reload()};
   const check=()=>{if(!reg||!navigator.onLine||Date.now()-lastChk<6e4)return;lastChk=Date.now();reg.update().catch(()=>{})};
   SW.addEventListener('controllerchange',()=>{if(!had){had=true;return}ready=true;apply()});
@@ -5833,6 +6269,8 @@ route();
 <script src="sozluk.js" defer></script>
 <script src="cumle.js"></script>
 <script src="bosluk.js"></script>
+<script src="okuma.js"></script>
+<script src="takvim.js"></script>
 <script>
 /* Sürpriz açılış animasyonu: haftada 2 kez, rastgele günlerde, günde en fazla 1. "Sürpriz pencereler" kapalıysa çıkmaz. */
 (function(){
@@ -5979,7 +6417,7 @@ route();
     size();el._step=step;el._t=()=>t;raf=requestAnimationFrame(loop);
   }
 
-  const free=()=>S.mode==='list'&&!S.search&&!modalOpen()&&!scopeSheet&&['pg-bosluk','pg-cumle'].every(id=>{const p=document.getElementById(id);return !p||p.hidden});
+  const free=()=>S.mode==='list'&&!S.search&&!modalOpen()&&!scopeSheet&&['pg-bosluk','pg-cumle','pg-okuma','pg-takvim','pg-basvur'].every(id=>{const p=document.getElementById(id);return !p||p.hidden});
   // Hiç çalışmamış yeni kullanıcıya gösterilmez: ilk açılışta gerçek hata sanılabilir
   const open=()=>{if(EGG_ON&&Object.keys(P).length&&free()&&!document.hidden&&due())play()};
   window.mtxPlay=play;window.mtxDue=due;
@@ -5990,10 +6428,10 @@ route();
 <script>
 /* Ziyaret istatistiği (Umami): site tek sayfa olduğu için açılan bölümü ayrıca bildirir. Cevap ve ilerleme gönderilmez. */
 (function(){
-  const q=document.getElementById('pg-bosluk'),c=document.getElementById('pg-cumle');
+  const q=document.getElementById('pg-bosluk'),c=document.getElementById('pg-cumle'),ok=document.getElementById('pg-okuma'),tk=document.getElementById('pg-takvim');
   const M={flash:['kartlar','Kartlar'],meaning:['anlam','Anlam'],syn:['es-anlam','Eş Anlam'],odd:['farkli','Farklı'],build:['grup-kur','Grup Kur'],write:['yaz','Yazma'],hist:['gecmis','Geçmiş']};
-  const now=()=>q&&!q.hidden?(/Elif/.test(q.querySelector('h1')?.textContent||'')?['elifin-seckileri',"Elif'in Seçkileri"]:['soru-coz','Soru Çöz'])
-    :c&&!c.hidden?['cumle-cevirisi','Cümle Çevirisi']:S.mode==='list'?null:M[S.mode]||[S.mode,S.mode];
+  const now=()=>ok&&!ok.hidden?['okuma-cloze','Okuma & Cloze']:q&&!q.hidden?(/Elif/.test(q.querySelector('h1')?.textContent||'')?['elifin-seckileri',"Elif'in Seçkileri"]:['soru-coz','Soru Çöz'])
+    :c&&!c.hidden?['cumle-cevirisi','Cümle Çevirisi']:tk&&!tk.hidden?['sinav-takvimi','Sınav Takvimi']:S.mode==='list'?null:M[S.mode]||[S.mode,S.mode];
   let last='',wait=[];
   const send=b=>{try{window.umami.track(p=>({...p,url:location.pathname.replace(/[^/]*$/,'')+b[0],title:b[1]}))}catch(_){}};
   const check=()=>{
@@ -6004,7 +6442,7 @@ route();
     s.onload=()=>{if(window.umami)wait.forEach(send);wait=[]};document.head.appendChild(s)};
   window.addEventListener('load',()=>setTimeout(load,1500));
   const mo=new MutationObserver(check);
-  [q,c].forEach(p=>p&&mo.observe(p,{attributes:true,attributeFilter:['hidden']}));
+  [q,c,ok,tk].forEach(p=>p&&mo.observe(p,{attributes:true,attributeFilter:['hidden']}));
   const v=document.getElementById('view');if(v)mo.observe(v,{childList:true});
 })();
 </script>
